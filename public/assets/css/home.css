@@ -1,32 +1,20 @@
 @layer page {
   .site-header, .site-footer { border-block-end: 1px solid var(--line); }
   .header-inner, .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-  .header-inner { min-block-size: 4.75rem; }
+  .header-inner { min-block-size: 5.5rem; }
 
-  .wordmark {
-    display: inline-flex;
-    align-items: center;
-    gap: .65rem;
-    min-block-size: 2.75rem;
-    font-weight: 730;
-    letter-spacing: -.035em;
-    text-decoration: none;
-    white-space: nowrap;
+  .wordmark { display: block; min-width: 0; max-width: 100%; }
+
+  .site-logo {
+    display: block;
+    width: 260px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    flex-shrink: 0;
+    background: transparent;
   }
 
-  .wordmark-icon {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: .16rem;
-    inline-size: 1.85rem;
-    aspect-ratio: 1;
-    padding: .34rem;
-    border-radius: .3rem;
-    background: var(--accent);
-  }
-
-  .wordmark-icon span { border: 1px solid var(--yellow); border-radius: 1px; }
-  .wordmark-icon span:nth-child(2), .wordmark-icon span:nth-child(3) { background: var(--yellow); }
   .nav-list { display: flex; flex-wrap: wrap; gap: clamp(.55rem, 2.6vw, 2.4rem); margin: 0; padding: 0; list-style: none; }
   .nav-list a { display: inline-flex; align-items: center; min-block-size: 2.75rem; font-size: .875rem; font-weight: 620; text-decoration: none; }
   .nav-list a:hover, .nav-list a[aria-current="page"] { color: var(--accent); text-decoration: underline; }
@@ -133,6 +121,7 @@
   .site-footer { border-block-end: 0; }
   .footer-inner { min-block-size: 4.5rem; font-size: .875rem; font-weight: 630; }
   .footer-inner a { display: inline-flex; align-items: center; min-block-size: 2.75rem; }
+  .footer-policy-links { display: flex; flex-wrap: wrap; gap: 0 1rem; }
 
   @media (max-width: 44rem) {
     .audience-inner, .approach-heading, .approach-fit, .approach-points { grid-template-columns: 1fr; }
@@ -140,7 +129,8 @@
   }
 
   @media (max-width: 36rem) {
-    .header-inner { flex-wrap: wrap; gap: 0 1rem; padding-block: .45rem; }
+    .header-inner { flex-wrap: wrap; gap: .15rem 1rem; padding-block: .5rem; }
+    .site-logo { width: 220px; }
     .nav-list .nav-contact { padding-inline: .55rem; }
     .work-grid { grid-template-columns: 1fr; }
   }

@@ -1,0 +1,152 @@
+@layer page {
+  .policy-layout {
+    padding-block: clamp(2rem, 5vw, 4rem) var(--section-space);
+  }
+
+  .policy-layout h1 {
+    font-size: clamp(2.25rem, 5vw, 3.25rem);
+    letter-spacing: -.045em;
+  }
+
+  .policy-date { margin-block-start: .5rem; color: var(--muted); }
+
+  .policy-intro {
+    display: grid;
+    gap: .75rem;
+    margin-block-start: 1.25rem;
+  }
+
+  .policy-contents {
+    position: sticky;
+    inset-block-start: 0;
+    overflow-y: auto;
+    margin-block: 2rem;
+    padding-block: 1.25rem;
+    border-block: 1px solid var(--line);
+  }
+
+  .policy-contents h2 {
+    margin-block-end: .5rem;
+    font-size: 1.125rem;
+    letter-spacing: -.015em;
+  }
+
+  .policy-contents ol {
+    margin: 0;
+    padding-inline-start: 1.35rem;
+    font-size: .9375rem;
+    columns: 2;
+    column-gap: 2.5rem;
+  }
+
+  .policy-contents li { padding-inline-start: .2rem; break-inside: avoid; }
+  .policy-contents a {
+    display: block;
+    padding-block: .35rem;
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .policy-contents a:hover { color: var(--ink); }
+
+  .policy-copy { overflow-wrap: anywhere; }
+  .policy-copy ul { padding-inline-start: 1.4rem; }
+  .policy-copy section + section {
+    margin-block-start: clamp(2.25rem, 5vw, 4rem);
+  }
+
+  .policy-copy h2 {
+    font-size: clamp(1.55rem, 3vw, 2.2rem);
+    letter-spacing: -.035em;
+  }
+
+  .policy-copy h3 { margin-block-start: 1.75rem; }
+  .policy-copy :is(h2, h3) + *,
+  .policy-copy p + p,
+  .policy-copy :is(ul, .policy-table) + p { margin-block-start: .85rem; }
+
+  .policy-copy a { color: var(--accent); }
+
+  .policy-table {
+    margin-block-start: 1.25rem;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: .375rem;
+  }
+
+  .policy-table table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    font-size: .9375rem;
+    text-align: start;
+  }
+
+  .policy-table-wide table { min-inline-size: 34rem; }
+
+  .policy-table :is(th, td) {
+    padding: .7rem .85rem;
+    text-align: start;
+    vertical-align: top;
+  }
+
+  .policy-table thead { background: #f5f5f5; }
+  .policy-table tbody tr { border-block-start: 1px solid var(--line); }
+  .policy-table tbody th { min-inline-size: 8rem; font-weight: 650; }
+
+  .policy-contacts {
+    display: grid;
+    grid-template-columns: fit-content(45%) minmax(0, 1fr);
+    gap: .5rem 1.25rem;
+    margin-block: 1.25rem;
+  }
+
+  .policy-contacts dd { margin: 0; }
+  .policy-footer { border-block-start: 1px solid var(--line); }
+
+  @media (width < 960px) {
+    .policy-layout { --policy-contents-max-size: min(20rem, 35svh); }
+
+    .policy-contents {
+      max-block-size: var(--policy-contents-max-size);
+      background: var(--paper);
+    }
+
+    .policy-copy h2[id] {
+      scroll-margin-block-start: calc(var(--policy-contents-max-size) + 1rem);
+    }
+  }
+
+  @media (min-width: 960px) {
+    .policy-layout {
+      display: grid;
+      inline-size: min(1320px, 92%);
+      grid-template-columns: 220px minmax(0, 1fr);
+      align-items: start;
+      gap: 2rem clamp(2rem, 4.4vw, 3.5rem);
+    }
+
+    .policy-layout > header { grid-column: 1 / -1; }
+
+    .policy-contents {
+      inset-block-start: 1rem;
+      max-block-size: calc(100dvh - 2rem);
+      margin-block: 0;
+      padding-block: 0;
+      padding-inline-end: 1rem;
+      border-block: 0;
+      border-inline-end: 1px solid var(--line);
+    }
+
+    .policy-contents ol { columns: 1; }
+
+    .policy-copy {
+      inline-size: 100%;
+      max-inline-size: clamp(39rem, 90%, 900px);
+      justify-self: start;
+    }
+  }
+
+  @media (max-width: 34rem) {
+    .policy-contents ol { columns: 1; }
+  }
+}
