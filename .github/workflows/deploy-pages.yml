@@ -1,4 +1,5 @@
-name: Deploy portfolio to GitHub Pages
+
+name: Deploy portfolio redirects to GitHub Pages
 
 on:
   push:
@@ -29,10 +30,49 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload portfolio files
+      - name: Generate redirect pages
+        run: |
+          python3 <<'PY'
+          from pathlib import Path
+          from html import escape
+          import json
+
+          domain = "https://fridargichuki.com"
+          output = Path("redirect-site")
+          output.mkdir(exist_ok=True)
+
+          for source in Path("public").rglob("*.html"):
+              relative = source.relative_to("public")
+              path = relative.as_posix()
+
+              if path.endswith("index.html"):
+                  path = path[:-len("index.html")]
+
+              target = domain + "/" + path
+              destination = output / relative
+              destination.parent.mkdir(parents=True, exist_ok=True)
+
+              destination.write_text(f"""<!DOCTYPE html>
+          <html lang="en">
+          <head>
+          <meta charset="UTF-8">
+          <title>Page moved</title>
+          <link rel="canonical" href="{escape(target, quote=True)}">
+          <meta http-equiv="refresh" content="0; url={escape(target, quote=True)}">
+          <script>
+          window.location.replace({json.dumps(target)} + window.location.search + window.location.hash);
+          </script>
+          </head>
+          <body>
+          <p>This page has moved. <a href="{escape(target, quote=True)}">Visit the new website.</a></p>
+          </body>
+          </html>""", encoding="utf-8")
+          PY
+
+      - name: Upload redirect pages
         uses: actions/upload-pages-artifact@v4
         with:
-          path: public
+          path: redirect-site
 
       - name: Deploy to GitHub Pages
         id: deployment
