@@ -1,0 +1,7 @@
+/AGENTS.md
+/DEPLOYMENT.md
+/PROJECT_PLAN.md
+/docs/
+.wrangler/
+.dev.vars*
+.env*

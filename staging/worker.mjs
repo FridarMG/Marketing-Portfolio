@@ -1,0 +1,16 @@
+const robotsPolicy = "User-agent: *\nDisallow: /\n";
+
+export default {
+  async fetch(request, env) {
+    const { pathname } = new URL(request.url);
+    const response = pathname === "/robots.txt"
+      ? new Response(request.method === "HEAD" ? null : robotsPolicy, {
+          headers: { "Content-Type": "text/plain; charset=utf-8" },
+        })
+      : await env.ASSETS.fetch(request);
+
+    const headers = new Headers(response.headers);
+    headers.set("X-Robots-Tag", "noindex, nofollow");
+    return new Response(response.body, { status: response.status, headers });
+  },
+};
