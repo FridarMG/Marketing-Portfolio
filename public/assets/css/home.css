@@ -121,6 +121,7 @@
   .site-footer { border-block-end: 0; }
   .footer-inner { min-block-size: 4.5rem; font-size: .875rem; font-weight: 630; }
   .footer-inner a { display: inline-flex; align-items: center; min-block-size: 2.75rem; }
+  .footer-policy-links { display: flex; flex-wrap: wrap; gap: 0 1rem; }
 
   @media (max-width: 44rem) {
     .audience-inner, .approach-heading, .approach-fit, .approach-points { grid-template-columns: 1fr; }

@@ -1,6 +1,5 @@
 @layer page {
   .policy-layout {
-    max-inline-size: 50rem;
     padding-block: clamp(2rem, 5vw, 4rem) var(--section-space);
   }
 
@@ -14,11 +13,13 @@
   .policy-intro {
     display: grid;
     gap: .75rem;
-    max-inline-size: 70ch;
     margin-block-start: 1.25rem;
   }
 
   .policy-contents {
+    position: sticky;
+    inset-block-start: 0;
+    overflow-y: auto;
     margin-block: 2rem;
     padding-block: 1.25rem;
     border-block: 1px solid var(--line);
@@ -40,7 +41,7 @@
 
   .policy-contents li { padding-inline-start: .2rem; break-inside: avoid; }
   .policy-contents a {
-    display: inline-block;
+    display: block;
     padding-block: .35rem;
     color: var(--accent);
     text-decoration: none;
@@ -49,7 +50,6 @@
   .policy-contents a:hover { color: var(--ink); }
 
   .policy-copy { overflow-wrap: anywhere; }
-  .policy-copy :is(p, ul) { max-inline-size: 70ch; }
   .policy-copy ul { padding-inline-start: 1.4rem; }
   .policy-copy section + section {
     margin-block-start: clamp(2.25rem, 5vw, 4rem);
@@ -95,13 +95,56 @@
 
   .policy-contacts {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-columns: fit-content(45%) minmax(0, 1fr);
     gap: .5rem 1.25rem;
     margin-block: 1.25rem;
   }
 
   .policy-contacts dd { margin: 0; }
   .policy-footer { border-block-start: 1px solid var(--line); }
+
+  @media (width < 960px) {
+    .policy-layout { --policy-contents-max-size: min(20rem, 35svh); }
+
+    .policy-contents {
+      max-block-size: var(--policy-contents-max-size);
+      background: var(--paper);
+    }
+
+    .policy-copy h2[id] {
+      scroll-margin-block-start: calc(var(--policy-contents-max-size) + 1rem);
+    }
+  }
+
+  @media (min-width: 960px) {
+    .policy-layout {
+      display: grid;
+      inline-size: min(1320px, 92%);
+      grid-template-columns: 220px minmax(0, 1fr);
+      align-items: start;
+      gap: 2rem clamp(2rem, 4.4vw, 3.5rem);
+    }
+
+    .policy-layout > header { grid-column: 1 / -1; }
+
+    .policy-contents {
+      inset-block-start: 1rem;
+      max-block-size: calc(100dvh - 2rem);
+      margin-block: 0;
+      padding-block: 0;
+      padding-inline-end: 1rem;
+      border-block: 0;
+      border-inline-end: 1px solid var(--line);
+    }
+
+    .policy-contents ol { columns: 1; }
+
+    .policy-copy {
+      inline-size: 100%;
+      max-inline-size: clamp(39rem, 90%, 900px);
+      justify-self: start;
+    }
+  }
 
   @media (max-width: 34rem) {
     .policy-contents ol { columns: 1; }
