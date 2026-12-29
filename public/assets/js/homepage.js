@@ -68,6 +68,13 @@ function unavailable() {
 
 async function loadCheck() {
   const config = await fetch(form.action);
+  if (config.status === 503) {
+    form.hidden = true;
+    document.querySelector('#contact-step').textContent = 'Arrange a consultation';
+    document.querySelector('.contact-progress').hidden = true;
+    document.querySelector('#enquiry-fallback').hidden = false;
+    return;
+  }
   if (!config.ok) return unavailable();
   const { sitekey } = await config.json();
   const script = document.createElement('script');
