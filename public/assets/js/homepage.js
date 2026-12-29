@@ -74,7 +74,7 @@ async function loadCheck() {
   script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
   script.onerror = unavailable;
   script.onload = () => {
-    window.turnstile.ready(() => {
+    try {
       widget = window.turnstile.render('#spam-check', {
         sitekey, action: 'enquiry', size: 'compact', theme: 'light',
         callback(value) {
@@ -84,7 +84,9 @@ async function loadCheck() {
         'expired-callback': () => setToken(''),
         'error-callback': unavailable,
       });
-    });
+    } catch {
+      unavailable();
+    }
   };
   document.head.append(script);
 }
