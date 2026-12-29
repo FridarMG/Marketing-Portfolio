@@ -640,9 +640,6 @@ b,strong,th{font-weight:600}
 
 .bb-image-figure{margin:22px 0!important;min-width:0}
 .bb-image-grid .bb-image-figure{margin:0!important}
-.bb-image-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;aspect-ratio:1160/1260;background:#F4F5F7;border:1px dashed #B8C1D1;border-radius:10px;color:#64748B}
-.bb-image-placeholder.wide{aspect-ratio:16/9}
-.bb-image-placeholder span{font-size:13px}
 .bb-image-figure figcaption{font-size:13px;line-height:1.6;color:#64748B;margin-top:10px}
 .formation-story .bb-solution-part .chapter-head h3{font-size:clamp(23px,2.4vw,30px);font-weight:750;margin:0;line-height:1.25}
 .formation-toc .bb-toc-sub a{padding-left:24px!important;font-size:13px}
@@ -690,7 +687,9 @@ b,strong,th{font-weight:600}
 .formation-story .chapter-head h3 { font-size:32px; line-height:1.3; font-weight:600; }
 .formation-story .bb-champion-table { overflow-x:auto; }
 .formation-story .bb-champion-table table { min-width:640px; }
-.formation-story .bb-image-figure img { width:100%; height:auto; }
+.bb-image-figure .formation-zoom { cursor:zoom-in; }
+.bb-image-figure .formation-zoom:focus-visible { outline:3px solid #173edd; outline-offset:3px; }
+.bb-image-figure img { display:block; width:100%; height:auto; border:1px solid #dadde3; border-radius:10px; }
 @media(max-width:760px){
   .formation-story .chapter-head h2 { font-size:36px; }
   .formation-story .chapter-head h3 { font-size:27px; }
