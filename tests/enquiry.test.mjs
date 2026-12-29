@@ -42,6 +42,7 @@ test('enquiries require a verified challenge and a successful email before booki
   assert.deepEqual(await response.json(), {sent:true});
   const message = send.mock.calls.at(-1).arguments[0];
   assert.equal(message.to, env.ENQUIRY_TO);
+  assert.equal(message.from, "hello@fridargichuki.com");
   assert.equal(message.replyTo, input.email);
   for (const key of ['name','email','service','website','challenge']) assert.ok(message.text.includes(input[key]));
 });

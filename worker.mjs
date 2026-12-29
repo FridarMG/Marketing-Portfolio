@@ -49,7 +49,7 @@ export default {
       const { name, email, website, service, challenge } = data;
       const prefix = url.hostname === "fridargichuki.com" ? "" : "[Staging] ";
       await env.EMAIL.send({
-        from: "enquiries@fridargichuki.com",
+        from: "hello@fridargichuki.com",
         to: env.ENQUIRY_TO,
         replyTo: email,
         subject: prefix + "New website enquiry · " + service,
