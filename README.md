@@ -14,3 +14,6 @@ Verify with `python3 scripts/heads.py --check` and `node --test`.
 Production serves static files. Cloudflare manages analytics separately.
 Reserve the analytics section in the generator for any approved future tags.
 The staging Worker overrides robots metadata, headers and robots.txt.
+It also returns 404 for /sitemap.xml and removes canonical links, JSON-LD,
+og:url, Open Graph images and Twitter image cards from HTML responses.
+Serving public/ directly shows the production metadata.
