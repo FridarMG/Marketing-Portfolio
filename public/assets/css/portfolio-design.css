@@ -322,3 +322,28 @@
   .portfolio-theme .formation-chart-header { flex-wrap:wrap; }
   .portfolio-theme .formation-hero-metrics .case-metric-value { overflow-wrap:anywhere; }
 }
+
+/* Reusable, zero-baseline comparison graphic; values remain readable without scripts. */
+.portfolio-value-comparison {
+  display:grid;
+  gap:1.35rem;
+  margin:.25rem 0 0;
+  padding:clamp(1rem,2.6vw,1.8rem);
+  border:1px solid #4e4368;
+  border-radius:13px;
+  background:var(--aubergine-panel,#383151);
+  color:#fff;
+}
+.portfolio-value-comparison h4 { color:#fff; margin:0; font-size:clamp(1.05rem,2.1vw,1.3rem); line-height:1.35; }
+.portfolio-value-bars { display:grid; gap:1.2rem; margin:0; }
+.portfolio-value-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.45rem .8rem; align-items:baseline; }
+.portfolio-value-row .portfolio-value-label { color:#f0edf8; font-size:.9rem; font-weight:600; }
+.portfolio-value-row data { margin:0; color:var(--gold,#f5cd48); font-variant-numeric:tabular-nums; font-size:clamp(1.15rem,2.6vw,1.65rem); font-weight:760; letter-spacing:-.035em; }
+.portfolio-value-track { grid-column:1/-1; height:1rem; background:#4b4268; overflow:hidden; border-radius:4px; }
+.portfolio-value-track span { display:block; width:var(--bar-width); height:100%; background:var(--gold,#f5cd48); border-radius:4px; }
+.portfolio-value-competitor data { color:#c6bce4; }
+.portfolio-value-competitor .portfolio-value-track span { background:#a79bc8; }
+.formation-section .portfolio-value-difference { display:flex; flex-wrap:wrap; align-items:baseline; gap:.5rem; color:var(--gold,#f5cd48); font-size:1rem; margin:0; }
+.formation-section .portfolio-value-difference strong { color:var(--gold,#f5cd48); font-size:clamp(1.65rem,3vw,2.25rem); line-height:1.1; }
+.portfolio-value-comparison figcaption { color:#ddd6ed; font-size:.875rem; }
+.portfolio-value-comparison figcaption a { color:#f5e9bd; }
