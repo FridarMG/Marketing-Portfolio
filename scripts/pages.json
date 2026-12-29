@@ -1,0 +1,59 @@
+{
+  "/advertising-disclosure/": {
+    "title": "Advertising Disclosure",
+    "description": "Learn how this website generates revenue through commercial partnerships, sponsored content and affiliate relationships while maintaining editorial independence.",
+    "image": "/assets/social/advertising-disclosure.webp",
+    "alt": "Advertising Disclosure — Fridar Gichuki"
+  },
+  "/case-study/companyformations/": {
+    "title": "UK Company Formation SEO Case Study",
+    "description": "Continue to the UK company formation SEO case study at its current address.",
+    "type": "article",
+    "canonical": "/case-study/uk-company-formation-seo/",
+    "robots": "noindex, follow"
+  },
+  "/case-study/": {
+    "title": "Case Studies | Fridar Gichuki",
+    "description": "Case studies on technical SEO, AI search visibility, content strategy, and website positioning.",
+    "image": "/assets/social/case-study.webp",
+    "alt": "Case Studies — Fridar Gichuki"
+  },
+  "/case-study/legaltech-saas-marketing/": {
+    "title": "B2B LegalTech SaaS Marketing Case Study",
+    "description": "How customer research, brand positioning and commercial search strategy informed a customer acquisition strategy for a LegalTech SaaS company.",
+    "type": "article",
+    "image": "/assets/social/legaltech-saas-marketing.webp",
+    "alt": "Aligning B2B SaaS marketing with how enterprise legal teams buy software."
+  },
+  "/case-study/uk-company-formation-seo/": {
+    "title": "Ranking #1 for Company Formation in the UK | SEO Case Study",
+    "description": "See how I combined technical SEO, content strategy and original tools to reach first place for “company formation” in the UK.",
+    "type": "article",
+    "image": "/assets/social/uk-company-formation-seo.webp",
+    "alt": "Ranking first for company formation in the UK."
+  },
+  "/contact/": {
+    "title": "Contact | Fridar Gichuki",
+    "description": "Message me on Upwork about your project or request a free SEO and AI visibility review.",
+    "image": "/assets/social/contact.webp",
+    "alt": "Contact — Fridar Gichuki"
+  },
+  "/": {
+    "title": "B2B Digital Marketing & Organic Growth Portfolio",
+    "description": "B2B digital marketing, technical SEO, AI search visibility, positioning and content strategy for software companies and specialist service firms.",
+    "image": "/assets/social/home.webp",
+    "alt": "Help the right buyers find and choose your business. Fridar Gichuki’s marketing portfolio."
+  },
+  "/privacy-policy/": {
+    "title": "Privacy Policy | B2B SEO & AI Search Strategist",
+    "description": "How I collect, use and protect your personal information, manage website analytics and respect your privacy. Review your rights and manage your cookie preferences.",
+    "image": "/assets/social/privacy-policy.webp",
+    "alt": "Privacy Policy — Fridar Gichuki"
+  },
+  "/terms-of-use/": {
+    "title": "Terms of Use | B2B SEO & AI Search Strategist",
+    "description": "Terms for using Fridar Gichuki’s SEO and AI search portfolio, sharing its content and requesting a free visibility review.",
+    "image": "/assets/social/terms-of-use.webp",
+    "alt": "Terms of Use — Fridar Gichuki"
+  }
+}

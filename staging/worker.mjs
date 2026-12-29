@@ -14,6 +14,14 @@ export default {
     const headers = new Headers(response.headers);
     headers.set("X-Robots-Tag", "noindex, nofollow");
     headers.set("Cache-Control", "private, no-store");
-    return new Response(response.body, { status: response.status, headers });
+    const protectedResponse = new Response(response.body, { status: response.status, headers });
+    if (!response.body || !headers.get("Content-Type")?.startsWith("text/html")) {
+      return protectedResponse;
+    }
+    return new HTMLRewriter()
+      .on('meta[name="robots"]', {
+        element(tag) { tag.setAttribute("content", "noindex, nofollow"); },
+      })
+      .transform(protectedResponse);
   },
 };
