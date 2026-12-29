@@ -288,22 +288,20 @@
   background: #f7f5fa;
   border-color: #e2dceb;
 }
-.formation-case-study .formation-closing {
-  background: radial-gradient(ellipse at 84% 16%,#ffe894 0%,transparent 58%),#f5cd48;
-  border-top: 1px solid #e9c03c;
-  color: var(--aubergine);
-}
 .formation-case-study .formation-closing p {
-  color: #453758;
+  color: #334155;
 }
 .formation-case-study .formation-closing .button {
-  background: var(--aubergine);
+  background: #173edd;
   color: #fff;
-  border-color: var(--aubergine);
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 18px;
+  font-size: 1rem;
+  font-weight: 600;
 }
 .formation-case-study .formation-closing .button:hover {
-  background: var(--aubergine-panel);
-  border-color: var(--aubergine-panel);
+  background: #1231b5;
 }
 .formation-case-study .formation-closing .text-link,
 .formation-case-study .formation-closing .text-link:hover {
@@ -367,31 +365,29 @@
   display:flex;
   flex-direction:column;
   align-items:center;
-  gap:.95rem;
-  padding:clamp(1.75rem,4vw,3rem) clamp(1.1rem,4vw,3rem);
-  background:var(--gold,#f5cd48);
-  border-radius:18px;
-  color:var(--aubergine,#25203f);
+  gap:12px;
+  padding:24px 28px;
+  background:#e8edfb;
+  border-radius:12px;
+  color:#14213d;
   text-align:center;
 }
 .formation-case-study .portfolio-cta-card h2 {
-  max-inline-size:30ch;
-  font-size:clamp(1.65rem,3vw,2.5rem);
-  line-height:1.14;
-  letter-spacing:-.04em;
+  color:inherit;
+  font-size:clamp(20px,2.1vw,28px);
+  font-weight:700;
+  line-height:1.3;
   margin:0;
   text-wrap:balance;
 }
 .portfolio-cta-card p {
-  max-inline-size:52ch;
+  max-inline-size:100%;
   font-size:clamp(.97rem,1.5vw,1.08rem);
-  line-height:1.65;
+  line-height:1.6;
   margin:0;
 }
 .formation-case-study .portfolio-cta-card .button {
   align-self:center;
-  justify-self:center;
-  margin-top:.35rem;
   max-inline-size:100%;
   white-space:normal;
   text-align:center;
@@ -406,8 +402,9 @@
   font-size:.95rem;
 }
 .formation-case-study .formation-closing .portfolio-cta-back:hover { color:var(--aubergine,#25203f); }
-@media (max-width:480px) {
-  .portfolio-cta-card { border-radius:14px; }
+@media (max-width:600px) {
+  .portfolio-cta-card { padding:20px 16px; }
+  .formation-case-study .formation-closing .button { font-size:15px; }
 }
 
 /* Keep the closing CTA in the case study's story column, at the same spacing as the cards. */
