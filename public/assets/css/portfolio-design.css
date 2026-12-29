@@ -91,7 +91,7 @@ p+ p{margin-top:14px}
 .text-link{display:inline-block;margin-left:18px;font-weight:600;font-size:13px;color:var(--ink)}
 .site-footer{border-top:1px solid var(--line);background:white}
 .footer-inner{min-height:74px;display:flex;align-items:center;justify-content:flex-end}
-.footer-policy-links{display:flex;gap:22px;font-size:13px}
+.footer-policy-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;font-size:13px}
 .formation-image-dialog{max-width:min(94vw,1200px);max-height:90vh;padding:12px;border:1px solid var(--line);border-radius:8px}
 .formation-image-dialog::backdrop{background:#25203faa}
 .formation-image-dialog form{text-align:right;margin-bottom:10px}
