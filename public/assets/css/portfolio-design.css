@@ -347,3 +347,62 @@
 .formation-section .portfolio-value-difference strong { color:var(--gold,#f5cd48); font-size:clamp(1.65rem,3vw,2.25rem); line-height:1.1; }
 .portfolio-value-comparison figcaption { color:#ddd6ed; font-size:.875rem; }
 .portfolio-value-comparison figcaption a { color:#f5e9bd; }
+
+/* Reusable compact closing CTA, contained within the page's content width. */
+.formation-case-study .formation-closing.portfolio-cta-section {
+  background:var(--white,#fff);
+  border-top:0;
+  padding-block:clamp(2.1rem,4.5vw,3.5rem);
+}
+.portfolio-cta-shell {
+  display:grid;
+  gap:1.1rem;
+  justify-items:center;
+  max-inline-size:68rem;
+}
+.portfolio-cta-card {
+  box-sizing:border-box;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:.95rem;
+  padding:clamp(1.75rem,4vw,3rem) clamp(1.1rem,4vw,3rem);
+  background:var(--gold,#f5cd48);
+  border-radius:18px;
+  color:var(--aubergine,#25203f);
+  text-align:center;
+}
+.formation-case-study .portfolio-cta-card h2 {
+  max-inline-size:30ch;
+  font-size:clamp(1.65rem,3vw,2.5rem);
+  line-height:1.14;
+  letter-spacing:-.04em;
+  margin:0;
+  text-wrap:balance;
+}
+.portfolio-cta-card p {
+  max-inline-size:52ch;
+  font-size:clamp(.97rem,1.5vw,1.08rem);
+  line-height:1.65;
+  margin:0;
+}
+.formation-case-study .portfolio-cta-card .button {
+  align-self:center;
+  justify-self:center;
+  margin-top:.35rem;
+  max-inline-size:100%;
+  white-space:normal;
+  text-align:center;
+}
+.formation-case-study .formation-closing .portfolio-cta-back {
+  color:var(--accent,#5145cd);
+  display:inline-flex;
+  gap:.45rem;
+  align-items:center;
+  font-size:.95rem;
+}
+.formation-case-study .formation-closing .portfolio-cta-back:hover { color:var(--aubergine,#25203f); }
+@media (max-width:480px) {
+  .portfolio-cta-card { border-radius:14px; }
+}
