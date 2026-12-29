@@ -356,6 +356,7 @@
 }
 .portfolio-cta-shell {
   display:grid;
+  grid-template-columns:minmax(0,1fr);
   gap:1.1rem;
   justify-items:center;
   max-inline-size:68rem;
@@ -396,6 +397,8 @@
   text-align:center;
 }
 .formation-case-study .formation-closing .portfolio-cta-back {
+  grid-area:auto;
+  justify-self:center;
   color:var(--accent,#5145cd);
   display:inline-flex;
   gap:.45rem;
