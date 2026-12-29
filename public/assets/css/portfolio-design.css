@@ -409,3 +409,13 @@
 @media (max-width:480px) {
   .portfolio-cta-card { border-radius:14px; }
 }
+
+/* Keep the closing CTA in the case study's story column, at the same spacing as the cards. */
+.formation-case-study .formation-closing.portfolio-cta-inline {
+  margin-block-start:calc(1rem - var(--formation-section-space));
+  padding-block:0 var(--formation-section-space);
+}
+.portfolio-cta-inline .portfolio-cta-shell {
+  width:100%;
+  max-inline-size:none;
+}
