@@ -35,10 +35,95 @@
 })();
 
 
-(()=>{const form=document.getElementById('growth-enquiry'), stage=document.getElementById('booking-stage'), step=document.getElementById('contact-step'), bars=document.querySelectorAll('.contact-progress span'), website=document.getElementById('enquiry-website'), service=document.getElementById('enquiry-service'), summary=document.getElementById('contact-summary');
-form.hidden=false;
-function update(){document.getElementById('summary-website').textContent=website.value?'Website: '+website.value:'';document.getElementById('summary-service').textContent=service.value?'Support: '+service.value:'';summary.hidden=!(website.value||service.value);}
-function showBooking(on){form.hidden=on;stage.hidden=!on;step.textContent=on?'Step 2 of 2 · Book your consultation':'Step 1 of 2 · Your business';bars[1].classList.toggle('active',on);}
-form.addEventListener('input',update);form.addEventListener('submit',e=>{e.preventDefault();update();showBooking(true);stage.querySelector('a').focus();});document.getElementById('contact-back').addEventListener('click',()=>{showBooking(false);website.focus();});
-const services=['Content development','Strategic marketing consulting','Strategy and implementation'];document.querySelectorAll('.pricing-button').forEach((a,i)=>a.addEventListener('click',()=>{showBooking(false);service.value=services[i]||'';update();}));
-})();
+const form = document.querySelector('#growth-enquiry');
+const submit = form.querySelector('button[type="submit"]');
+const status = document.querySelector('#enquiry-status');
+const summary = document.querySelector('#contact-summary');
+const booking = document.querySelector('#booking-stage');
+const { website, service } = form.elements;
+let widget, token, sending = false;
+
+form.hidden = false;
+function updateSummary() {
+  document.querySelector('#summary-website').textContent = website.value ? 'Website: ' + website.value : '';
+  document.querySelector('#summary-service').textContent = service.value ? 'Support: ' + service.value : '';
+  summary.hidden = !(website.value || service.value);
+}
+form.addEventListener('input', updateSummary);
+document.querySelectorAll('.pricing-button').forEach((link, i) => {
+  link.addEventListener('click', () => {
+    service.selectedIndex = i + 1;
+    updateSummary();
+  });
+});
+
+function setToken(value) {
+  token = value;
+  submit.disabled = sending || !token;
+}
+function unavailable() {
+  setToken('');
+  status.textContent = 'The spam check is unavailable. Reload the page or email me using the link below.';
+}
+
+async function loadCheck() {
+  const config = await fetch(form.action);
+  if (!config.ok) return unavailable();
+  const { sitekey } = await config.json();
+  const script = document.createElement('script');
+  script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+  script.onerror = unavailable;
+  script.onload = () => {
+    window.turnstile.ready(() => {
+      widget = window.turnstile.render('#spam-check', {
+        sitekey, action: 'enquiry', size: 'compact', theme: 'light',
+        callback(value) {
+          setToken(value);
+          if (status.textContent === 'Loading the spam check…') status.textContent = '';
+        },
+        'expired-callback': () => setToken(''),
+        'error-callback': unavailable,
+      });
+    });
+  };
+  document.head.append(script);
+}
+loadCheck().catch(unavailable);
+
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (sending || !token) return;
+  const data = Object.fromEntries(['name', 'email', 'website', 'service', 'challenge']
+    .map(key => [key, form.elements[key].value.trim()]));
+  sending = true;
+  setToken(token);
+  status.textContent = 'Sending your enquiry…';
+  try {
+    const response = await fetch(form.action, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...data, token }),
+      signal: AbortSignal.timeout(30000),
+    });
+    if (!response.ok || !(await response.json()).sent) {
+      status.textContent = response.status === 400
+        ? 'Check your name, email and website address, then try again.'
+        : response.status === 403 ? 'Please repeat the spam check and try again.'
+        : 'Unable to send. Try again or email me using the link below.';
+    } else {
+      form.hidden = true;
+      booking.hidden = false;
+      document.querySelector('#contact-step').textContent = 'Step 2 of 2 · Book your consultation';
+      document.querySelector('.contact-progress span:last-child').classList.add('active');
+      const link = booking.querySelector('a');
+      link.focus();
+      window.location.assign(link.href);
+      return;
+    }
+  } catch {
+    status.textContent = 'Delivery could not be confirmed. Check your connection or email me below.';
+  }
+  sending = false;
+  setToken('');
+  window.turnstile.reset(widget);
+});
