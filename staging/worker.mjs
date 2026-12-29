@@ -1,3 +1,5 @@
+import site from "../worker.mjs";
+
 const robotsPolicy = "User-agent: *\nDisallow: /\n";
 
 export default {
@@ -7,7 +9,7 @@ export default {
       ? new Response(request.method === "HEAD" ? null : robotsPolicy, {
           headers: { "Content-Type": "text/plain; charset=utf-8" },
         })
-      : await env.ASSETS.fetch(request);
+      : await site.fetch(request, env);
 
     const headers = new Headers(response.headers);
     headers.set("X-Robots-Tag", "noindex, nofollow");

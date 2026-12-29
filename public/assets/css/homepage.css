@@ -210,3 +210,7 @@ footer{border-top:1px solid var(--border);padding:26px 0}
 svg{vertical-align:middle}
 [hidden]{display:none!important}
 @media(max-width:420px){nav .pricing-nav{display:none}}
+#spam-check{margin-top:16px}
+#enquiry-status{font-size:14px;margin:8px 0 0}
+#growth-enquiry button:disabled{cursor:not-allowed;opacity:.7}
+.contact-summary{overflow-wrap:anywhere}

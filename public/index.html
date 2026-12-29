@@ -163,19 +163,22 @@
    <div class="enquiry-card">
     <p class="contact-step" id="contact-step">Step 1 of 2 · Your business</p><div class="contact-progress" aria-hidden="true"><span class="active"></span><span></span></div>
 
-    <noscript><a class="btn" href="https://calendar.app.google/jtToARdxrxVsJtiP8">Book a consultation</a></noscript>
-    <form id="growth-enquiry" hidden method="post">
+    <noscript>Please email your project details using the link below to arrange a consultation.</noscript>
+    <p id="enquiry-fallback" hidden>Please <a href="mailto:hello@fridargichuki.com">email me your project details</a> to arrange a complimentary 45-minute consultation.</p>
+    <form id="growth-enquiry" hidden method="post" action="/api/enquiry">
      <h3>Tell me about your project</h3>
      <div class="contact-fields">
-      <div class="contact-pair"><div class="contact-field"><label for="enquiry-name">Your name *</label><input id="enquiry-name" name="name" autocomplete="name" required placeholder="Full name"></div><div class="contact-field"><label for="enquiry-email">Work email *</label><input id="enquiry-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com"></div></div>
-      <div class="contact-field"><label for="enquiry-website">Company website *</label><input id="enquiry-website" name="website" autocomplete="url" required placeholder="yourcompany.com"></div>
+      <div class="contact-pair"><div class="contact-field"><label for="enquiry-name">Your name *</label><input id="enquiry-name" maxlength="100" name="name" autocomplete="name" required placeholder="Full name"></div><div class="contact-field"><label for="enquiry-email">Work email *</label><input id="enquiry-email" maxlength="254" name="email" type="email" autocomplete="email" required placeholder="you@company.com"></div></div>
+      <div class="contact-field"><label for="enquiry-website">Company website *</label><input id="enquiry-website" maxlength="500" name="website" autocomplete="url" required placeholder="yourcompany.com"></div>
       <div class="contact-field"><label for="enquiry-service">Where do you need support? *</label><select id="enquiry-service" name="service" required><option value="">Select a service</option><option>Content development</option><option>Strategic marketing consulting</option><option>Strategy and implementation</option><option>Standalone project</option><option>Help me decide</option></select></div>
-      <div class="contact-field"><label for="enquiry-challenge">What is your biggest marketing challenge?</label><textarea id="enquiry-challenge" name="challenge" placeholder="Tell me about your objectives, challenges and priorities."></textarea></div>
+      <div class="contact-field"><label for="enquiry-challenge">What is your biggest marketing challenge?</label><textarea id="enquiry-challenge" maxlength="3000" name="challenge" placeholder="Tell me about your objectives, challenges and priorities."></textarea></div>
      </div>
-     <button class="btn" type="submit">Next: Pick a time <span aria-hidden="true"><svg aria-hidden="true" width="18" height="18"><use href="/assets/icons.svg#arrow"></use></svg></span></button>
-     <p class="contact-note">Preview only. This form does not send your details. Read my <a href="/privacy-policy/">privacy policy</a>.</p>
+     <p class="contact-note">I’ll use your details to respond to your enquiry. Cloudflare Turnstile checks for spam. Once your enquiry is sent, Google Calendar will open so you can choose a time. Read my <a href="/privacy-policy/">privacy policy</a>.</p>
+     <div id="spam-check"></div>
+     <p id="enquiry-status" role="status">Loading the spam check…</p>
+     <button class="btn" type="submit" disabled>Send and pick a time <span aria-hidden="true"><svg aria-hidden="true" width="18" height="18"><use href="/assets/icons.svg#arrow"></use></svg></span></button>
     </form>
-    <div id="booking-stage" hidden><h3>Choose a time to speak</h3><p>Book a complimentary 30-minute consultation through Google Calendar.</p><p class="contact-note" role="status">Preview only: your enquiry has not been sent.</p><a class="btn" href="https://calendar.app.google/jtToARdxrxVsJtiP8" target="_blank" rel="noopener noreferrer">View available times <svg aria-hidden="true" width="18" height="18"><use href="/assets/icons.svg#arrow"></use></svg></a><button class="contact-back" type="button" id="contact-back">← Edit your details</button></div>
+    <div id="booking-stage" hidden><h3>Choose a time to speak</h3><p>Book a complimentary 45-minute consultation through Google Calendar.</p><p class="contact-note" role="status">Enquiry sent. If Google Calendar doesn’t open, use the link below.</p><a class="btn" href="https://calendar.app.google/jtToARdxrxVsJtiP8" target="_blank" rel="noopener noreferrer">View available times <svg aria-hidden="true" width="18" height="18"><use href="/assets/icons.svg#arrow"></use></svg></a></div>
     <p class="contact-alternative">Prefer to discuss a standalone project by email? <a href="mailto:hello@fridargichuki.com">Send me an email.</a></p>
    </div>
    <aside class="consultation-card"><p class="contact-step">YOUR INITIAL CONSULTATION</p><h3>Your business growth opportunities</h3><p>Before our meeting, I’ll look at the areas most relevant to your business.</p>
