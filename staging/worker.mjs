@@ -13,7 +13,7 @@ export default {
 
     const headers = new Headers(response.headers);
     headers.set("X-Robots-Tag", "noindex, nofollow");
-    headers.set("Cache-Control", "private, no-store");
+    headers.set("Cache-Control", "private, no-store, no-transform");
     const protectedResponse = new Response(response.body, { status: response.status, headers });
     if (!response.body || !headers.get("Content-Type")?.startsWith("text/html")) {
       return protectedResponse;
