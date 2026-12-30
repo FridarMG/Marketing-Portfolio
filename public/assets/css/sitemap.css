@@ -1,0 +1,16 @@
+@layer page {
+  body { min-block-size: 100svh; display: flex; flex-direction: column; }
+  main { flex: 1; }
+  h1 { font-size: clamp(2.25rem, 5vw, 3.25rem); letter-spacing: -.045em; }
+  .sitemap {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 2rem;
+  }
+  .sitemap section { border-block-start: 1px solid var(--line); padding-block-start: 1.5rem; }
+  .sitemap h2 { font-size: 1.375rem; letter-spacing: -.025em; }
+  .sitemap ul { list-style: none; padding: 0; margin: .75rem 0 0; }
+  .sitemap a { display: inline-block; padding-block: .5rem; color: var(--accent); }
+  .sitemap a:hover { color: var(--ink); }
+  .site-footer { border-block-start: 1px solid var(--line); }
+}

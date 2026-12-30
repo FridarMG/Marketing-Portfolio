@@ -14,3 +14,6 @@ Verify with `python3 scripts/heads.py --check` and `node --test`.
 Production serves static files. Cloudflare manages analytics separately.
 Reserve the analytics section in the generator for any approved future tags.
 The staging Worker overrides robots metadata, headers and robots.txt.
+Wrangler runs `node staging/build.mjs` from the project root via the staging
+configuration's build hook. The generated `staging/.wrangler/staging-public/`
+omits both sitemaps, the sitemap stylesheet and all footer links to the sitemap.
