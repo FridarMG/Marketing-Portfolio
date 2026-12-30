@@ -1,0 +1,7 @@
+{
+  "name": "marketing-portfolio",
+  "private": true,
+  "devDependencies": {
+    "postcss": "8.5.32"
+  }
+}

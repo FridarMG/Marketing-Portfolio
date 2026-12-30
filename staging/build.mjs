@@ -1,3 +1,4 @@
+import { hybridStyles } from './styles.mjs';
 import { build } from '../scripts/build.mjs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -13,4 +14,4 @@ build(output, excluded, (html, page) => {
   }
 
   return staging;
-});
+}, hybridStyles);

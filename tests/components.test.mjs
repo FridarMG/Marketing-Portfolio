@@ -128,11 +128,12 @@ test('source footer links resolve to registered pages and appear once per eligib
 });
 
 test('staging omits the sitemap and leaves production footer links intact', async t => {
-  const { cpSync, existsSync } = await import('node:fs');
+  const { cpSync, existsSync, readdirSync, symlinkSync } = await import('node:fs');
   const { execFileSync } = await import('node:child_process');
   const root = mkdtempSync(join(tmpdir(), 'footer-stage-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
-  for (const entry of ['scripts', 'public', 'public/assets/css', 'staging/build.mjs']) {
+  symlinkSync(new URL('../node_modules', import.meta.url), join(root, 'node_modules'), 'dir');
+  for (const entry of ['scripts', 'public', 'public/assets/css', 'staging/build.mjs', 'staging/styles.mjs']) {
     cpSync(new URL('../' + entry, import.meta.url), join(root, entry), {
       recursive: true, filter: file => !String(file).endsWith('/public/assets'),
     });
@@ -145,8 +146,32 @@ test('staging omits the sitemap and leaves production footer links intact', asyn
   assert.match(source, /href="\/sitemap"/);
   assert.doesNotMatch(staged, /\/sitemap|<li>\s*<\/li>/);
   assert.match(staged, /href="\/advertising-disclosure"/);
-  assert.doesNotMatch(staged, /<link rel="stylesheet"/);
-  assert.ok(staged.includes(readFileSync(join(root, 'public/assets/css/homepage.css'), 'utf8')));
+  const { createHash } = await import('node:crypto');
+  const shared = new Set();
+  for (const file of readdirSync(output, { recursive: true }).filter(f => f.endsWith('.html'))) {
+    const head = readFileSync(join(output, file), 'utf8').split('</head>')[0];
+    assert.match(head, /\.global-header\{position:sticky/, file);
+    assert.doesNotMatch(head, /\.enquiry-card\{/, file);
+    const shortIndex = file === 'case-study/index.html';
+    if (shortIndex) assert.match(head, /\.global-footer-panel\{/);
+    else assert.doesNotMatch(head, /\.global-footer-panel\{/);
+    const links = [...head.matchAll(/<link rel="stylesheet" href="([^"]+)" media="print" onload="[^"]+">/g)];
+    assert.ok(links.some(([, url]) => url.includes('global-navigation-')), file);
+    for (const [, url] of links) {
+      const css = readFileSync(join(output, url), 'utf8');
+      const hash = createHash('sha256').update(css).digest('hex').slice(0, 12);
+      assert.ok(url.endsWith('-' + hash + '.css'), url);
+      assert.ok(head.includes(`<noscript><link rel="stylesheet" href="${url}"></noscript>`), file);
+      if (url.includes('global-navigation-')) {
+        if (!shortIndex) shared.add(url);
+        assert.match(css, /\.enquiry-card:modal/);
+        if (!shortIndex) assert.match(css, /\.global-footer-panel/);
+      }
+    }
+  }
+  assert.equal(shared.size, 1);
+  assert.match(staged, /\.hero-grid\{/);
+  assert.doesNotMatch(staged, /\.pricing-card\{/);
 });
 
 test('Contact uses one shared form and the former page redirects to the inline fallback', () => {

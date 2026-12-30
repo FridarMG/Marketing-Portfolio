@@ -17,7 +17,7 @@ function inlineStyles(html) {
     });
 }
 
-export function build(output, excluded = new Set(), transform = html => html) {
+export function build(output, excluded = new Set(), transform = html => html, styles = inlineStyles) {
   const pages = [];
 
   generate({ check: true });
@@ -35,7 +35,7 @@ export function build(output, excluded = new Set(), transform = html => html) {
 
   for (const page of pages) {
     const html = readFileSync(page, 'utf8');
-    writeFileSync(page, inlineStyles(transform(html, page)));
+    writeFileSync(page, styles(transform(html, page), output));
   }
 }
 
