@@ -16,7 +16,7 @@
     "navLabel": "Case studies",
     "navOrder": 20,
     "navOverview": "All case studies",
-    "footerGroup": "Portfolio",
+    "footerGroup": "Explore",
     "footerLabel": "Case Studies",
     "footerOrder": 0
   },
@@ -85,7 +85,7 @@
     "description": "Explore sample SEO reports and see how to turn technical findings into a practical plan for your website.",
     "navLabel": "Resources",
     "navOrder": 30,
-    "footerGroup": "Portfolio",
+    "footerGroup": "Explore",
     "footerOrder": 5,
     "footerLabel": "Resources"
   },
@@ -97,6 +97,11 @@
   "/resources/nextjs-technical-seo-audit-example": {
     "title": "Next.js Technical SEO Audit Example (Free PDF)",
     "description": "Explore an anonymised Next.js technical SEO audit covering Core Web Vitals, server response, JavaScript rendering and prioritised recommendations.",
+    "type": "article"
+  },
+  "/resources/website-migration-seo-audit-example": {
+    "title": "Website Migration SEO Audit Report Example",
+    "description": "Explore an anonymised website migration SEO audit covering staging readiness, content preservation, structured data and prioritised launch risks.",
     "type": "article"
   }
 }

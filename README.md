@@ -101,12 +101,12 @@ back-to-top link. The component build supplies the current UTC year.
 Use the same canonical entries without trailing slashes in `scripts/pages.json`
 for both menus. Footer links always use the registered page path.
 
-- Set `footerGroup` to `About`, `Expertise`, `Portfolio` or `Legal`. Change the
+- Set `footerGroup` to `About`, `Expertise`, `Explore` or `Legal`. Change the
   order of sections in `footerGroups` in `scripts/components.mjs`. Groups with
   no eligible links disappear automatically.
 - Set `footerLabel` to override `navLabel` or, if absent, the page title.
   Set numeric `footerOrder` to override `navOrder`. Lower numbers appear first.
-- Only pages with an explicit `footerGroup` appear in the footer. Keep Portfolio
+- Only pages with an explicit `footerGroup` appear in the footer. Keep Explore
   limited to the Case Studies and Resources hubs. Adding a case study to a
   header dropdown leaves the footer unchanged.
 - To publish an expertise or service page, add its real index.html and register

@@ -52,7 +52,7 @@ export function navigation(pages, current) {
   return markup.join('\n      ');
 }
 
-const footerGroups = ['About', 'Expertise', 'Portfolio', 'Legal'];
+const footerGroups = ['About', 'Expertise', 'Explore', 'Legal'];
 
 export function footerNavigation(pages, current) {
   const groups = new Map(footerGroups.map(name => [name, []]));
