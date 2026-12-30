@@ -1,3 +1,4 @@
+
 {
   "/advertising-disclosure/": {
     "title": "Advertising Disclosure",
@@ -23,14 +24,20 @@
     "description": "How customer research, brand positioning and commercial search strategy informed a customer acquisition strategy for a LegalTech SaaS company.",
     "type": "article",
     "image": "/assets/social/legaltech-saas-marketing.webp",
-    "alt": "Aligning B2B SaaS marketing with how enterprise legal teams buy software."
+    "alt": "Aligning B2B SaaS marketing with how enterprise legal teams buy software.",
+    "navLabel": "B2B LegalTech SaaS Marketing",
+    "navGroup": "Case studies",
+    "navOrder": 2
   },
   "/case-study/uk-company-formation-seo/": {
     "title": "Ranking #1 for Company Formation in the UK | SEO Case Study",
     "description": "See how I combined technical SEO, content strategy and original tools to reach first place for “company formation” in the UK.",
     "type": "article",
     "image": "/assets/social/uk-company-formation-seo.webp",
-    "alt": "Ranking first for company formation in the UK."
+    "alt": "Ranking first for company formation in the UK.",
+    "navLabel": "UK Company Formation SEO",
+    "navGroup": "Case studies",
+    "navOrder": 1
   },
   "/contact/": {
     "title": "Contact | Fridar Gichuki",
