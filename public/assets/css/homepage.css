@@ -179,26 +179,15 @@ p{margin:0 0 16px}
 .contact-intro{max-width:780px;margin-bottom:28px}
 .contact-intro p{margin-bottom:0}
 .contact-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:start}
-.enquiry-card,.consultation-card{border:1px solid var(--border);border-radius:12px;padding:30px;background:white;min-width:0}
+.consultation-card{border:1px solid var(--border);border-radius:12px;padding:30px;background:white;min-width:0}
 .consultation-card{background:var(--soft)}
 @media(min-width:851px){.consultation-card{position:sticky;top:106px;align-self:start}}
 .contact-step{font-size:13px;font-weight:700;color:var(--blue);margin:0 0 12px}
-.contact-progress{display:flex;gap:8px;margin-bottom:24px}.contact-progress span{height:4px;background:var(--border);flex:1;border-radius:4px}.contact-progress span.active{background:var(--blue)}
-.enquiry-card h3,.consultation-card h3{font-size:26px;margin:0 0 16px}
-.contact-fields{display:grid;gap:17px}.contact-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.contact-field{display:grid;gap:7px;min-width:0}.contact-field label{font-size:14px;font-weight:600;color:var(--navy)}
-.contact-field input,.contact-field select,.contact-field textarea{width:100%;min-width:0;box-sizing:border-box;border:1px solid #AAB5C5;border-radius:7px;padding:12px;font:inherit;font-size:15px;background:#fff;color:var(--navy)}
-.contact-field textarea{resize:vertical;min-height:110px}.contact-field :focus{outline:2px solid var(--blue);outline-offset:2px}
-.enquiry-card .btn{width:100%;cursor:pointer;margin-top:20px;font-family:inherit}.contact-note{font-size:12px;color:var(--muted);margin:12px 0 0}.contact-note a,.contact-alternative a,.contact-back{color:var(--blue);text-decoration:underline}
-.consultation-item{display:grid;grid-template-columns:36px 1fr;gap:12px;margin:20px 0}.consultation-icon{display:grid;place-items:center;width:36px;height:36px;background:#fff;border:1px solid var(--border);border-radius:8px;color:var(--blue);font-size:17px;font-weight:700}.consultation-item h4{font-size:16px;margin:0 0 4px}.consultation-item p{font-size:14px;margin:0;line-height:1.6}.contact-summary{background:#fff;border:1px solid var(--border);border-radius:8px;padding:15px;margin:20px 0;font-size:14px;overflow-wrap:anywhere}.contact-summary p{margin:5px 0}.contact-alternative{font-size:14px;margin:20px 0 0}.contact-back{border:0;background:none;font:inherit;font-size:14px;cursor:pointer;padding:12px 0}.contact-layout [hidden]{display:none!important}
-@media(max-width:850px){.contact-layout{grid-template-columns:1fr}.enquiry-card,.consultation-card{padding:23px}}@media(max-width:480px){.contact-pair{grid-template-columns:1fr}}
+.consultation-card h3{font-size:26px;margin:0 0 16px}
+.consultation-item{display:grid;grid-template-columns:36px 1fr;gap:12px;margin:20px 0}.consultation-icon{display:grid;place-items:center;width:36px;height:36px;background:#fff;border:1px solid var(--border);border-radius:8px;color:var(--blue);font-size:17px;font-weight:700}.consultation-item h4{font-size:16px;margin:0 0 4px}.consultation-item p{font-size:14px;margin:0;line-height:1.6}.contact-summary{background:#fff;border:1px solid var(--border);border-radius:8px;padding:15px;margin:20px 0;font-size:14px;overflow-wrap:anywhere}.contact-summary p{margin:5px 0}.contact-alternative{font-size:14px;margin:20px 0 0}
+@media(max-width:850px){.contact-layout{grid-template-columns:1fr}.consultation-card{padding:23px}}
 
 .skip-link{position:fixed;top:-6rem;left:1rem;background:white;padding:.75rem;z-index:30}
 .skip-link:focus{top:1rem}
 svg{vertical-align:middle}
 [hidden]{display:none!important}
-
-#spam-check{margin-top:16px}
-#enquiry-status{font-size:14px;margin:8px 0 0}
-#growth-enquiry button:disabled{cursor:not-allowed;opacity:.7}
-.contact-summary{overflow-wrap:anywhere}

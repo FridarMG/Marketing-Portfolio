@@ -47,16 +47,6 @@
     "navGroup": "Case studies",
     "navOrder": 1
   },
-  "/contact/": {
-    "title": "Contact | Fridar Gichuki",
-    "description": "Message me on Upwork about your project or request a free SEO and AI visibility review.",
-    "image": "/assets/social/contact.webp",
-    "alt": "Contact — Fridar Gichuki",
-    "navLabel": "Contact",
-    "navOrder": 100,
-    "navHref": "/#contact",
-    "navButton": true
-  },
   "/": {
     "title": "B2B Digital Marketing & Organic Growth Portfolio",
     "description": "B2B digital marketing, technical SEO, AI search visibility, positioning and content strategy for software companies and specialist service firms.",
@@ -64,7 +54,13 @@
     "alt": "Help the right buyers find and choose your business. Fridar Gichuki’s marketing portfolio.",
     "navLabel": "Home",
     "navOrder": 0,
-    "footerGroup": "About"
+    "footerGroup": "About",
+    "navAction": {
+      "navLabel": "Contact",
+      "navOrder": 100,
+      "navHref": "/#contact",
+      "navButton": true
+    }
   },
   "/privacy-policy/": {
     "title": "Privacy Policy | B2B SEO & AI Search Strategist",
@@ -77,7 +73,7 @@
   },
   "/sitemap/": {
     "title": "Sitemap | Fridar Gichuki",
-    "description": "Browse Fridar Gichuki’s marketing portfolio, case studies, contact page and website policies.",
+    "description": "Browse Fridar Gichuki’s marketing portfolio, case studies and website policies.",
     "footerGroup": "Legal",
     "footerOrder": 4,
     "footerLabel": "Sitemap"

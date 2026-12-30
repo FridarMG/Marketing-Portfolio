@@ -41,7 +41,8 @@ jobs:
           output = Path("redirect-site")
           output.mkdir(exist_ok=True)
 
-          for source in Path("public").rglob("*.html"):
+          # Keep the former Contact URL working on the legacy GitHub Pages host.
+          for source in [*Path("public").rglob("*.html"), Path("public/contact/index.html")]:
               relative = source.relative_to("public")
               path = relative.as_posix()
 
