@@ -38,8 +38,17 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
 
   <!-- Resource Hints -->
+  <link rel="preload" href="/assets/fonts/montserrat-a158c1a5663f.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- Stylesheets -->
+  <style>
+    @font-face { font-family: Montserrat; src: url("/assets/fonts/montserrat-a158c1a5663f.woff2") format("woff2"); font-weight: 400; font-variation-settings: "wght" 400; font-display: swap; }
+    @font-face { font-family: "Montserrat Fallback"; src: local("Arial"); font-weight: 400; size-adjust: 113.15%; ascent-override: 85.55%; descent-override: 22.18%; line-gap-override: 0%; font-display: swap; }
+    @font-face { font-family: Montserrat; src: url("/assets/fonts/montserrat-a158c1a5663f.woff2") format("woff2"); font-weight: 600; font-variation-settings: "wght" 600; font-display: swap; }
+    @font-face { font-family: "Montserrat Fallback"; src: local("Arial Bold"), local("Arial-BoldMT"); font-weight: 600; size-adjust: 108.30%; ascent-override: 89.38%; descent-override: 23.18%; line-gap-override: 0%; font-display: swap; }
+    @font-face { font-family: Montserrat; src: url("/assets/fonts/montserrat-a158c1a5663f.woff2") format("woff2"); font-weight: 700; font-variation-settings: "wght" 700; font-display: swap; }
+    @font-face { font-family: "Montserrat Fallback"; src: local("Arial Bold"), local("Arial-BoldMT"); font-weight: 700; size-adjust: 110.26%; ascent-override: 87.79%; descent-override: 22.76%; line-gap-override: 0%; font-display: swap; }
+  </style>
   <link rel="stylesheet" href="/assets/css/base.css?v=3">
   <link rel="stylesheet" href="/assets/css/home.css?v=10">
   <link rel="stylesheet" href="/assets/css/privacy-policy.css?v=5">
@@ -59,13 +68,21 @@
       <img src="/assets/images/logo.webp" width="720" height="240" alt="Fridar Gichuki">
     </a>
     <nav class="global-nav" aria-label="Main navigation">
-      <a href="/">Home</a>
       <details class="global-dropdown" name="primary-navigation">
         <summary>Case studies</summary>
         <ul class="global-dropdown-menu">
           <li><a href="/case-study">All case studies</a></li>
           <li><a href="/case-study/uk-company-formation-seo">UK Company Formation SEO</a></li>
           <li><a href="/case-study/legaltech-saas-marketing">B2B LegalTech SaaS Marketing</a></li>
+        </ul>
+      </details>
+      <details class="global-dropdown" name="primary-navigation">
+        <summary>Resources</summary>
+        <ul class="global-dropdown-menu">
+          <li><a href="/resources">All resources</a></li>
+          <li><a href="/resources/technical-seo-audit-report-example">Technical SEO Audit Example</a></li>
+          <li><a href="/resources/nextjs-technical-seo-audit-example">Next.js Technical SEO Audit Example</a></li>
+          <li><a href="/resources/website-migration-seo-audit-example">Website Migration SEO Audit Example</a></li>
         </ul>
       </details>
       <a class="global-contact" href="/#contact">Contact</a>
@@ -617,12 +634,12 @@
 <footer class="global-footer container wrap">
   <div class="global-footer-panel">
     <div class="global-footer-identity">
-      <a class="global-footer-name" href="/privacy-policy#top" aria-label="Fridar Gichuki, back to top">Fridar Gichuki</a>
-      <p class="global-footer-title">B2B SaaS SEO &amp; AI Search Strategist</p>
-      <p>Helping B2B companies get found, get recommended and turn search visibility into qualified demos and customers.</p>
+      <a class="global-footer-logo" href="/privacy-policy#top" aria-label="Fridar Gichuki, back to top">
+        <img src="/assets/images/logo.webp" width="720" height="240" alt="Fridar Gichuki">
+      </a>
+      <p>B2B SEO and AI Search Consultant for software and specialist service firms.</p>
       <div class="global-footer-credits">
-        <p>© 2026 Fridar Gichuki. All rights reserved.</p>
-        <p>Independent Digital Marketing Consultant.</p>
+        <p>© 2027 Fridar Gichuki. All rights reserved.</p>
       </div>
     </div>
     <nav aria-label="Footer">
@@ -633,11 +650,10 @@
         </ul>
       </div>
       <div>
-        <h2>Portfolio</h2>
+        <h2>Explore</h2>
         <ul>
           <li><a href="/case-study">Case Studies</a></li>
-          <li><a href="/case-study/uk-company-formation-seo">UK Company Formation SEO</a></li>
-          <li><a href="/case-study/legaltech-saas-marketing">B2B LegalTech SaaS Marketing</a></li>
+          <li><a href="/resources">Resources</a></li>
         </ul>
       </div>
       <div>

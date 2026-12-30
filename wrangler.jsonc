@@ -12,8 +12,9 @@
   "observability": {
     "enabled": true
   },
+  "build": { "command": "node scripts/build.mjs", "watch_dir": "public" },
   "assets": {
-    "directory": "public",
+    "directory": ".wrangler/production-public",
     "binding": "ASSETS",
     "html_handling": "drop-trailing-slash",
     "run_worker_first": [

@@ -17,9 +17,9 @@ function eligible(path, page) {
 
 export function navigation(pages, current) {
   const items = Object.entries(pages)
-    .filter(([path, page]) => eligible(path, page) && page.navLabel)
+    .filter(([path, page]) => eligible(path, page))
     .flatMap(([path, page]) => {
-      const links = [{ ...page, href: page.navHref ?? path }];
+      const links = page.navLabel ? [{ ...page, href: page.navHref ?? path }] : [];
       if (page.navAction) links.push({ ...page.navAction, href: page.navAction.navHref });
       return links;
     })
@@ -52,17 +52,14 @@ export function navigation(pages, current) {
   return markup.join('\n      ');
 }
 
-const footerGroups = ['About', 'Expertise', 'Portfolio', 'Legal'];
+const footerGroups = ['About', 'Expertise', 'Explore', 'Legal'];
 
 export function footerNavigation(pages, current) {
   const groups = new Map(footerGroups.map(name => [name, []]));
-  const inherited = new Map(Object.values(pages)
-    .filter(page => page.navLabel && page.navOverview && page.footerGroup)
-    .map(page => [page.navLabel, page.footerGroup]));
 
   for (const [path, page] of Object.entries(pages)) {
     if (!eligible(path, page)) continue;
-    const group = page.footerGroup ?? inherited.get(page.navGroup);
+    const group = page.footerGroup;
     if (!group) continue;
     const label = page.footerLabel ?? page.navLabel ?? page.title;
     if (!groups.has(group) || !label?.trim() || !/^\/(?:[a-z0-9-]+(?:\/[a-z0-9-]+)*)?$/.test(path)) {
@@ -87,7 +84,7 @@ export function footerNavigation(pages, current) {
   return sections.join('\n      ');
 }
 
-export function generate({ directory = root, check = false, year = new Date().getUTCFullYear() } = {}) {
+export function generate({ directory = root, check = false, year = Math.max(2027, new Date().getUTCFullYear()) } = {}) {
   const read = name => readFileSync(join(directory, 'scripts', name), 'utf8');
   const pages = JSON.parse(read('pages.json'));
   const template = read('header.html').trim();

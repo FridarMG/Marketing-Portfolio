@@ -95,21 +95,20 @@ Edit identity, copyright wording and professional details in
 `scripts/footer.html`. Keep its template placeholders and style the shared
 components in `public/assets/css/global-navigation.css`. Each published page
 needs one pair of `<!-- GLOBAL FOOTER START -->` and `<!-- GLOBAL FOOTER END -->`
-markers after the main content. Give the body `id="top"` for the footer name's
-back-to-top link. The component build supplies the current UTC year.
+markers after the main content. Give the body `id="top"` for the footer logo's
+back-to-top link. The component build uses 2027 or the current UTC year, whichever is later.
 
 Use the same canonical entries without trailing slashes in `scripts/pages.json`
 for both menus. Footer links always use the registered page path.
 
-- Set `footerGroup` to `About`, `Expertise`, `Portfolio` or `Legal`. Change the
+- Set `footerGroup` to `About`, `Expertise`, `Explore` or `Legal`. Change the
   order of sections in `footerGroups` in `scripts/components.mjs`. Groups with
   no eligible links disappear automatically.
 - Set `footerLabel` to override `navLabel` or, if absent, the page title.
   Set numeric `footerOrder` to override `navOrder`. Lower numbers appear first.
-- Children whose `navGroup` matches a dropdown directory's `navLabel` inherit
-  its footer group. New case studies need only their usual header metadata.
-  Set `footerGroup` to false to opt out, or specify another group to move a link.
-  Pages without a direct or inherited group stay out of the footer.
+- Only pages with an explicit `footerGroup` appear in the footer. Keep Explore
+  limited to the Case Studies and Resources hubs. Adding a case study to a
+  header dropdown leaves the footer unchanged.
 - To publish an expertise or service page, add its real index.html and register
   its metadata with `"footerGroup": "Expertise"`, a short `footerLabel` and
   a numeric `footerOrder`. Add header fields only if needed. Remove
@@ -149,3 +148,23 @@ redirect to the homepage section. Without JavaScript the section offers email.
 `public/assets/js/enquiry.js` starts Turnstile on the homepage and on first
 opening elsewhere. Keep the service options aligned with the Worker. Calendar
 opens only after the Worker confirms a verified enquiry and email delivery.
+
+## Font delivery
+
+Run `node scripts/build.mjs` to preview the production assets in
+`.wrangler/production-public`. Both Wrangler builds inline local stylesheets
+so CSS downloads do not compete with the font preload. Continue editing the
+CSS in `public/assets/css`. Use root-relative URLs for local resources.
+
+The head generator shares one Montserrat v9 Latin variable font across pages.
+The original upright source is Google Fonts' ofl/montserrat/Montserrat[wght].ttf
+under the included OFL. To regenerate with fontTools and Brotli, run
+
+```sh
+fonttools varLib.instancer 'Montserrat[wght].ttf' wght=400:700 -o range.ttf
+fonttools subset range.ttf --unicodes='U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212,U+2215,U+2264-2265,U+FEFF,U+FFFD' --flavor=woff2 --output-file=montserrat.woff2
+```
+
+For a new subset, use the first 12 SHA-256 hex digits in the filename,
+update `public/_headers` and `scripts/heads.py`, and regenerate heads.
+Check coverage before adding content in other scripts.

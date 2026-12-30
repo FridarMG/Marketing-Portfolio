@@ -14,8 +14,10 @@ test('published headers are in sync and only the matching destination is current
   for (const path of Object.keys(pages)) {
     const html = navigation(pages, path);
     const links = [...html.matchAll(/href="([^"]+)"( aria-current="page")?/g)];
-    const destinations = ['/', '/case-study', '/case-study/uk-company-formation-seo',
-      '/case-study/legaltech-saas-marketing', '/#contact'];
+    const destinations = ['/case-study', '/case-study/uk-company-formation-seo',
+      '/case-study/legaltech-saas-marketing', '/resources',
+      '/resources/technical-seo-audit-report-example', '/resources/nextjs-technical-seo-audit-example',
+      '/resources/website-migration-seo-audit-example', '/#contact'];
     assert.deepEqual(links.map(link => link[1]), destinations);
     assert.deepEqual(links.filter(link => link[2]).map(link => link[1]),
       destinations.filter(href => href === path));
@@ -73,18 +75,19 @@ test('check is read-only, generation is repeatable and preserves semantic conten
   assert.throws(() => generate({ directory }), /header slot/);
 });
 
-test('footer inherits case studies while keeping independent labels, groups and visibility', () => {
+test('footer includes only explicitly assigned pages and preserves labels and ordering', () => {
   const pages = {
-    '/work': { navLabel: 'Work', navOverview: 'All work', footerGroup: 'Portfolio', footerOrder: 0 },
+    '/work': { navLabel: 'Work', navOverview: 'All work', footerGroup: 'Explore', footerOrder: 0 },
     '/second': { navLabel: 'Second', navGroup: 'Work', navOrder: 2 },
-    '/first': { navLabel: 'First', navGroup: 'Work', navOrder: 1, footerLabel: 'First & best' },
+    '/first': { navLabel: 'First', navGroup: 'Work', navOrder: 1, footerGroup: 'Explore', footerLabel: 'First & best' },
     '/hidden': { navLabel: 'Hidden', navGroup: 'Work', footerGroup: false },
     '/header-only': { navLabel: 'Header only' },
   };
   const html = footerNavigation(pages, '/first');
-  assert.match(html, /Portfolio.*Work.*href="\/first" aria-current="page">First &amp; best.*Second/s);
-  assert.doesNotMatch(html, /Hidden|Header only|Expertise|Legal|About/);
+  assert.match(html, /Explore.*Work.*href="\/first" aria-current="page">First &amp; best/s);
+  assert.doesNotMatch(html, /Second|Hidden|Header only|Expertise|Legal|About/);
   assert.match(navigation(pages, '/'), /Hidden/);
+  pages['/second'].footerGroup = 'Explore';
   pages['/second'].footerOrder = -1;
   assert.match(footerNavigation(pages, '/'), /Second.*First/s);
 });
@@ -117,6 +120,8 @@ test('source footer links resolve to registered pages and appear once per eligib
     assert.doesNotMatch(html, /footer-policy-links|site-footer|footer-row/);
     const links = [...footerNavigation(pages, path).matchAll(/href="([^"]+)"/g)].map(match => match[1]);
     assert.equal(links.length, new Set(links).size);
+    assert.ok(links.includes('/'));
+    assert.deepEqual(links.filter(link => link.startsWith('/resources')), ['/resources']);
     assert.ok(links.includes('/sitemap'));
     for (const href of links) assert.ok(pages[href]);
   }
@@ -127,7 +132,7 @@ test('staging omits the sitemap and leaves production footer links intact', asyn
   const { execFileSync } = await import('node:child_process');
   const root = mkdtempSync(join(tmpdir(), 'footer-stage-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
-  for (const entry of ['scripts', 'public', 'staging/build.mjs']) {
+  for (const entry of ['scripts', 'public', 'public/assets/css', 'staging/build.mjs']) {
     cpSync(new URL('../' + entry, import.meta.url), join(root, entry), {
       recursive: true, filter: file => !String(file).endsWith('/public/assets'),
     });
@@ -140,6 +145,8 @@ test('staging omits the sitemap and leaves production footer links intact', asyn
   assert.match(source, /href="\/sitemap"/);
   assert.doesNotMatch(staged, /\/sitemap|<li>\s*<\/li>/);
   assert.match(staged, /href="\/advertising-disclosure"/);
+  assert.doesNotMatch(staged, /<link rel="stylesheet"/);
+  assert.ok(staged.includes(readFileSync(join(root, 'public/assets/css/homepage.css'), 'utf8')));
 });
 
 test('Contact uses one shared form and the former page redirects to the inline fallback', () => {

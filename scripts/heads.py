@@ -11,6 +11,29 @@ PAGES = json.loads((ROOT / 'scripts/pages.json').read_text())
 SITE = 'https://fridargichuki.com'
 INDEX = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
 
+FONT = '/assets/fonts/montserrat-a158c1a5663f.woff2'
+
+
+def font_styles(path):
+    # Scope SemiBold to the homepage hero so other homepage elements
+    # requesting 600 keep their historical match to Bold.
+    faces = []
+    for weight in (400, 600, 700):
+        family = 'Montserrat Hero' if path == '/' and weight == 600 else 'Montserrat'
+        faces.append(
+            f'@font-face {{ font-family: {family}; src: url("{FONT}") format("woff2"); '
+            f'font-weight: {weight}; font-variation-settings: "wght" {weight}; font-display: swap; }}')
+        # Width ratios measured against Arial using the site's text. Montserrat
+        # v9 ascent/descent are 968/251 units per em, with zero line gap.
+        scale = {400: 1.1315, 600: 1.0830, 700: 1.1026}[weight]
+        local = 'local("Arial")' if weight == 400 else 'local("Arial Bold"), local("Arial-BoldMT")'
+        faces.append(
+            f'@font-face {{ font-family: "{family} Fallback"; src: {local}; '
+            f'font-weight: {weight}; size-adjust: {scale:.2%}; ascent-override: {0.968/scale:.2%}; '
+            f'descent-override: {0.251/scale:.2%}; line-gap-override: 0%; font-display: swap; }}')
+    return ['<style>', *['  ' + face for face in faces], '</style>']
+
+
 def public_url(path):
     return SITE + path.rstrip('/')
 
@@ -48,8 +71,8 @@ def render(path, page, old):
         'Open Graph': [f'<meta property="og:{k}" content="{v}">' for k, v in og.items()],
         'Twitter / X': [f'<meta name="twitter:{k}" content="{v}">' for k, v in twitter.items()],
         'Favicons and Brand Assets': icons,
-        'Resource Hints': [],
-        'Stylesheets': styles,
+        'Resource Hints': [f'<link rel="preload" href="{FONT}" as="font" type="font/woff2" crossorigin>'],
+        'Stylesheets': [*font_styles(path), *styles],
         'Structured Data': schema,
         'Analytics and Tracking': [],  # Cloudflare handles production analytics at the edge.
     }
