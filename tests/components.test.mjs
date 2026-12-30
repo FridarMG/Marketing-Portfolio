@@ -14,8 +14,10 @@ test('published headers are in sync and only the matching destination is current
   for (const path of Object.keys(pages)) {
     const html = navigation(pages, path);
     const links = [...html.matchAll(/href="([^"]+)"( aria-current="page")?/g)];
-    const destinations = ['/', '/case-study', '/case-study/uk-company-formation-seo',
-      '/case-study/legaltech-saas-marketing', '/resources', '/#contact'];
+    const destinations = ['/case-study', '/case-study/uk-company-formation-seo',
+      '/case-study/legaltech-saas-marketing', '/resources',
+      '/resources/technical-seo-audit-report-example', '/resources/nextjs-technical-seo-audit-example',
+      '/resources/website-migration-seo-audit-example', '/#contact'];
     assert.deepEqual(links.map(link => link[1]), destinations);
     assert.deepEqual(links.filter(link => link[2]).map(link => link[1]),
       destinations.filter(href => href === path));
@@ -118,6 +120,8 @@ test('source footer links resolve to registered pages and appear once per eligib
     assert.doesNotMatch(html, /footer-policy-links|site-footer|footer-row/);
     const links = [...footerNavigation(pages, path).matchAll(/href="([^"]+)"/g)].map(match => match[1]);
     assert.equal(links.length, new Set(links).size);
+    assert.ok(links.includes('/'));
+    assert.deepEqual(links.filter(link => link.startsWith('/resources')), ['/resources']);
     assert.ok(links.includes('/sitemap'));
     for (const href of links) assert.ok(pages[href]);
   }

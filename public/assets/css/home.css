@@ -111,3 +111,66 @@
     .work-grid { grid-template-columns: 1fr; }
   }
 }
+
+/* Case studies and resource library */
+.listing-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(42px, 4vw, 64px) 0;
+  color: var(--ink);
+}
+.listing-resources { background: linear-gradient(100deg, white, #eaf0ff); }
+.listing-hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  right: 0;
+  transform: translate(50%, -50%);
+  width: min(44vw, 740px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-radial-gradient(closest-side, transparent 9%, rgb(23 62 221 / 8%) 9% calc(9% + 2px), transparent calc(9% + 2px) 27%) center;
+  mask-image: radial-gradient(closest-side, transparent 20%, black 21%);
+  pointer-events: none;
+}
+.listing-label {
+  color: var(--accent);
+  text-transform: uppercase;
+  font-size: clamp(14px, 1.35vw, 19px);
+  font-weight: 700;
+  letter-spacing: .14em;
+  margin-bottom: 18px;
+}
+.listing-hero h1 {
+  font-size: clamp(36px, 4.9vw, 67px);
+  line-height: 1.17;
+  font-weight: 700;
+  letter-spacing: -.035em;
+}
+.listing-hero h1 span { color: var(--accent); }
+.listing-hero em { font-style: normal; position: relative; white-space: nowrap; }
+.listing-hero em::after {
+  content: "";
+  position: absolute;
+  top: 90%;
+  left: 1%;
+  width: min(99%, 4.15em);
+  height: .25em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 250 16' preserveAspectRatio='none'%3E%3Cpath d='M4 12 Q126 -1 246 10' stroke='%23ffbf00' stroke-width='7' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+.listing-intro {
+  margin-top: clamp(32px, 3.7vw, 54px);
+  max-width: 36em;
+  color: #25334b;
+  font-size: clamp(16px, 1.6vw, 22px);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.listing-case-study .listing-intro { max-width: 28em; }
+@media (max-width: 760px) {
+  .listing-hero h1 { font-size: clamp(32px, 8.6vw, 50px); text-wrap: balance; }
+  .listing-hero br { display: none; }
+  .listing-hero::after { top: 12%; width: 65vw; opacity: .72; }
+}

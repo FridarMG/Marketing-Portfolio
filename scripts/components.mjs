@@ -17,9 +17,9 @@ function eligible(path, page) {
 
 export function navigation(pages, current) {
   const items = Object.entries(pages)
-    .filter(([path, page]) => eligible(path, page) && page.navLabel)
+    .filter(([path, page]) => eligible(path, page))
     .flatMap(([path, page]) => {
-      const links = [{ ...page, href: page.navHref ?? path }];
+      const links = page.navLabel ? [{ ...page, href: page.navHref ?? path }] : [];
       if (page.navAction) links.push({ ...page.navAction, href: page.navAction.navHref });
       return links;
     })

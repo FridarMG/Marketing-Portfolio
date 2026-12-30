@@ -41,7 +41,7 @@
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="/assets/css/base.css?v=3">
-  <link rel="stylesheet" href="/assets/css/home.css?v=10">
+  <link rel="stylesheet" href="/assets/css/home.css?v=11">
   <link rel="stylesheet" href="/assets/css/resources.css">
   <link rel="stylesheet" href="/assets/css/global-navigation.css">
 
@@ -59,7 +59,6 @@
       <img src="/assets/images/logo.webp" width="720" height="240" alt="Fridar Gichuki">
     </a>
     <nav class="global-nav" aria-label="Main navigation">
-      <a href="/">Home</a>
       <details class="global-dropdown" name="primary-navigation">
         <summary>Case studies</summary>
         <ul class="global-dropdown-menu">
@@ -68,7 +67,15 @@
           <li><a href="/case-study/legaltech-saas-marketing">B2B LegalTech SaaS Marketing</a></li>
         </ul>
       </details>
-      <a href="/resources" aria-current="page">Resources</a>
+      <details class="global-dropdown" name="primary-navigation">
+        <summary>Resources</summary>
+        <ul class="global-dropdown-menu">
+          <li><a href="/resources" aria-current="page">All resources</a></li>
+          <li><a href="/resources/technical-seo-audit-report-example">Technical SEO Audit Example</a></li>
+          <li><a href="/resources/nextjs-technical-seo-audit-example">Next.js Technical SEO Audit Example</a></li>
+          <li><a href="/resources/website-migration-seo-audit-example">Website Migration SEO Audit Example</a></li>
+        </ul>
+      </details>
       <a class="global-contact" href="/#contact">Contact</a>
     </nav>
   </div>
@@ -77,9 +84,11 @@
 <!-- GLOBAL HEADER END -->
 
   <main id="main" tabindex="-1">
-    <header class="hero">
-      <div class="container hero-inner">
-        <h1>Resources</h1>
+    <header class="listing-hero listing-resources">
+      <div class="container">
+        <p class="listing-label">The resource library</p>
+        <h1>Research, insights<br> and <span><em>practical</em> resources.</span></h1>
+        <p class="listing-intro">Original research, technical reports, frameworks and practical guides for improving search visibility and organic growth.</p>
       </div>
     </header>
 
@@ -122,12 +131,12 @@
 <footer class="global-footer container wrap">
   <div class="global-footer-panel">
     <div class="global-footer-identity">
-      <a class="global-footer-name" href="/resources#top" aria-label="Fridar Gichuki, back to top">Fridar Gichuki</a>
-      <p class="global-footer-title">B2B SaaS SEO &amp; AI Search Strategist</p>
-      <p>Helping B2B companies get found, get recommended and turn search visibility into qualified demos and customers.</p>
+      <a class="global-footer-logo" href="/resources#top" aria-label="Fridar Gichuki, back to top">
+        <img src="/assets/images/logo.webp" width="720" height="240" alt="Fridar Gichuki">
+      </a>
+      <p>B2B SEO and AI Search Consultant for software and specialist service firms.</p>
       <div class="global-footer-credits">
         <p>© 2026 Fridar Gichuki. All rights reserved.</p>
-        <p>Independent Digital Marketing Consultant.</p>
       </div>
     </div>
     <nav aria-label="Footer">
