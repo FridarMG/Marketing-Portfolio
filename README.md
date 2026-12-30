@@ -96,7 +96,7 @@ Edit identity, copyright wording and professional details in
 components in `public/assets/css/global-navigation.css`. Each published page
 needs one pair of `<!-- GLOBAL FOOTER START -->` and `<!-- GLOBAL FOOTER END -->`
 markers after the main content. Give the body `id="top"` for the footer logo's
-back-to-top link. The component build supplies the current UTC year.
+back-to-top link. The component build uses 2027 or the current UTC year, whichever is later.
 
 Use the same canonical entries without trailing slashes in `scripts/pages.json`
 for both menus. Footer links always use the registered page path.

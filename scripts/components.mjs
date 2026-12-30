@@ -84,7 +84,7 @@ export function footerNavigation(pages, current) {
   return sections.join('\n      ');
 }
 
-export function generate({ directory = root, check = false, year = new Date().getUTCFullYear() } = {}) {
+export function generate({ directory = root, check = false, year = Math.max(2027, new Date().getUTCFullYear()) } = {}) {
   const read = name => readFileSync(join(directory, 'scripts', name), 'utf8');
   const pages = JSON.parse(read('pages.json'));
   const template = read('header.html').trim();
