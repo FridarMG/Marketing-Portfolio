@@ -1,3 +1,4 @@
+
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -5,14 +6,16 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { footerNavigation, generate, navigation } from '../scripts/components.mjs';
 
+const pageFile = path => 'public' + (path === '/' ? '' : path) + '/index.html';
+
 test('published headers are in sync and only the matching destination is current', () => {
   generate({ check: true });
   const pages = JSON.parse(readFileSync(new URL('../scripts/pages.json', import.meta.url)));
   for (const path of Object.keys(pages)) {
     const html = navigation(pages, path);
     const links = [...html.matchAll(/href="([^"]+)"( aria-current="page")?/g)];
-    const destinations = ['/', '/case-study/', '/case-study/uk-company-formation-seo/',
-      '/case-study/legaltech-saas-marketing/', '/#contact'];
+    const destinations = ['/', '/case-study', '/case-study/uk-company-formation-seo',
+      '/case-study/legaltech-saas-marketing', '/#contact'];
     assert.deepEqual(links.map(link => link[1]), destinations);
     assert.deepEqual(links.filter(link => link[2]).map(link => link[1]),
       destinations.filter(href => href === path));
@@ -22,21 +25,21 @@ test('published headers are in sync and only the matching destination is current
 test('groups require visible children, escape labels and respect both levels of ordering', () => {
   const child = { navGroup: 'Insights', navLabel: 'Hidden' };
   const pages = {
-    '/about/': { navLabel: 'About', navOrder: 3 },
-    '/insights/': { navLabel: 'Insights', navOverview: 'All insights', navOrder: 1 },
-    '/private/': { ...child, robots: 'follow, NOINDEX' },
-    '/draft/': { ...child, published: false },
-    '/redirect/': { ...child, redirect: '/about/' },
-    '/alias/': { ...child, canonical: '/about/' },
-    '/legal/': { title: 'Legal' },
+    '/about': { navLabel: 'About', navOrder: 3 },
+    '/insights': { navLabel: 'Insights', navOverview: 'All insights', navOrder: 1 },
+    '/private': { ...child, robots: 'follow, NOINDEX' },
+    '/draft': { ...child, published: false },
+    '/redirect': { ...child, redirect: '/about' },
+    '/alias': { ...child, canonical: '/about' },
+    '/legal': { title: 'Legal' },
   };
-  assert.equal(navigation(pages, '/'), '<a href="/about/">About</a>');
-  pages['/two/'] = { ...child, navLabel: 'Second', navOrder: 2 };
-  pages['/one/'] = { ...child, navLabel: '<First> & best', navOrder: 1 };
-  const html = navigation(pages, '/one/');
+  assert.equal(navigation(pages, '/'), '<a href="/about">About</a>');
+  pages['/two'] = { ...child, navLabel: 'Second', navOrder: 2 };
+  pages['/one'] = { ...child, navLabel: '<First> & best', navOrder: 1 };
+  const html = navigation(pages, '/one');
   assert.match(html, /All insights.*aria-current="page">&lt;First&gt; &amp; best.*Second.*About/s);
   assert.doesNotMatch(html, /Hidden/);
-  pages['/about/'].navHref = '//example.org';
+  pages['/about'].navHref = '//example.org';
   assert.throws(() => navigation(pages, '/'), /Invalid navigation URL/);
 });
 
@@ -72,39 +75,39 @@ test('check is read-only, generation is repeatable and preserves semantic conten
 
 test('footer inherits case studies while keeping independent labels, groups and visibility', () => {
   const pages = {
-    '/work/': { navLabel: 'Work', navOverview: 'All work', footerGroup: 'Portfolio', footerOrder: 0 },
-    '/second/': { navLabel: 'Second', navGroup: 'Work', navOrder: 2 },
-    '/first/': { navLabel: 'First', navGroup: 'Work', navOrder: 1, footerLabel: 'First & best' },
-    '/hidden/': { navLabel: 'Hidden', navGroup: 'Work', footerGroup: false },
-    '/header-only/': { navLabel: 'Header only' },
+    '/work': { navLabel: 'Work', navOverview: 'All work', footerGroup: 'Portfolio', footerOrder: 0 },
+    '/second': { navLabel: 'Second', navGroup: 'Work', navOrder: 2 },
+    '/first': { navLabel: 'First', navGroup: 'Work', navOrder: 1, footerLabel: 'First & best' },
+    '/hidden': { navLabel: 'Hidden', navGroup: 'Work', footerGroup: false },
+    '/header-only': { navLabel: 'Header only' },
   };
-  const html = footerNavigation(pages, '/first/');
-  assert.match(html, /Portfolio.*Work.*href="\/first\/" aria-current="page">First &amp; best.*Second/s);
+  const html = footerNavigation(pages, '/first');
+  assert.match(html, /Portfolio.*Work.*href="\/first" aria-current="page">First &amp; best.*Second/s);
   assert.doesNotMatch(html, /Hidden|Header only|Expertise|Legal|About/);
   assert.match(navigation(pages, '/'), /Hidden/);
-  pages['/second/'].footerOrder = -1;
+  pages['/second'].footerOrder = -1;
   assert.match(footerNavigation(pages, '/'), /Second.*First/s);
 });
 
 test('Expertise appears only when a designated page is published and indexable', () => {
   const item = { footerGroup: 'Expertise', title: 'Example' };
   const pages = {
-    '/draft/': { ...item, published: false },
-    '/redirect/': { ...item, redirect: '/' },
-    '/alias/': { ...item, canonical: '/' },
-    '/hidden/': { ...item, robots: 'NOINDEX, follow' },
+    '/draft': { ...item, published: false },
+    '/redirect': { ...item, redirect: '/' },
+    '/alias': { ...item, canonical: '/' },
+    '/hidden': { ...item, robots: 'NOINDEX, follow' },
   };
   assert.equal(footerNavigation(pages, '/'), '');
-  pages['/draft/'].published = true;
+  pages['/draft'].published = true;
   const html = footerNavigation(pages, '/');
-  assert.match(html, /<h2>Expertise<\/h2>.*href="\/draft\/">Example/s);
+  assert.match(html, /<h2>Expertise<\/h2>.*href="\/draft">Example/s);
   assert.equal(html.match(/<li>/g).length, 1);
 });
 
 test('source footer links resolve to registered pages and appear once per eligible file', () => {
   const pages = JSON.parse(readFileSync(new URL('../scripts/pages.json', import.meta.url)));
   for (const path of Object.keys(pages)) {
-    const html = readFileSync(new URL('../public' + path + 'index.html', import.meta.url), 'utf8');
+    const html = readFileSync(new URL('../' + pageFile(path), import.meta.url), 'utf8');
     if (pages[path].canonical && pages[path].canonical !== path) {
       assert.doesNotMatch(html, /GLOBAL FOOTER/);
       continue;
@@ -114,7 +117,7 @@ test('source footer links resolve to registered pages and appear once per eligib
     assert.doesNotMatch(html, /footer-policy-links|site-footer|footer-row/);
     const links = [...footerNavigation(pages, path).matchAll(/href="([^"]+)"/g)].map(match => match[1]);
     assert.equal(links.length, new Set(links).size);
-    assert.ok(links.includes('/sitemap/'));
+    assert.ok(links.includes('/sitemap'));
     for (const href of links) assert.ok(pages[href]);
   }
 });
@@ -134,27 +137,28 @@ test('staging omits the sitemap and leaves production footer links intact', asyn
   for (const name of ['sitemap', 'sitemap.xml', 'robots.txt']) assert.ok(!existsSync(join(output, name)));
   const source = readFileSync(join(root, 'public/index.html'), 'utf8');
   const staged = readFileSync(join(output, 'index.html'), 'utf8');
-  assert.match(source, /href="\/sitemap\/"/);
+  assert.match(source, /href="\/sitemap"/);
   assert.doesNotMatch(staged, /\/sitemap|<li>\s*<\/li>/);
-  assert.match(staged, /href="\/advertising-disclosure\/"/);
+  assert.match(staged, /href="\/advertising-disclosure"/);
 });
 
 test('Contact uses one shared form and the former page redirects to the inline fallback', () => {
   const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
   const pages = JSON.parse(read('scripts/pages.json'));
+  assert.ok(!pages['/contact']);
   assert.ok(!pages['/contact/']);
-  assert.doesNotMatch(read('public/sitemap.xml'), /\/contact\//);
+  assert.doesNotMatch(read('public/sitemap.xml'), /\/contact(?:\/|<)/);
   const redirects = read('public/_redirects').split('\n');
   for (const legacy of ['/contact', '/contact/', '/contact/index.html']) {
     assert.ok(redirects.includes(legacy + ' /#contact 301'));
   }
   for (const [path, page] of Object.entries(pages)) {
-    const html = read('public' + path + 'index.html');
+    const html = read(pageFile(path));
     if (page.canonical && page.canonical !== path) {
       assert.doesNotMatch(html, /growth-enquiry/);
       continue;
     }
-    assert.doesNotMatch(html, /href="[^"]*\/contact\/"/);
+    assert.doesNotMatch(html, /href="[^"]*\/contact(?:\/|")/);
     assert.match(html, /class="global-contact" href="\/#contact"/);
     assert.equal(html.match(/id="growth-enquiry"/g)?.length, 1);
     assert.equal(html.match(/src="\/assets\/js\/enquiry.js"/g)?.length, 1);
@@ -163,5 +167,13 @@ test('Contact uses one shared form and the former page redirects to the inline f
     assert.match(html, /href="https:\/\/calendar.app.google\/jtToARdxrxVsJtiP8"/);
     const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
     assert.equal(new Set(ids).size, ids.length, path);
+  }
+});
+
+test('page registry uses canonical paths without trailing slashes', () => {
+  const pages = JSON.parse(readFileSync(new URL('../scripts/pages.json', import.meta.url)));
+  assert.ok(pages['/']);
+  for (const path of Object.keys(pages)) {
+    assert.match(path, /^\/(?:[a-z0-9-]+(?:\/[a-z0-9-]+)*)?$/);
   }
 });
