@@ -41,15 +41,30 @@ jobs:
           output = Path("redirect-site")
           output.mkdir(exist_ok=True)
 
-          # Keep the former Contact URL working on the legacy GitHub Pages host.
-          for source in [*Path("public").rglob("*.html"), Path("public/contact/index.html")]:
-              relative = source.relative_to("public")
-              path = relative.as_posix()
+          # Preserve historical URLs independently of physical HTML files.
+          legacy = {
+              "contact/index.html": "/#contact",
+              "case-study/companyformations/index.html": "/case-study/uk-company-formation-seo",
+              "case-study/blackboiler/index.html": "/case-study/legaltech-saas-marketing",
+          }
+
+          # Discover active HTML pages.
+          redirects = {}
+
+          for source in Path("public").rglob("*.html"):
+              relative = source.relative_to("public").as_posix()
+              path = relative
 
               if path.endswith("index.html"):
                   path = path[:-len("index.html")]
 
-              target = domain + "/" + path
+              redirects[relative] = "/" + path.rstrip("/") if path else ""
+
+          # Historical mappings take priority over automatic destinations.
+          redirects.update(legacy)
+
+          for relative, path in redirects.items():
+              target = domain + path
               destination = output / relative
               destination.parent.mkdir(parents=True, exist_ok=True)
 
@@ -61,7 +76,12 @@ jobs:
           <link rel="canonical" href="{escape(target, quote=True)}">
           <meta http-equiv="refresh" content="0; url={escape(target, quote=True)}">
           <script>
-          window.location.replace({json.dumps(target)} + window.location.search + window.location.hash);
+          const target = new URL({json.dumps(target)});
+          target.search = window.location.search;
+          if (window.location.hash && !target.hash) {{
+              target.hash = window.location.hash;
+          }}
+          window.location.replace(target.href);
           </script>
           </head>
           <body>
