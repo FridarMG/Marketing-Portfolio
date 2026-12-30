@@ -7,7 +7,7 @@
   --global-border: #DADDE3;
   --global-muted: #64748B;
   --global-soft: #EDF2FF;
-  font-family: Montserrat, Arial, sans-serif;
+  font-family: Montserrat, Montserrat Fallback, Arial, sans-serif;
   box-sizing: border-box;
   background: #fff;
 }
@@ -204,7 +204,7 @@
 .global-footer {
   margin-block: 32px;
   color: #f3f6ff;
-  font: 400 16px/1.55 Montserrat, Arial, sans-serif;
+  font: 400 16px/1.55 Montserrat, Montserrat Fallback, Arial, sans-serif;
   overflow-wrap: anywhere;
 }
 
@@ -367,7 +367,7 @@
   border-radius: 14px;
   background: #fff;
   color: #14213d;
-  font: 400 16px/1.5 Montserrat, Arial, sans-serif;
+  font: 400 16px/1.5 Montserrat, Montserrat Fallback, Arial, sans-serif;
 }
 
 .enquiry-card:modal {
@@ -422,7 +422,7 @@ html:has(.enquiry-card:modal) { overflow: hidden; }
 .contact-progress span { height: 4px; background: #dadde3; flex: 1; border-radius: 4px; }
 .contact-progress span.active { background: var(--enquiry-blue); }
 .enquiry-card h3 {
-  font: 600 clamp(21px, 4vw, 26px)/1.2 Montserrat, Arial, sans-serif;
+  font: 600 clamp(21px, 4vw, 26px)/1.2 Montserrat, Montserrat Fallback, Arial, sans-serif;
   letter-spacing: -.025em;
   color: inherit;
   margin: 0 0 16px;
@@ -454,7 +454,7 @@ html:has(.enquiry-card:modal) { overflow: hidden; }
   width: 100%;
   padding: 13px;
   margin-top: 14px;
-  font: 600 16px/1.4 Montserrat, Arial, sans-serif;
+  font: 600 16px/1.4 Montserrat, Montserrat Fallback, Arial, sans-serif;
   color: white;
   background: var(--enquiry-blue);
   border: 0;

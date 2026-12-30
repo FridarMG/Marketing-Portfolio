@@ -132,7 +132,7 @@ test('staging omits the sitemap and leaves production footer links intact', asyn
   const { execFileSync } = await import('node:child_process');
   const root = mkdtempSync(join(tmpdir(), 'footer-stage-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
-  for (const entry of ['scripts', 'public', 'staging/build.mjs']) {
+  for (const entry of ['scripts', 'public', 'public/assets/css', 'staging/build.mjs']) {
     cpSync(new URL('../' + entry, import.meta.url), join(root, entry), {
       recursive: true, filter: file => !String(file).endsWith('/public/assets'),
     });
@@ -145,6 +145,8 @@ test('staging omits the sitemap and leaves production footer links intact', asyn
   assert.match(source, /href="\/sitemap"/);
   assert.doesNotMatch(staged, /\/sitemap|<li>\s*<\/li>/);
   assert.match(staged, /href="\/advertising-disclosure"/);
+  assert.doesNotMatch(staged, /<link rel="stylesheet"/);
+  assert.ok(staged.includes(readFileSync(join(root, 'public/assets/css/homepage.css'), 'utf8')));
 });
 
 test('Contact uses one shared form and the former page redirects to the inline fallback', () => {

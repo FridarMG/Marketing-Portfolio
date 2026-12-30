@@ -13,7 +13,10 @@ export default {
 
     const headers = new Headers(response.headers);
     headers.set("X-Robots-Tag", "noindex, nofollow");
-    headers.set("Cache-Control", "private, no-store, no-transform");
+    const versionedFont = response.ok && /^\/assets\/fonts\/montserrat-[a-f0-9]{12}\.woff2$/.test(pathname);
+    headers.set("Cache-Control", versionedFont
+      ? "private, max-age=31536000, immutable, no-transform"
+      : "private, no-store, no-transform");
     const protectedResponse = new Response(response.body, { status: response.status, headers });
     if (!response.body || !headers.get("Content-Type")?.startsWith("text/html")) {
       return protectedResponse;

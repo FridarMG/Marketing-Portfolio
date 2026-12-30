@@ -1,7 +1,7 @@
 :root{--ink:#25203f;--muted:#59576b;--accent:#665297;--gold:#f5cd48;--line:#e4dfeb;--cream:#faf9f6;--lavender:#ede9f5;--header:var(--global-header-height,78px)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:Montserrat,Arial,sans-serif;color:var(--ink);background:#fff;font-size:16px;line-height:1.75}
+body{margin:0;font-family:Montserrat, Montserrat Fallback,Arial,sans-serif;color:var(--ink);background:#fff;font-size:16px;line-height:1.75}
 a{color:inherit;text-underline-offset:3px}
 button,summary{font:inherit}
 button,a,summary:focus-visible{outline-offset:4px}
@@ -107,7 +107,7 @@ p+ p{margin-top:14px}
 .contact-inner .text-link{display:block;margin:14px 0 0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.case-hero{--plum:#665586;--rule:#dfdbe2;--display:Montserrat,Arial,sans-serif;color:#25203f;background:#faf9f6;border-bottom:1px solid var(--rule)}
+.case-hero{--plum:#665586;--rule:#dfdbe2;--display:Montserrat, Montserrat Fallback,Arial,sans-serif;color:#25203f;background:#faf9f6;border-bottom:1px solid var(--rule)}
 .hero-sheet{padding-block:clamp(30px,3vw,48px) 24px}
 .case-dates,.project-facts dt{text-transform:uppercase;letter-spacing:.12em;line-height:1.45}
 .case-dates{font-size:clamp(13px,1.35vw,17px);color:#695e7f;margin-bottom:clamp(25px,2.8vw,36px)}
@@ -130,7 +130,7 @@ p+ p{margin-top:14px}
 .headline-results dt{font-size:clamp(38px,4.35vw,60px);color:var(--plum);letter-spacing:-.025em;line-height:1.2}
 .headline-results dd{margin:clamp(14px,1.65vw,21px) 0 0;font-size:clamp(14px,1.35vw,17px);line-height:1.6}
 .results-jump{display:inline-flex;align-items:center;gap:.4em;color:var(--plum);font-size:clamp(15px,1.55vw,19px);line-height:1.45;font-weight:600;text-decoration:none;margin-top:clamp(21px,2.85vw,36px);min-height:44px}
-.results-jump span{font-family:Montserrat,sans-serif;font-size:1.25em}
+.results-jump span{font-family:Montserrat, Montserrat Fallback,sans-serif;font-size:1.25em}
 .results-jump:hover{text-decoration:underline}
 @media(min-width:1101px) and (max-width:1250px){.container{width:calc(100% - 48px)}}
 @media(max-width:1000px){.case-summary{grid-template-columns:minmax(0,2.08fr) minmax(0,1fr)}
@@ -223,7 +223,7 @@ body{font-size:20px;line-height:1.7}
 .headline-results dt{font-size:clamp(42px,4.3vw,62px);line-height:1.15;color:var(--gold)}
 .headline-results dd{font-size:clamp(16px,1.38vw,19px);line-height:1.47;margin-top:10px;letter-spacing:-.01em;text-wrap:pretty}
 .results-jump{color:var(--accent);margin-top:21px;gap:12px;font-size:18px}
-.results-jump span{display:grid;place-items:center;border-radius:50%;background:var(--gold);height:31px;width:31px;color:var(--ink);font:600 19px/1 Montserrat,sans-serif}
+.results-jump span{display:grid;place-items:center;border-radius:50%;background:var(--gold);height:31px;width:31px;color:var(--ink);font:600 19px/1 Montserrat, Montserrat Fallback,sans-serif}
 @media(min-width:851px){
  .formation-layout{grid-template-columns:clamp(220px,20vw,270px) minmax(0,1fr);gap:clamp(32px,4.4vw,64px)}
 }
@@ -324,10 +324,10 @@ body{font-size:20px;line-height:1.7}
  .formation-achievement-metrics{gap:16px}
 }
 /* Article typography from the supplied YCF reference */
-body{font:400 16px/1.5 Montserrat,Arial,sans-serif;font-synthesis:none}
+body{font:400 16px/1.5 Montserrat, Montserrat Fallback,Arial,sans-serif;font-synthesis:none}
 b,strong,th{font-weight:600}
 .case-dates{font-size:14px;margin-bottom:20px}
-.summary-copy h1{font:600 52px/1.25 Montserrat,Arial,sans-serif;letter-spacing:normal;margin-bottom:20px;text-wrap:balance}
+.summary-copy h1{font:600 52px/1.25 Montserrat, Montserrat Fallback,Arial,sans-serif;letter-spacing:normal;margin-bottom:20px;text-wrap:balance}
 .summary-copy h1 svg{top:89%}
 .summary-copy p{font-size:16px;letter-spacing:normal;line-height:1.5}
 .project-facts dt{font-size:13px;margin-bottom:6px}
