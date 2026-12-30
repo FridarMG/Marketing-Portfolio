@@ -143,7 +143,8 @@
   .score-label, .ci-legend { justify-content: space-between; margin: 12px 0 5px; }
   .score-bar, .ci-stack { display: flex; height: 24px; border-radius: 4px; overflow: hidden; }
   .score-bar span, .ci-stack span { color: white; font-size: 13px; font-weight: 600; line-height: 24px; text-align: center; }
-  .score-row .score-bar span { min-width: 1em; }
+  .score-row .score-bar { height: 18px; border-radius: 3px; }
+  .score-row .score-bar span { min-width: 1em; font-size: 12px; line-height: 18px; }
   .pass { background: #176847; }
   .fail { background: #ad3232; }
   .unknown { background: var(--caption); }
