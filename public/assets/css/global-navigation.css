@@ -1,0 +1,294 @@
+
+/* Global Navigation and Footer */
+
+@font-face {
+  font-family: Montserrat;
+  src: url('/assets/fonts/montserrat-400.woff') format('woff');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Montserrat;
+  src: url('/assets/fonts/montserrat-700.woff') format('woff');
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* Shared component settings */
+
+.global-header,
+.global-footer {
+  --global-navy: #14213D;
+  --global-blue: #173EDD;
+  --global-border: #DADDE3;
+  --global-muted: #64748B;
+  --global-soft: #EDF2FF;
+  font-family: Montserrat, Arial, sans-serif;
+  box-sizing: border-box;
+  background: #fff;
+}
+
+.global-header *,
+.global-footer * {
+  box-sizing: border-box;
+}
+
+.global-container {
+  width: min(calc(100% - 112px), 1328px);
+  margin: 0 auto;
+}
+
+/* Header */
+
+.global-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid var(--global-border);
+  padding: 0;
+}
+
+.global-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 78px;
+  gap: 20px;
+}
+
+.global-brand {
+  display: block;
+  width: 192px;
+  flex-shrink: 0;
+}
+
+.global-brand img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Main navigation */
+
+.global-header .global-nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+}
+
+.global-nav a,
+.global-nav summary {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--global-navy);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.global-nav a:hover,
+.global-nav summary:hover {
+  color: var(--global-blue);
+}
+
+.global-nav a:focus-visible,
+.global-nav summary:focus-visible,
+.global-footer a:focus-visible {
+  outline: 3px solid var(--global-blue);
+  outline-offset: 4px;
+}
+
+.global-nav a[aria-current="page"] {
+  color: var(--global-blue);
+}
+
+/* Dropdown navigation */
+
+.global-dropdown {
+  position: relative;
+  margin: 0;
+  padding: 0;
+}
+
+.global-dropdown summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.global-dropdown summary::-webkit-details-marker {
+  display: none;
+}
+
+.global-dropdown summary::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  margin-top: -4px;
+}
+
+.global-dropdown[open] summary::after {
+  transform: rotate(225deg);
+  margin-top: 4px;
+}
+
+.global-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 16px);
+  right: 0;
+  min-width: 270px;
+  max-width: calc(100vw - 32px);
+  background: #fff;
+  border: 1px solid var(--global-border);
+  border-radius: 10px;
+  padding: 8px;
+  margin: 0;
+  list-style: none;
+  box-shadow: 0 8px 24px rgba(20, 33, 61, .08);
+}
+
+.global-dropdown-menu li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.global-dropdown-menu a {
+  display: block;
+  padding: 12px 14px;
+  border-radius: 6px;
+  white-space: normal;
+}
+
+.global-dropdown-menu a:hover {
+  background: var(--global-soft);
+}
+
+/* Contact CTA */
+
+.global-nav a.global-contact {
+  background: var(--global-blue);
+  color: #fff;
+  border-radius: 8px;
+  padding: 9px 18px;
+}
+
+.global-nav a.global-contact:hover {
+  background: #1231B5;
+  color: #fff;
+}
+
+/* Footer */
+
+.global-footer {
+  border-top: 1px solid var(--global-border);
+  padding: 26px 0;
+}
+
+.global-footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.global-footer p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--global-muted);
+}
+
+.global-footer .global-footer-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.global-footer a {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--global-blue);
+  text-decoration: none;
+}
+
+.global-footer a:hover {
+  text-decoration: underline;
+}
+
+/* Tablet */
+
+@media (max-width: 1000px) {
+  .global-container {
+    width: calc(100% - 64px);
+  }
+
+  .global-header .global-nav {
+    gap: 20px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 760px) {
+  .global-container {
+    width: calc(100% - 32px);
+  }
+
+  .global-header-inner {
+    height: 64px;
+    gap: 12px;
+  }
+
+  .global-brand {
+    width: 140px;
+  }
+
+  .global-header .global-nav {
+    gap: 14px;
+  }
+
+  .global-nav a,
+  .global-nav summary {
+    font-size: 12px;
+  }
+
+  .global-nav a.global-contact {
+    padding: 8px 11px;
+  }
+
+  .global-footer-inner {
+    gap: 12px;
+  }
+
+  .global-footer .global-footer-links {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 420px) {
+  .global-brand {
+    width: 100px;
+  }
+
+  .global-header .global-nav {
+    gap: 10px;
+  }
+
+  .global-header-inner {
+    gap: 8px;
+  }
+
+  .global-dropdown-menu {
+    min-width: 220px;
+  }
+}
