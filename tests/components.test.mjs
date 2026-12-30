@@ -73,18 +73,19 @@ test('check is read-only, generation is repeatable and preserves semantic conten
   assert.throws(() => generate({ directory }), /header slot/);
 });
 
-test('footer inherits case studies while keeping independent labels, groups and visibility', () => {
+test('footer includes only explicitly assigned pages and preserves labels and ordering', () => {
   const pages = {
     '/work': { navLabel: 'Work', navOverview: 'All work', footerGroup: 'Portfolio', footerOrder: 0 },
     '/second': { navLabel: 'Second', navGroup: 'Work', navOrder: 2 },
-    '/first': { navLabel: 'First', navGroup: 'Work', navOrder: 1, footerLabel: 'First & best' },
+    '/first': { navLabel: 'First', navGroup: 'Work', navOrder: 1, footerGroup: 'Portfolio', footerLabel: 'First & best' },
     '/hidden': { navLabel: 'Hidden', navGroup: 'Work', footerGroup: false },
     '/header-only': { navLabel: 'Header only' },
   };
   const html = footerNavigation(pages, '/first');
-  assert.match(html, /Portfolio.*Work.*href="\/first" aria-current="page">First &amp; best.*Second/s);
-  assert.doesNotMatch(html, /Hidden|Header only|Expertise|Legal|About/);
+  assert.match(html, /Portfolio.*Work.*href="\/first" aria-current="page">First &amp; best/s);
+  assert.doesNotMatch(html, /Second|Hidden|Header only|Expertise|Legal|About/);
   assert.match(navigation(pages, '/'), /Hidden/);
+  pages['/second'].footerGroup = 'Portfolio';
   pages['/second'].footerOrder = -1;
   assert.match(footerNavigation(pages, '/'), /Second.*First/s);
 });

@@ -106,10 +106,9 @@ for both menus. Footer links always use the registered page path.
   no eligible links disappear automatically.
 - Set `footerLabel` to override `navLabel` or, if absent, the page title.
   Set numeric `footerOrder` to override `navOrder`. Lower numbers appear first.
-- Children whose `navGroup` matches a dropdown directory's `navLabel` inherit
-  its footer group. New case studies need only their usual header metadata.
-  Set `footerGroup` to false to opt out, or specify another group to move a link.
-  Pages without a direct or inherited group stay out of the footer.
+- Only pages with an explicit `footerGroup` appear in the footer. Keep Portfolio
+  limited to the Case Studies and Resources hubs. Adding a case study to a
+  header dropdown leaves the footer unchanged.
 - To publish an expertise or service page, add its real index.html and register
   its metadata with `"footerGroup": "Expertise"`, a short `footerLabel` and
   a numeric `footerOrder`. Add header fields only if needed. Remove

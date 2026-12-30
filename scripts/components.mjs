@@ -56,13 +56,10 @@ const footerGroups = ['About', 'Expertise', 'Portfolio', 'Legal'];
 
 export function footerNavigation(pages, current) {
   const groups = new Map(footerGroups.map(name => [name, []]));
-  const inherited = new Map(Object.values(pages)
-    .filter(page => page.navLabel && page.navOverview && page.footerGroup)
-    .map(page => [page.navLabel, page.footerGroup]));
 
   for (const [path, page] of Object.entries(pages)) {
     if (!eligible(path, page)) continue;
-    const group = page.footerGroup ?? inherited.get(page.navGroup);
+    const group = page.footerGroup;
     if (!group) continue;
     const label = page.footerLabel ?? page.navLabel ?? page.title;
     if (!groups.has(group) || !label?.trim() || !/^\/(?:[a-z0-9-]+(?:\/[a-z0-9-]+)*)?$/.test(path)) {
