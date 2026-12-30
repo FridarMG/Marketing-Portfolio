@@ -41,7 +41,7 @@
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="/assets/css/base.css?v=3">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="/assets/css/home.css?v=10">
   <link rel="stylesheet" href="/assets/css/resources.css">
   <link rel="stylesheet" href="/assets/css/global-navigation.css">
 
@@ -76,18 +76,25 @@
 <script defer src="/assets/js/global-navigation.js"></script>
 <!-- GLOBAL HEADER END -->
 
-  <main id="main" class="resources" tabindex="-1">
-    <section class="hero resource-hub">
-      <div class="wrap">
-        <div class="copy">
-          <h1>Resources</h1>
-          <h2>Technical SEO Audit Report Example</h2>
-          <p class="intro">See how I assess crawlability, indexing and site performance, then decide which fixes to tackle first. This sample includes a technical scorecard and an implementation roadmap.</p>
-          <a class="download" href="/resources/technical-seo-audit-report-example">View sample report</a>
-        </div>
-        <article aria-label="Sample report cover" class="cover"><div class="cover-top"><span>Fridar Gichuki</span><span>SAMPLE REPORT</span></div><div class="cover-main"><div class="accent"></div><h2>Technical SEO<br/>Audit Report</h2><p>Technical findings, evidence and a prioritised implementation plan.</p></div><div class="cover-bottom"><strong>US Technology Company</strong>Illustrative audit. Client details adapted for confidentiality.</div></article>
+  <main id="main" tabindex="-1">
+    <header class="hero">
+      <div class="container hero-inner">
+        <h1>Resources</h1>
       </div>
-    </section>
+    </header>
+
+    <div class="container section work-grid">
+      <article class="resource-card">
+        <a class="case-panel" href="/resources/technical-seo-audit-report-example" aria-labelledby="report-title">
+          <div>
+            <span class="case-panel-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+            <h2 id="report-title">Technical SEO Audit Report Example</h2>
+            <p>See how I assess crawlability, indexing and site performance, then use a technical scorecard to prioritise fixes.</p>
+          </div>
+          <span class="report-button">View sample report <svg aria-hidden="true" width="18" height="18"><use href="/assets/icons.svg#arrow"></use></svg></span>
+        </a>
+      </article>
+    </div>
   </main>
 
 <!-- GLOBAL FOOTER START -->
