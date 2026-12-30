@@ -1,3 +1,4 @@
+import { generate } from '../scripts/components.mjs';
 import { cpSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -7,6 +8,8 @@ const source = join(here, '../public');
 const output = join(here, '.wrangler/staging-public');
 const excluded = new Set(['sitemap', 'sitemap.xml', 'robots.txt', join('assets', 'css', 'sitemap.css')]);
 const pages = [];
+
+generate({ check: true });
 
 // Rebuild from scratch so removed pages cannot survive a previous build.
 rmSync(output, { recursive: true, force: true });

@@ -43,28 +43,38 @@
   <link rel="stylesheet" href="../assets/css/base.css?v=3">
   <link rel="stylesheet" href="../assets/css/home.css?v=10">
   <link rel="stylesheet" href="../assets/css/privacy-policy.css?v=5">
+  <link rel="stylesheet" href="/assets/css/global-navigation.css">
 
   <!-- Structured Data -->
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://fridargichuki.com/advertising-disclosure/", "name": "Advertising Disclosure", "description": "Learn how this website generates revenue through commercial partnerships, sponsored content and affiliate relationships while maintaining editorial independence.", "inLanguage": "en-GB"}</script>
 
   <!-- Analytics and Tracking -->
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header" id="top">
-    <div class="container header-inner">
-      <a class="wordmark" href="../">
-        <img class="site-logo" src="/assets/images/logo.webp" width="720" height="240" alt="Fridar Gichuki, B2B SEO &amp; AI Search Strategist – Home">
-      </a>
-      <nav aria-label="Main navigation">
-        <ul class="nav-list">
-          <li><a href="../case-study/">Case Studies</a></li>
-          <li><a class="nav-contact" href="../contact/">Contact</a></li>
+<!-- GLOBAL HEADER START -->
+<header class="global-header">
+  <div class="container wrap global-header-inner">
+    <a class="global-brand" href="/" aria-label="Fridar Gichuki home">
+      <img src="/assets/images/logo.webp" width="720" height="240" alt="Fridar Gichuki">
+    </a>
+    <nav class="global-nav" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <details class="global-dropdown" name="primary-navigation">
+        <summary>Case studies</summary>
+        <ul class="global-dropdown-menu">
+          <li><a href="/case-study/">All case studies</a></li>
+          <li><a href="/case-study/uk-company-formation-seo/">UK Company Formation SEO</a></li>
+          <li><a href="/case-study/legaltech-saas-marketing/">B2B LegalTech SaaS Marketing</a></li>
         </ul>
-      </nav>
-    </div>
-  </header>
+      </details>
+      <a class="global-contact" href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<script defer src="/assets/js/global-navigation.js"></script>
+<!-- GLOBAL HEADER END -->
 
   <main id="main" tabindex="-1">
     <div class="container policy-layout">

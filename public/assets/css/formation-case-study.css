@@ -14,15 +14,6 @@
     --formation-anchor-gap: 1.5rem;
   }
 
-  .formation-case-study .site-header {
-    position: sticky;
-    inset-block-start: 0;
-    z-index: 2;
-    background: var(--white);
-  }
-
-  .formation-case-study .skip-link { z-index: 3; }
-
   .formation-case-study :is(#main, #contact, #search-evidence) {
     scroll-margin-block-start: calc(var(--formation-header-height) + var(--formation-anchor-gap));
   }

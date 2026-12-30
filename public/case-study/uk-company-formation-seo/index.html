@@ -44,29 +44,39 @@
   <link rel="stylesheet" href="../../assets/css/base.css?v=3">
   <link rel="stylesheet" href="../../assets/css/portfolio-design.css?v=7">
   <link rel="stylesheet" href="../../assets/css/closing-cta.css?v=1">
+  <link rel="stylesheet" href="/assets/css/global-navigation.css">
 
   <!-- Structured Data -->
 
   <!-- Analytics and Tracking -->
 
   <!-- Page Scripts -->
-  <script type="module" src="../../assets/js/portfolio-study.js?v=1"></script>
+  <script type="module" src="../../assets/js/portfolio-study.js?v=2"></script>
 </head>
 <body class="formation-case-study portfolio-theme">
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header">
-<div class="container header-inner">
-<a class="wordmark" href="../../">
-<img alt="Fridar Gichuki, B2B SEO &amp; AI Search Strategist – Home" class="site-logo" height="240" src="/assets/images/logo.webp" width="720"/>
-</a>
-<nav aria-label="Main navigation">
-<ul class="nav-list">
-<li><a href="../../case-study/">Case Studies</a></li>
-<li><a class="nav-contact" href="../../contact/">Contact</a></li>
-</ul>
-</nav>
-</div>
+<!-- GLOBAL HEADER START -->
+<header class="global-header">
+  <div class="container wrap global-header-inner">
+    <a class="global-brand" href="/" aria-label="Fridar Gichuki home">
+      <img src="/assets/images/logo.webp" width="720" height="240" alt="Fridar Gichuki">
+    </a>
+    <nav class="global-nav" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <details class="global-dropdown" name="primary-navigation">
+        <summary>Case studies</summary>
+        <ul class="global-dropdown-menu">
+          <li><a href="/case-study/">All case studies</a></li>
+          <li><a href="/case-study/uk-company-formation-seo/" aria-current="page">UK Company Formation SEO</a></li>
+          <li><a href="/case-study/legaltech-saas-marketing/">B2B LegalTech SaaS Marketing</a></li>
+        </ul>
+      </details>
+      <a class="global-contact" href="/#contact">Contact</a>
+    </nav>
+  </div>
 </header>
+<script defer src="/assets/js/global-navigation.js"></script>
+<!-- GLOBAL HEADER END -->
 <main id="main" tabindex="-1">
 <article aria-labelledby="case-title">
 <header class="case-hero">

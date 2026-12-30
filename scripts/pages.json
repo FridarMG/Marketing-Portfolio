@@ -1,4 +1,3 @@
-
 {
   "/advertising-disclosure/": {
     "title": "Advertising Disclosure",
@@ -17,7 +16,10 @@
     "title": "Case Studies | Fridar Gichuki",
     "description": "Case studies on technical SEO, AI search visibility, content strategy, and website positioning.",
     "image": "/assets/social/case-study.webp",
-    "alt": "Case Studies — Fridar Gichuki"
+    "alt": "Case Studies — Fridar Gichuki",
+    "navLabel": "Case studies",
+    "navOrder": 20,
+    "navOverview": "All case studies"
   },
   "/case-study/legaltech-saas-marketing/": {
     "title": "B2B LegalTech SaaS Marketing Case Study",
@@ -43,13 +45,19 @@
     "title": "Contact | Fridar Gichuki",
     "description": "Message me on Upwork about your project or request a free SEO and AI visibility review.",
     "image": "/assets/social/contact.webp",
-    "alt": "Contact — Fridar Gichuki"
+    "alt": "Contact — Fridar Gichuki",
+    "navLabel": "Contact",
+    "navOrder": 100,
+    "navHref": "/#contact",
+    "navButton": true
   },
   "/": {
     "title": "B2B Digital Marketing & Organic Growth Portfolio",
     "description": "B2B digital marketing, technical SEO, AI search visibility, positioning and content strategy for software companies and specialist service firms.",
     "image": "/assets/social/home.webp",
-    "alt": "Help the right buyers find and choose your business. Fridar Gichuki’s marketing portfolio."
+    "alt": "Help the right buyers find and choose your business. Fridar Gichuki’s marketing portfolio.",
+    "navLabel": "Home",
+    "navOrder": 0
   },
   "/privacy-policy/": {
     "title": "Privacy Policy | B2B SEO & AI Search Strategist",
