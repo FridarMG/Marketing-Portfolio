@@ -1,0 +1,139 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { footerNavigation, generate, navigation } from '../scripts/components.mjs';
+
+test('published headers are in sync and only the matching destination is current', () => {
+  generate({ check: true });
+  const pages = JSON.parse(readFileSync(new URL('../scripts/pages.json', import.meta.url)));
+  for (const path of Object.keys(pages)) {
+    const html = navigation(pages, path);
+    const links = [...html.matchAll(/href="([^"]+)"( aria-current="page")?/g)];
+    const destinations = ['/', '/case-study/', '/case-study/uk-company-formation-seo/',
+      '/case-study/legaltech-saas-marketing/', '/#contact'];
+    assert.deepEqual(links.map(link => link[1]), destinations);
+    assert.deepEqual(links.filter(link => link[2]).map(link => link[1]),
+      destinations.filter(href => href === path));
+  }
+});
+
+test('groups require visible children, escape labels and respect both levels of ordering', () => {
+  const child = { navGroup: 'Insights', navLabel: 'Hidden' };
+  const pages = {
+    '/about/': { navLabel: 'About', navOrder: 3 },
+    '/insights/': { navLabel: 'Insights', navOverview: 'All insights', navOrder: 1 },
+    '/private/': { ...child, robots: 'follow, NOINDEX' },
+    '/draft/': { ...child, published: false },
+    '/redirect/': { ...child, redirect: '/about/' },
+    '/alias/': { ...child, canonical: '/about/' },
+    '/legal/': { title: 'Legal' },
+  };
+  assert.equal(navigation(pages, '/'), '<a href="/about/">About</a>');
+  pages['/two/'] = { ...child, navLabel: 'Second', navOrder: 2 };
+  pages['/one/'] = { ...child, navLabel: '<First> & best', navOrder: 1 };
+  const html = navigation(pages, '/one/');
+  assert.match(html, /All insights.*aria-current="page">&lt;First&gt; &amp; best.*Second.*About/s);
+  assert.doesNotMatch(html, /Hidden/);
+  pages['/about/'].navHref = '//example.org';
+  assert.throws(() => navigation(pages, '/'), /Invalid navigation URL/);
+});
+
+test('check is read-only, generation is repeatable and preserves semantic content', t => {
+  const directory = mkdtempSync(join(tmpdir(), 'headers-'));
+  t.after(() => rmSync(directory, { recursive: true, force: true }));
+  mkdirSync(join(directory, 'scripts'));
+  mkdirSync(join(directory, 'public'));
+  const file = join(directory, 'public/index.html');
+  const template = readFileSync(new URL('../scripts/header.html', import.meta.url));
+  writeFileSync(join(directory, 'scripts/header.html'), template);
+  writeFileSync(join(directory, 'scripts/footer.html'), readFileSync(new URL('../scripts/footer.html', import.meta.url)));
+  writeFileSync(join(directory, 'scripts/pages.json'), '{"/":{"navLabel":"Home","footerGroup":"About"}}');
+  const content = '<main><header>Article</header></main>';
+  const original = '<head>\n\n  <!-- Structured Data --></head>\n<!-- GLOBAL HEADER START -->stale<!-- GLOBAL HEADER END -->' + content + '\n<!-- GLOBAL FOOTER START --><!-- GLOBAL FOOTER END -->';
+  writeFileSync(file, original);
+  assert.throws(() => generate({ directory, check: true }), /Stale components/);
+  assert.equal(readFileSync(file, 'utf8'), original);
+  generate({ directory });
+  generate({ directory, check: true });
+  assert.ok(readFileSync(file, 'utf8').includes(content));
+  generate({ directory, year: 2030 });
+  const next = readFileSync(file, 'utf8');
+  assert.match(next, /© 2030 Fridar Gichuki/);
+  generate({ directory, year: 2030 });
+  assert.equal(readFileSync(file, 'utf8'), next);
+  writeFileSync(file, next.replace('<!-- GLOBAL FOOTER START -->', ''));
+  assert.throws(() => generate({ directory }), /footer slot/);
+  writeFileSync(file, content);
+  assert.throws(() => generate({ directory }), /header slot/);
+});
+
+test('footer inherits case studies while keeping independent labels, groups and visibility', () => {
+  const pages = {
+    '/work/': { navLabel: 'Work', navOverview: 'All work', footerGroup: 'Portfolio', footerOrder: 0 },
+    '/second/': { navLabel: 'Second', navGroup: 'Work', navOrder: 2 },
+    '/first/': { navLabel: 'First', navGroup: 'Work', navOrder: 1, footerLabel: 'First & best' },
+    '/hidden/': { navLabel: 'Hidden', navGroup: 'Work', footerGroup: false },
+    '/header-only/': { navLabel: 'Header only' },
+  };
+  const html = footerNavigation(pages, '/first/');
+  assert.match(html, /Portfolio.*Work.*href="\/first\/" aria-current="page">First &amp; best.*Second/s);
+  assert.doesNotMatch(html, /Hidden|Header only|Expertise|Legal|About/);
+  assert.match(navigation(pages, '/'), /Hidden/);
+  pages['/second/'].footerOrder = -1;
+  assert.match(footerNavigation(pages, '/'), /Second.*First/s);
+});
+
+test('Expertise appears only when a designated page is published and indexable', () => {
+  const item = { footerGroup: 'Expertise', title: 'Example' };
+  const pages = {
+    '/draft/': { ...item, published: false },
+    '/redirect/': { ...item, redirect: '/' },
+    '/alias/': { ...item, canonical: '/' },
+    '/hidden/': { ...item, robots: 'NOINDEX, follow' },
+  };
+  assert.equal(footerNavigation(pages, '/'), '');
+  pages['/draft/'].published = true;
+  const html = footerNavigation(pages, '/');
+  assert.match(html, /<h2>Expertise<\/h2>.*href="\/draft\/">Example/s);
+  assert.equal(html.match(/<li>/g).length, 1);
+});
+
+test('source footer links resolve to registered pages and appear once per eligible file', () => {
+  const pages = JSON.parse(readFileSync(new URL('../scripts/pages.json', import.meta.url)));
+  for (const path of Object.keys(pages)) {
+    const html = readFileSync(new URL('../public' + path + 'index.html', import.meta.url), 'utf8');
+    if (pages[path].canonical && pages[path].canonical !== path) {
+      assert.doesNotMatch(html, /GLOBAL FOOTER/);
+      continue;
+    }
+    assert.equal(html.match(/<!-- GLOBAL FOOTER START -->/g)?.length, 1);
+    assert.equal(html.match(/<!-- GLOBAL FOOTER END -->/g)?.length, 1);
+    assert.doesNotMatch(html, /footer-policy-links|site-footer|footer-row/);
+    const links = [...footerNavigation(pages, path).matchAll(/href="([^"]+)"/g)].map(match => match[1]);
+    assert.equal(links.length, new Set(links).size);
+    assert.ok(links.includes('/sitemap/'));
+    for (const href of links) assert.ok(pages[href]);
+  }
+});
+
+test('staging omits the sitemap and leaves production footer links intact', async t => {
+  const { cpSync, existsSync } = await import('node:fs');
+  const { execFileSync } = await import('node:child_process');
+  const root = mkdtempSync(join(tmpdir(), 'footer-stage-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  for (const entry of ['scripts', 'public', 'staging/build.mjs']) {
+    cpSync(new URL('../' + entry, import.meta.url), join(root, entry), {
+      recursive: true, filter: file => !String(file).endsWith('/public/assets'),
+    });
+  }
+  execFileSync(process.execPath, ['staging/build.mjs'], { cwd: root });
+  const output = join(root, 'staging/.wrangler/staging-public');
+  for (const name of ['sitemap', 'sitemap.xml', 'robots.txt']) assert.ok(!existsSync(join(output, name)));
+  const source = readFileSync(join(root, 'public/index.html'), 'utf8');
+  const staged = readFileSync(join(output, 'index.html'), 'utf8');
+  assert.match(source, /href="\/sitemap\/"/);
+  assert.doesNotMatch(staged, /\/sitemap|<li>\s*<\/li>/);
+  assert.match(staged, /href="\/advertising-disclosure\/"/);
+});

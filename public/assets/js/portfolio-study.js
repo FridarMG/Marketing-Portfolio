@@ -1,4 +1,4 @@
-const header = document.querySelector(".site-header");
+const header = document.querySelector(".global-header");
 const contents = document.querySelector(".formation-toc details");
 const desktopLayout = matchMedia("(min-width: 851px)");
 const sectionLinks = [...contents.querySelectorAll("a")];

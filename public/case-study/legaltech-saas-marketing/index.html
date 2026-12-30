@@ -44,29 +44,39 @@
   <link rel="stylesheet" href="../../assets/css/base.css?v=3">
   <link rel="stylesheet" href="../../assets/css/portfolio-design.css?v=8">
   <link rel="stylesheet" href="../../assets/css/closing-cta.css?v=1">
+  <link rel="stylesheet" href="/assets/css/global-navigation.css">
 
   <!-- Structured Data -->
 
   <!-- Analytics and Tracking -->
 
   <!-- Page Scripts -->
-  <script type="module" src="../../assets/js/portfolio-study.js?v=1"></script>
+  <script type="module" src="../../assets/js/portfolio-study.js?v=2"></script>
 </head>
-<body class="formation-case-study portfolio-theme">
+<body id="top" class="formation-case-study portfolio-theme">
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header">
-<div class="container header-inner">
-<a class="wordmark" href="../../">
-<img alt="Fridar Gichuki, B2B SEO &amp; AI Search Strategist – Home" class="site-logo" height="240" src="/assets/images/logo.webp" width="720"/>
-</a>
-<nav aria-label="Main navigation">
-<ul class="nav-list">
-<li><a href="../../case-study/">Case Studies</a></li>
-<li><a class="nav-contact" href="../../contact/">Contact</a></li>
-</ul>
-</nav>
-</div>
+<!-- GLOBAL HEADER START -->
+<header class="global-header">
+  <div class="container wrap global-header-inner">
+    <a class="global-brand" href="/" aria-label="Fridar Gichuki home">
+      <img src="/assets/images/logo.webp" width="720" height="240" alt="Fridar Gichuki">
+    </a>
+    <nav class="global-nav" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <details class="global-dropdown" name="primary-navigation">
+        <summary>Case studies</summary>
+        <ul class="global-dropdown-menu">
+          <li><a href="/case-study/">All case studies</a></li>
+          <li><a href="/case-study/uk-company-formation-seo/">UK Company Formation SEO</a></li>
+          <li><a href="/case-study/legaltech-saas-marketing/" aria-current="page">B2B LegalTech SaaS Marketing</a></li>
+        </ul>
+      </details>
+      <a class="global-contact" href="/#contact">Contact</a>
+    </nav>
+  </div>
 </header>
+<script defer src="/assets/js/global-navigation.js"></script>
+<!-- GLOBAL HEADER END -->
 <main id="main" tabindex="-1">
 <article aria-labelledby="case-title">
 <header class="case-hero">
@@ -226,16 +236,46 @@
 </div>
 </article>
 </main>
-<footer class="site-footer">
-<div class="container footer-inner">
-<nav aria-label="Footer" class="footer-policy-links">
-<a href="../../privacy-policy/">Privacy Policy</a>
-<a href="../../terms-of-use/">Terms of Use</a>
-<a href="../../advertising-disclosure/">Advertising Disclosure</a>
-<a href="/sitemap/">Sitemap</a>
-</nav>
-</div>
+<!-- GLOBAL FOOTER START -->
+<footer class="global-footer container wrap">
+  <div class="global-footer-panel">
+    <div class="global-footer-identity">
+      <a class="global-footer-name" href="/case-study/legaltech-saas-marketing/#top" aria-label="Fridar Gichuki, back to top">Fridar Gichuki</a>
+      <p class="global-footer-title">B2B SaaS SEO &amp; AI Search Strategist</p>
+      <p>Helping B2B companies get found, get recommended and turn search visibility into qualified demos and customers.</p>
+      <div class="global-footer-credits">
+        <p>© 2026 Fridar Gichuki. All rights reserved.</p>
+        <p>Independent Digital Marketing Consultant.</p>
+      </div>
+    </div>
+    <nav aria-label="Footer">
+      <div>
+        <h2>About</h2>
+        <ul>
+          <li><a href="/">Home</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Portfolio</h2>
+        <ul>
+          <li><a href="/case-study/">Case Studies</a></li>
+          <li><a href="/case-study/uk-company-formation-seo/">UK Company Formation SEO</a></li>
+          <li><a href="/case-study/legaltech-saas-marketing/" aria-current="page">B2B LegalTech SaaS Marketing</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Legal</h2>
+        <ul>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms-of-use/">Terms of Use</a></li>
+          <li><a href="/advertising-disclosure/">Advertising Disclosure</a></li>
+          <li><a href="/sitemap/">Sitemap</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
 </footer>
+<!-- GLOBAL FOOTER END -->
 <dialog aria-label="Screenshot preview" class="formation-image-dialog">
 <form method="dialog">
 <button autofocus="" class="button button-primary">Close</button>
