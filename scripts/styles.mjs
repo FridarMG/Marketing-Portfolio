@@ -55,7 +55,7 @@ function removeUnused(root, name, classes) {
   });
 }
 
-export function hybridStyles(html, output) {
+export function hybridStyles(html, output, sheets) {
   const classes = new Set(dynamic);
   for (const [, value] of html.matchAll(/\bclass=["']([^"']+)["']/g)) {
     for (const token of value.split(/\s+/)) classes.add(token);
@@ -66,8 +66,8 @@ export function hybridStyles(html, output) {
     if (/@import|<\/style|url\(\s*["']?(?!["']|data:|\/|https?:)/i.test(source)) return link;
     const root = postcss.parse(source);
     removeUnused(root, name, classes);
-    // The short case study index can show its footer on the first screen.
-    const pattern = name === 'global-navigation' && classes.has('listing-case-study')
+    // Short index pages can show their footer on the first screen.
+    const pattern = name === 'global-navigation' && (classes.has('listing-case-study') || classes.has('sitemap'))
       ? /^(?:\.enquiry-|\.contact-|html:has\(\.enquiry-|#spam-check|#enquiry-status)/
       : later[name];
     const deferred = compact(split(root, pattern));
@@ -77,7 +77,9 @@ export function hybridStyles(html, output) {
     const hash = createHash('sha256').update(deferred).digest('hex').slice(0, 12);
     const file = `${name}-${hash}.css`;
     writeFileSync(join(dir, file), deferred);
-    const sheet = `<link rel="stylesheet" href="/assets/css/${file}"`;
+    const url = `/assets/css/${file}`;
+    sheets.add(url);
+    const sheet = `<link rel="stylesheet" href="${url}"`;
     return `${style}\n  ${sheet} media="print" onload="this.onload=null;this.media='all'">\n  <noscript>${sheet}></noscript>`;
   });
 }

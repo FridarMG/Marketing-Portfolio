@@ -151,20 +151,22 @@ opens only after the Worker confirms a verified enquiry and email delivery.
 
 ## CSS and font delivery
 
-Run `node scripts/build.mjs` to preview the production assets in
-`.wrangler/production-public`. Production continues to inline local stylesheets.
-Run `npm ci` before staging builds or tests, then `node staging/build.mjs`.
+Run `npm ci` before building or running tests. Use `node scripts/build.mjs`
+to preview production in `.wrangler/production-public` and
+`node staging/build.mjs` to preview staging in `staging/.wrangler/staging-public`.
 Edit the original CSS in `public/assets/css`. Use root-relative asset URLs.
 
-The staging build uses PostCSS to keep the header, page opening and responsive
+The shared build uses PostCSS to keep the header, page opening and responsive
 layout inline. It moves selected lower sections, the enquiry form and print
-rules into content-hashed stylesheets. The short case study index keeps its
-footer inline for taller screens. These sheets load with print media until
+rules into content-hashed stylesheets. The case study index and sitemap keep their
+footers inline for taller screens. These sheets load with print media until
 ready, with ordinary stylesheet links for visitors without JavaScript.
-Only successful versioned CSS and font responses get private immutable caching.
+Production appends one public, immutable cache rule to the built `_headers`
+for each generated CSS URL. Staging keeps versioned files private and
+retains its indexing restrictions.
 
 When adding components, check the deferred selector groups in
-`staging/styles.mjs`. Keep overlapping rules together in source order,
+`scripts/styles.mjs`. Keep overlapping rules together in source order,
 including container queries. Add classes created only by JavaScript to
 `dynamic` before using them as leading selectors on the optimised templates.
 Compare cold and repeat loads, test narrow and wide layouts with CSS requests

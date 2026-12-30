@@ -127,13 +127,13 @@ test('source footer links resolve to registered pages and appear once per eligib
   }
 });
 
-test('staging omits the sitemap and leaves production footer links intact', async t => {
+test('both builds split styles while keeping sitemap and caching policies separate', async t => {
   const { cpSync, existsSync, readdirSync, symlinkSync } = await import('node:fs');
   const { execFileSync } = await import('node:child_process');
   const root = mkdtempSync(join(tmpdir(), 'footer-stage-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   symlinkSync(new URL('../node_modules', import.meta.url), join(root, 'node_modules'), 'dir');
-  for (const entry of ['scripts', 'public', 'public/assets/css', 'staging/build.mjs', 'staging/styles.mjs']) {
+  for (const entry of ['scripts', 'public', 'public/assets/css', 'staging/build.mjs']) {
     cpSync(new URL('../' + entry, import.meta.url), join(root, entry), {
       recursive: true, filter: file => !String(file).endsWith('/public/assets'),
     });
@@ -147,29 +147,48 @@ test('staging omits the sitemap and leaves production footer links intact', asyn
   assert.doesNotMatch(staged, /\/sitemap|<li>\s*<\/li>/);
   assert.match(staged, /href="\/advertising-disclosure"/);
   const { createHash } = await import('node:crypto');
-  const shared = new Set();
-  for (const file of readdirSync(output, { recursive: true }).filter(f => f.endsWith('.html'))) {
-    const head = readFileSync(join(output, file), 'utf8').split('</head>')[0];
-    assert.match(head, /\.global-header\{position:sticky/, file);
-    assert.doesNotMatch(head, /\.enquiry-card\{/, file);
-    const shortIndex = file === 'case-study/index.html';
-    if (shortIndex) assert.match(head, /\.global-footer-panel\{/);
-    else assert.doesNotMatch(head, /\.global-footer-panel\{/);
-    const links = [...head.matchAll(/<link rel="stylesheet" href="([^"]+)" media="print" onload="[^"]+">/g)];
-    assert.ok(links.some(([, url]) => url.includes('global-navigation-')), file);
-    for (const [, url] of links) {
-      const css = readFileSync(join(output, url), 'utf8');
-      const hash = createHash('sha256').update(css).digest('hex').slice(0, 12);
-      assert.ok(url.endsWith('-' + hash + '.css'), url);
-      assert.ok(head.includes(`<noscript><link rel="stylesheet" href="${url}"></noscript>`), file);
-      if (url.includes('global-navigation-')) {
-        if (!shortIndex) shared.add(url);
-        assert.match(css, /\.enquiry-card:modal/);
-        if (!shortIndex) assert.match(css, /\.global-footer-panel/);
+  execFileSync(process.execPath, ['scripts/build.mjs'], { cwd: root });
+  const production = join(root, '.wrangler/production-public');
+  assert.match(readFileSync(join(production, 'index.html'), 'utf8'), /href="\/sitemap"/);
+  assert.ok(existsSync(join(production, 'sitemap/index.html')));
+  assert.ok(existsSync(join(production, 'sitemap.xml')));
+  const inspect = output => {
+    const urls = new Set();
+    const shared = new Set();
+    for (const file of readdirSync(output, { recursive: true }).filter(f => f.endsWith('.html'))) {
+      const head = readFileSync(join(output, file), 'utf8').split('</head>')[0];
+      assert.match(head, /\.global-header\{position:sticky/, file);
+      assert.doesNotMatch(head, /\.enquiry-card\{/, file);
+      const shortIndex = ['case-study/index.html', 'sitemap/index.html'].includes(file);
+      if (shortIndex) assert.match(head, /\.global-footer-panel\{/);
+      else assert.doesNotMatch(head, /\.global-footer-panel\{/);
+      const links = [...head.matchAll(/<link rel="stylesheet" href="([^"]+)" media="print" onload="[^"]+">/g)];
+      assert.ok(links.some(([, url]) => url.includes('global-navigation-')), file);
+      for (const [, url] of links) {
+        urls.add(url);
+        const css = readFileSync(join(output, url), 'utf8');
+        const hash = createHash('sha256').update(css).digest('hex').slice(0, 12);
+        assert.ok(url.endsWith('-' + hash + '.css'), url);
+        assert.ok(head.includes(`<noscript><link rel="stylesheet" href="${url}"></noscript>`), file);
+        if (url.includes('global-navigation-')) {
+          if (!shortIndex) shared.add(url);
+          assert.match(css, /\.enquiry-card:modal/);
+          if (!shortIndex) assert.match(css, /\.global-footer-panel/);
+        }
       }
     }
+    assert.equal(shared.size, 1);
+    return urls;
+  };
+  const urls = inspect(production);
+  assert.deepEqual(inspect(output), urls);
+  const headers = readFileSync(join(production, '_headers'), 'utf8');
+  assert.ok(headers.startsWith(readFileSync(join(root, 'public/_headers'), 'utf8')));
+  assert.equal(headers.match(/^\/assets\/css\//gm)?.length, urls.size);
+  for (const url of urls) {
+    assert.ok(headers.includes(url + '\n  Cache-Control: public, max-age=31536000, immutable'), url);
   }
-  assert.equal(shared.size, 1);
+  assert.doesNotMatch(readFileSync(join(output, '_headers'), 'utf8'), /\/assets\/css\//);
   assert.match(staged, /\.hero-grid\{/);
   assert.doesNotMatch(staged, /\.pricing-card\{/);
 });
