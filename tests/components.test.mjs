@@ -15,7 +15,7 @@ test('published headers are in sync and only the matching destination is current
     const html = navigation(pages, path);
     const links = [...html.matchAll(/href="([^"]+)"( aria-current="page")?/g)];
     const destinations = ['/', '/case-study', '/case-study/uk-company-formation-seo',
-      '/case-study/legaltech-saas-marketing', '/#contact'];
+      '/case-study/legaltech-saas-marketing', '/resources', '/#contact'];
     assert.deepEqual(links.map(link => link[1]), destinations);
     assert.deepEqual(links.filter(link => link[2]).map(link => link[1]),
       destinations.filter(href => href === path));

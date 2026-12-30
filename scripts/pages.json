@@ -1,4 +1,3 @@
-
 {
   "/advertising-disclosure": {
     "title": "Advertising Disclosure",
@@ -80,5 +79,19 @@
     "footerGroup": "Legal",
     "footerOrder": 2,
     "footerLabel": "Terms of Use"
+  },
+  "/resources": {
+    "title": "SEO Resources | Fridar Gichuki",
+    "description": "Explore sample SEO reports and see how to turn technical findings into a practical plan for your website.",
+    "navLabel": "Resources",
+    "navOrder": 30,
+    "footerGroup": "Portfolio",
+    "footerOrder": 5,
+    "footerLabel": "Resources"
+  },
+  "/resources/technical-seo-audit-report-example": {
+    "title": "Technical SEO Audit Report Example | Fridar Gichuki",
+    "description": "Follow an illustrative technical SEO audit from crawl and indexation findings through a scorecard, impact assessment and prioritised implementation roadmap.",
+    "type": "article"
   }
 }
