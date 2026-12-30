@@ -24,7 +24,7 @@ cpSync(source, output, {
 
 for (const page of pages) {
   const html = readFileSync(page, 'utf8');
-  const staging = html.replace(/<a href="\/sitemap\/">Sitemap<\/a>/g, '');
+  const staging = html.replace(/^[ \t]*<li><a href="\/sitemap\/"[^>]*>[^<]+<\/a><\/li>\n/gm, '');
   if (/\/sitemap(?:\/|\.xml|\.css)/i.test(staging)) {
     throw new Error(`Unexpected sitemap reference in ${page}`);
   }

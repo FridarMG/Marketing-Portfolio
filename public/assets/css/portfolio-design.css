@@ -84,9 +84,6 @@ p+ p{margin-top:14px}
 .contact-inner h2{font-size:30px;color:var(--ink);margin-bottom:13px}
 .contact-inner p{margin-bottom:20px}
 .text-link{display:inline-block;margin-left:18px;font-weight:600;font-size:13px;color:var(--ink)}
-.site-footer{border-top:1px solid var(--line);background:white}
-.footer-inner{min-height:74px;display:flex;align-items:center;justify-content:flex-end}
-.footer-policy-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;font-size:13px}
 .formation-image-dialog{max-width:min(94vw,1200px);max-height:90vh;padding:12px;border:1px solid var(--line);border-radius:8px}
 .formation-image-dialog::backdrop{background:#25203faa}
 .formation-image-dialog form{text-align:right;margin-bottom:10px}
@@ -108,8 +105,7 @@ p+ p{margin-top:14px}
 .case-data-table th,.case-data-table td{padding:10px 8px;font-size:12px}
 .formation-achievement-metrics dt{font-size:30px}
 .contact-inner .text-link{display:block;margin:14px 0 0}
-.footer-inner{justify-content:center}
-.footer-policy-links{font-size:11px}}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .case-hero{--plum:#665586;--rule:#dfdbe2;--display:Montserrat,Arial,sans-serif;color:#25203f;background:#faf9f6;border-bottom:1px solid var(--rule)}
 .hero-sheet{padding-block:clamp(30px,3vw,48px) 24px}
@@ -252,7 +248,7 @@ body{font-size:20px;line-height:1.7}
 .formation-achievement-value,.formation-achievement-metrics dt{color:var(--ink)}
 .formation-achievement-metrics dt{font-size:clamp(34px,3.8vw,50px)}
 .formation-achievement-metrics dd,.formation-evidence summary,.value-row,.case-data-table{font-size:18px}
-.case-data-table thead,.formation-figure figcaption,.portfolio-value-comparison figcaption,.text-link,.footer-policy-links{font-size:16px}
+.case-data-table thead,.formation-figure figcaption,.portfolio-value-comparison figcaption,.text-link{font-size:16px}
 .formation-content-table tr>:last-child{background:#eef4ff}
 .formation-evidence summary{color:var(--ink);padding:20px;background:#edf3ff}
 .formation-traffic-milestone{background:#10234e;color:#fff}
@@ -306,7 +302,7 @@ body{font-size:20px;line-height:1.7}
  .case-data-table thead,.case-data-table th,.case-data-table td{font-size:15px;padding:12px}
  .formation-domain-table,.formation-results-table{min-width:510px}
  .formation-achievement-metrics dd,.formation-evidence summary,.value-row{font-size:16px}
- .footer-policy-links,.text-link{font-size:14px}
+ .text-link{font-size:14px}
 }
 @media(max-width:510px){
  .project-facts div{grid-template-columns:31% 1fr;gap:8px}

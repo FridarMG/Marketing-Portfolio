@@ -3,7 +3,10 @@
     "title": "Advertising Disclosure",
     "description": "Learn how this website generates revenue through commercial partnerships, sponsored content and affiliate relationships while maintaining editorial independence.",
     "image": "/assets/social/advertising-disclosure.webp",
-    "alt": "Advertising Disclosure — Fridar Gichuki"
+    "alt": "Advertising Disclosure — Fridar Gichuki",
+    "footerGroup": "Legal",
+    "footerOrder": 3,
+    "footerLabel": "Advertising Disclosure"
   },
   "/case-study/companyformations/": {
     "title": "UK Company Formation SEO Case Study",
@@ -19,7 +22,10 @@
     "alt": "Case Studies — Fridar Gichuki",
     "navLabel": "Case studies",
     "navOrder": 20,
-    "navOverview": "All case studies"
+    "navOverview": "All case studies",
+    "footerGroup": "Portfolio",
+    "footerLabel": "Case Studies",
+    "footerOrder": 0
   },
   "/case-study/legaltech-saas-marketing/": {
     "title": "B2B LegalTech SaaS Marketing Case Study",
@@ -57,22 +63,32 @@
     "image": "/assets/social/home.webp",
     "alt": "Help the right buyers find and choose your business. Fridar Gichuki’s marketing portfolio.",
     "navLabel": "Home",
-    "navOrder": 0
+    "navOrder": 0,
+    "footerGroup": "About"
   },
   "/privacy-policy/": {
     "title": "Privacy Policy | B2B SEO & AI Search Strategist",
     "description": "How I collect, use and protect your personal information, manage website analytics and respect your privacy. Review your rights and manage your cookie preferences.",
     "image": "/assets/social/privacy-policy.webp",
-    "alt": "Privacy Policy — Fridar Gichuki"
+    "alt": "Privacy Policy — Fridar Gichuki",
+    "footerGroup": "Legal",
+    "footerOrder": 1,
+    "footerLabel": "Privacy Policy"
   },
   "/sitemap/": {
     "title": "Sitemap | Fridar Gichuki",
-    "description": "Browse Fridar Gichuki’s marketing portfolio, case studies, contact page and website policies."
+    "description": "Browse Fridar Gichuki’s marketing portfolio, case studies, contact page and website policies.",
+    "footerGroup": "Legal",
+    "footerOrder": 4,
+    "footerLabel": "Sitemap"
   },
   "/terms-of-use/": {
     "title": "Terms of Use | B2B SEO & AI Search Strategist",
     "description": "Terms for using Fridar Gichuki’s SEO and AI search portfolio, sharing its content and requesting a free visibility review.",
     "image": "/assets/social/terms-of-use.webp",
-    "alt": "Terms of Use — Fridar Gichuki"
+    "alt": "Terms of Use — Fridar Gichuki",
+    "footerGroup": "Legal",
+    "footerOrder": 2,
+    "footerLabel": "Terms of Use"
   }
 }

@@ -12,5 +12,4 @@
   .sitemap ul { list-style: none; padding: 0; margin: .75rem 0 0; }
   .sitemap a { display: inline-block; padding-block: .5rem; color: var(--accent); }
   .sitemap a:hover { color: var(--ink); }
-  .site-footer { border-block-start: 1px solid var(--line); }
 }

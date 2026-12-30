@@ -101,7 +101,6 @@
   }
 
   .policy-contacts dd { margin: 0; }
-  .policy-footer { border-block-start: 1px solid var(--line); }
 
   @media (width < 960px) {
     .policy-layout { --policy-contents-max-size: min(20rem, 35svh); }
@@ -117,7 +116,7 @@
   }
 
   @media (min-width: 960px) {
-    .policy-layout, .global-header-inner { inline-size: min(1320px, 92%); }
+    .policy-layout, .global-header-inner, .global-footer { inline-size: min(1320px, 92%); }
 
     .policy-layout {
       display: grid;

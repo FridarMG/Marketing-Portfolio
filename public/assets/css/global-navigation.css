@@ -191,42 +191,76 @@
 }
 
 /* Footer */
-
 .global-footer {
-  border-top: 1px solid var(--global-border);
-  padding: 26px 0;
+  margin-block: 32px;
+  color: #505e72;
+  font: 400 16px/1.55 Montserrat, Arial, sans-serif;
+  overflow-wrap: anywhere;
 }
 
-.global-footer-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  flex-wrap: wrap;
+.global-footer-panel {
+  padding: clamp(20px, 3vw, 36px);
+  border: 1px solid var(--global-border);
+  border-radius: 18px;
 }
 
-.global-footer p {
+.global-footer :is(p, ul, li, h2) {
   margin: 0;
-  font-size: 13px;
-  color: var(--global-muted);
-}
-
-.global-footer .global-footer-links {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: normal;
 }
 
 .global-footer a {
-  font-size: 13px;
-  font-weight: 400;
-  color: var(--global-blue);
+  display: inline-block;
+  color: inherit;
   text-decoration: none;
+  text-underline-offset: 4px;
+  padding-block: 4px;
+  scroll-margin-block-start: calc(var(--global-header-height) + 8px);
 }
 
-.global-footer a:hover {
+.global-footer a:hover,
+.global-footer a:focus-visible {
+  color: var(--global-blue);
   text-decoration: underline;
+}
+
+.global-footer .global-footer-name {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--global-navy);
+  padding-top: 0;
+}
+
+.global-footer nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 32px;
+  margin-block: 28px;
+}
+
+.global-footer nav > :first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+.global-footer ul { list-style: none; }
+.global-footer h2 {
+  color: var(--global-navy);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.global-footer-credits {
+  border-top: 1px solid var(--global-border);
+  padding-top: 26px;
+  font-size: 14px;
+}
+
+.global-footer-credits p + p { margin-top: 16px; }
+
+@media (max-width: 640px) {
+  .global-footer nav { grid-template-columns: 1fr; gap: 18px; }
+  .global-footer nav a { padding-block: 10px; }
+  .global-footer { margin-block: 20px; font-size: 15px; }
 }
 
 @media (max-width: 760px) {
@@ -237,9 +271,6 @@
   .global-nav a.global-contact { padding-inline: 12px; }
   .global-dropdown { position: static; }
   .global-dropdown-menu { right: 16px; top: 100%; }
-
-  .global-footer-inner { gap: 12px; }
-  .global-footer .global-footer-links { gap: 12px; }
 }
 
 @media (max-width: 540px) {
