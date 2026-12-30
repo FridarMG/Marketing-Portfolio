@@ -214,8 +214,14 @@
  <div class="wrap">
   <div class="contact-intro"><h2>Let’s identify your next growth opportunity.</h2><p>Tell me about your business. Before we speak, I’ll identify one or two opportunities to strengthen your search visibility and customer acquisition strategy.</p></div>
   <div class="contact-layout">
-   <div class="enquiry-card">
-    <p class="contact-step" id="contact-step">Step 1 of 2 · Your business</p><div class="contact-progress" aria-hidden="true"><span class="active"></span><span></span></div>
+<!-- GLOBAL ENQUIRY START -->
+<dialog id="enquiry-dialog" class="enquiry-card" aria-label="Project enquiry" open>
+  <div class="enquiry-bar">
+    <p class="contact-step" id="contact-step">Step 1 of 2 · Your business</p>
+    <button type="button" class="enquiry-close" aria-label="Close enquiry">×</button>
+  </div>
+  <div class="enquiry-content">
+    <div class="contact-progress" aria-hidden="true"><span class="active"></span><span></span></div>
 
     <noscript>Please email your project details using the link below to arrange a consultation.</noscript>
     <p id="enquiry-fallback" hidden>Please <a href="mailto:hello@fridargichuki.com">email me your project details</a> to arrange a complimentary 45-minute consultation.</p>
@@ -234,7 +240,10 @@
     </form>
     <div id="booking-stage" hidden><h3>Choose a time to speak</h3><p>Book a complimentary 45-minute consultation through Google Calendar.</p><p class="contact-note" role="status">Enquiry sent. If Google Calendar doesn’t open, use the link below.</p><a class="btn" href="https://calendar.app.google/jtToARdxrxVsJtiP8" target="_blank" rel="noopener noreferrer">View available times <svg aria-hidden="true" width="18" height="18"><use href="/assets/icons.svg#arrow"></use></svg></a></div>
     <p class="contact-alternative">Prefer to discuss a standalone project by email? <a href="mailto:hello@fridargichuki.com">Send me an email.</a></p>
-   </div>
+  </div>
+</dialog>
+<script type="module" src="/assets/js/enquiry.js"></script>
+<!-- GLOBAL ENQUIRY END -->
    <aside class="consultation-card"><p class="contact-step">YOUR INITIAL CONSULTATION</p><h3>Your business growth opportunities</h3><p>Before our meeting, I’ll look at the areas most relevant to your business.</p>
     <div class="consultation-item"><span class="consultation-icon" aria-hidden="true">01</span><div><h4>Search visibility</h4><p>Where your business stands in organic search.</p></div></div>
     <div class="consultation-item"><span class="consultation-icon" aria-hidden="true">02</span><div><h4>AI search visibility</h4><p>How AI platforms represent and recommend your business.</p></div></div>
@@ -287,6 +296,6 @@
   </div>
 </footer>
 <!-- GLOBAL FOOTER END -->
-<script type="module" src="/assets/js/homepage.js"></script>
+<script type="module" src="/assets/js/homepage.js?v=2"></script>
 </body>
 </html>

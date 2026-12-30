@@ -48,10 +48,11 @@ test('check is read-only, generation is repeatable and preserves semantic conten
   const file = join(directory, 'public/index.html');
   const template = readFileSync(new URL('../scripts/header.html', import.meta.url));
   writeFileSync(join(directory, 'scripts/header.html'), template);
+  writeFileSync(join(directory, 'scripts/enquiry.html'), readFileSync(new URL('../scripts/enquiry.html', import.meta.url)));
   writeFileSync(join(directory, 'scripts/footer.html'), readFileSync(new URL('../scripts/footer.html', import.meta.url)));
   writeFileSync(join(directory, 'scripts/pages.json'), '{"/":{"navLabel":"Home","footerGroup":"About"}}');
   const content = '<main><header>Article</header></main>';
-  const original = '<head>\n\n  <!-- Structured Data --></head>\n<!-- GLOBAL HEADER START -->stale<!-- GLOBAL HEADER END -->' + content + '\n<!-- GLOBAL FOOTER START --><!-- GLOBAL FOOTER END -->';
+  const original = '<head>\n\n  <!-- Structured Data --></head>\n<!-- GLOBAL HEADER START -->stale<!-- GLOBAL HEADER END -->' + content + '\n<!-- GLOBAL FOOTER START --><!-- GLOBAL FOOTER END -->\n<!-- GLOBAL ENQUIRY START --><!-- GLOBAL ENQUIRY END -->';
   writeFileSync(file, original);
   assert.throws(() => generate({ directory, check: true }), /Stale components/);
   assert.equal(readFileSync(file, 'utf8'), original);
@@ -136,4 +137,31 @@ test('staging omits the sitemap and leaves production footer links intact', asyn
   assert.match(source, /href="\/sitemap\/"/);
   assert.doesNotMatch(staged, /\/sitemap|<li>\s*<\/li>/);
   assert.match(staged, /href="\/advertising-disclosure\/"/);
+});
+
+test('Contact uses one shared form and the former page redirects to the inline fallback', () => {
+  const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+  const pages = JSON.parse(read('scripts/pages.json'));
+  assert.ok(!pages['/contact/']);
+  assert.doesNotMatch(read('public/sitemap.xml'), /\/contact\//);
+  const redirects = read('public/_redirects').split('\n');
+  for (const legacy of ['/contact', '/contact/', '/contact/index.html']) {
+    assert.ok(redirects.includes(legacy + ' /#contact 301'));
+  }
+  for (const [path, page] of Object.entries(pages)) {
+    const html = read('public' + path + 'index.html');
+    if (page.canonical && page.canonical !== path) {
+      assert.doesNotMatch(html, /growth-enquiry/);
+      continue;
+    }
+    assert.doesNotMatch(html, /href="[^"]*\/contact\/"/);
+    assert.match(html, /class="global-contact" href="\/#contact"/);
+    assert.equal(html.match(/id="growth-enquiry"/g)?.length, 1);
+    assert.equal(html.match(/src="\/assets\/js\/enquiry.js"/g)?.length, 1);
+    assert.equal(/<dialog id="enquiry-dialog"[^>]* open>/.test(html), path === '/');
+    assert.match(html, /method="post" action="\/api\/enquiry"/);
+    assert.match(html, /href="https:\/\/calendar.app.google\/jtToARdxrxVsJtiP8"/);
+    const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
+    assert.equal(new Set(ids).size, ids.length, path);
+  }
 });

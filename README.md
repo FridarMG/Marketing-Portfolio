@@ -77,3 +77,19 @@ node staging/build.mjs
 Commit the templates, registry and regenerated source together. The production
 source includes the sitemap. The staging build removes its entire list item
 and checks for remaining sitemap references before deployment.
+
+## Shared enquiry form
+
+Edit `scripts/enquiry.html` and regenerate with `node scripts/components.mjs`.
+Include a single `<!-- GLOBAL ENQUIRY START -->` and `<!-- GLOBAL ENQUIRY END -->`
+pair before the closing body tag on new pages. On the homepage the pair belongs
+inside the consultation layout so the same form can also display inline.
+
+The homepage registry entry owns the Contact `navAction`. Use `href="/#contact"`
+to open the dialog on any page. Plain `#contact` links retain their local anchor
+behaviour, including the homepage pricing selections. The former Contact URLs
+redirect to the homepage section. Without JavaScript the section offers email.
+
+`public/assets/js/enquiry.js` starts Turnstile on the homepage and on first
+opening elsewhere. Keep the service options aligned with the Worker. Calendar
+opens only after the Worker confirms a verified enquiry and email delivery.
