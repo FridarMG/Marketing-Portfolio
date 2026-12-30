@@ -15,19 +15,20 @@ FONT = '/assets/fonts/montserrat-a158c1a5663f.woff2'
 
 
 def font_styles(path):
-    # Pin the existing weight matches. A continuous range would change e.g.
-    # 650 from bold to an intermediate weight and the homepage's 600 from 700.
+    # Scope SemiBold to the homepage hero so other homepage elements
+    # requesting 600 keep their historical match to Bold.
     faces = []
-    for weight in ((400, 700) if path == '/' else (400, 600, 700)):
+    for weight in (400, 600, 700):
+        family = 'Montserrat Hero' if path == '/' and weight == 600 else 'Montserrat'
         faces.append(
-            f'@font-face {{ font-family: Montserrat; src: url("{FONT}") format("woff2"); '
+            f'@font-face {{ font-family: {family}; src: url("{FONT}") format("woff2"); '
             f'font-weight: {weight}; font-variation-settings: "wght" {weight}; font-display: swap; }}')
         # Width ratios measured against Arial using the site's text. Montserrat
         # v9 ascent/descent are 968/251 units per em, with zero line gap.
         scale = {400: 1.1315, 600: 1.0830, 700: 1.1026}[weight]
         local = 'local("Arial")' if weight == 400 else 'local("Arial Bold"), local("Arial-BoldMT")'
         faces.append(
-            f'@font-face {{ font-family: "Montserrat Fallback"; src: {local}; '
+            f'@font-face {{ font-family: "{family} Fallback"; src: {local}; '
             f'font-weight: {weight}; size-adjust: {scale:.2%}; ascent-override: {0.968/scale:.2%}; '
             f'descent-override: {0.251/scale:.2%}; line-gap-override: 0%; font-display: swap; }}')
     return ['<style>', *['  ' + face for face in faces], '</style>']
