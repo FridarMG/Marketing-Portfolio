@@ -1,15 +1,65 @@
+
 # Marketing-Portfolio
+
 Professional portfolio showcasing SEO, digital marketing strategy, demand generation, conversion optimisation and selected case studies.
+
+## Canonical URL architecture
+
+Production uses HTTPS, the non-www hostname and page URLs without trailing
+slashes. All internal page links, canonical tags, Open Graph URLs and XML
+sitemap entries must follow the preferred URL format.
+
+Register pages in `scripts/pages.json` without trailing slashes. The homepage
+is the only exception and uses `/` as its registry key. Generated absolute
+homepage canonical URLs use `https://fridargichuki.com`.
+
+Public URLs and physical HTML file paths are separate.
+
+| Public URL path | Registry key | Physical file |
+| --- | --- | --- |
+| `/` | `/` | `public/index.html` |
+| `/privacy-policy` | `/privacy-policy` | `public/privacy-policy/index.html` |
+| `/case-study` | `/case-study` | `public/case-study/index.html` |
+| `/case-study/legaltech-saas-marketing` | `/case-study/legaltech-saas-marketing` | `public/case-study/legaltech-saas-marketing/index.html` |
+
+Keep the existing directory structure with an `index.html` file for each page.
+Do not rename physical HTML files simply to match public URL paths.
+
+Production Wrangler configuration uses `drop-trailing-slash` for static HTML
+handling. Maintain explicit permanent redirects in `public/_redirects` for
+historical URLs and supported trailing-slash variants.
+
+When changing or removing an existing URL:
+
+- Add a permanent 301 redirect to the preferred destination.
+- Preserve historical URL variants that visitors or external websites may use.
+- Avoid redirect chains, loops and unnecessary intermediate destinations.
+- Update internal links, canonical tags, Open Graph URLs and sitemap entries.
+- Remove obsolete HTML files and registry entries when redirects replace them.
+- Preserve historical GitHub Pages destinations in the legacy deployment workflow.
+- Verify that the destination returns HTTP 200.
+
+Use root-relative internal page and asset links where appropriate to avoid
+incorrect relative URL resolution on pages without trailing slashes.
+
+Do not introduce a new URL format without reviewing its effect on redirects,
+metadata, navigation, sitemaps, automated tests and both deployment environments.
 
 ## Static page metadata
 
-Add a folder with an index.html under public and register its trailing-slash path
-in scripts/pages.json. Provide a unique title and description. Optional fields
-include canonical (another registered path), robots, type, image (a root-relative
-WebP hero screenshot) and alt. Without an image the canonical page or homepage
-provides the preview. Keep page stylesheets, scripts and JSON-LD in the HTML.
+Add a folder with an index.html under public and register its canonical path
+without a trailing slash in scripts/pages.json. Provide a unique title and
+description. Optional fields include canonical (another registered path),
+robots, type, image (a root-relative WebP hero screenshot) and alt. Without
+an image the canonical page or homepage provides the preview. Keep page
+stylesheets, scripts and JSON-LD in the HTML.
+
 Run `python3 scripts/heads.py` and commit the regenerated HTML and sitemap.
 Verify with `python3 scripts/heads.py --check` and `node --test`.
+
+The metadata generator converts physical HTML file paths into registry paths
+and uses the preferred absolute URL format for canonical tags, Open Graph URLs
+and XML sitemap entries.
 
 Production serves static files. Cloudflare manages analytics separately.
 Reserve the analytics section in the generator for any approved future tags.
@@ -36,6 +86,9 @@ the Contact style. Redirects, alternate canonicals, noindex pages and entries
 with `published: false` are excluded from header generation and navigation.
 Keep drafts outside public until release, as this only controls navigation.
 
+Navigation links must use canonical paths without trailing slashes, except
+for the homepage and root-relative fragment destinations such as `/#contact`.
+
 ## Global footer
 
 Edit identity, copyright wording and professional details in
@@ -45,8 +98,8 @@ needs one pair of `<!-- GLOBAL FOOTER START -->` and `<!-- GLOBAL FOOTER END -->
 markers after the main content. Give the body `id="top"` for the footer name's
 back-to-top link. The component build supplies the current UTC year.
 
-Use the same trailing-slash entries in `scripts/pages.json` for both menus.
-Footer links always use the registered page path.
+Use the same canonical entries without trailing slashes in `scripts/pages.json`
+for both menus. Footer links always use the registered page path.
 
 - Set `footerGroup` to `About`, `Expertise`, `Portfolio` or `Legal`. Change the
   order of sections in `footerGroups` in `scripts/components.mjs`. Groups with
@@ -75,8 +128,11 @@ node staging/build.mjs
 ```
 
 Commit the templates, registry and regenerated source together. The production
-source includes the sitemap. The staging build removes its entire list item
-and checks for remaining sitemap references before deployment.
+source includes the HTML sitemap, XML sitemap and footer sitemap link.
+
+The staging build creates a separate copy of the production source, removes
+the sitemap list item and checks for remaining sitemap references before
+deployment. It must not modify or remove sitemap resources from `public/`.
 
 ## Shared enquiry form
 

@@ -11,6 +11,9 @@ PAGES = json.loads((ROOT / 'scripts/pages.json').read_text())
 SITE = 'https://fridargichuki.com'
 INDEX = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
 
+def public_url(path):
+    return SITE + path.rstrip('/')
+
 
 def render(path, page, old):
     canonical = page.get('canonical', path)
@@ -23,7 +26,7 @@ def render(path, page, old):
     social = dict(title=title, description=description, image=SITE + escape(image),
                   **{'image:alt': escape(preview['alt'])})
     og = {'type': escape(page.get('type', 'website')), 'locale': 'en_GB',
-          'site_name': 'Fridar Gichuki', **social, 'url': SITE + canonical}
+          'site_name': 'Fridar Gichuki', **social, 'url': public_url(canonical)}
     twitter = {'card': 'summary_large_image', **social}
     # Keep page-local dependencies, redirects and JSON-LD verbatim.
     scripts = re.findall(r'<script\b.*?</script>', old, re.S)
@@ -41,7 +44,7 @@ def render(path, page, old):
         'Core Meta': [f'<title>{title}</title>', f'<meta name="description" content="{description}">', *theme],
         'Indexing and Canonicalisation': [
             f'<meta name="robots" content="{escape(page.get("robots", INDEX))}">',
-            f'<link rel="canonical" href="{SITE}{canonical}">', *refresh],
+            f'<link rel="canonical" href="{public_url(canonical)}">', *refresh],
         'Open Graph': [f'<meta property="og:{k}" content="{v}">' for k, v in og.items()],
         'Twitter / X': [f'<meta name="twitter:{k}" content="{v}">' for k, v in twitter.items()],
         'Favicons and Brand Assets': icons,
@@ -64,7 +67,10 @@ def update(file, content):
         file.write_text(content)
 
 
-files = {'/' + str(f.relative_to(PUBLIC))[:-len('index.html')]: f for f in PUBLIC.rglob('index.html')}
+files = {
+    ('/' + f.relative_to(PUBLIC).as_posix()[:-len('index.html')]).rstrip('/') or '/': f
+    for f in PUBLIC.rglob('index.html')
+}
 if files.keys() != PAGES.keys():
     raise SystemExit(f'Check page registrations: {files.keys() ^ PAGES.keys()}')
 for field in ('title', 'description'):
@@ -78,7 +84,7 @@ for path, page in PAGES.items():
     head = re.search(r'<head>.*?</head>', source, re.S)[0]
     update(file, source.replace(head, render(path, page, head)))
     if 'noindex' not in page.get('robots', INDEX) and page.get('canonical', path) == path:
-        entries.append(f'  <url>\n    <loc>{SITE}{path}</loc>\n  </url>')
+        entries.append(f'  <url>\n    <loc>{public_url(path)}</loc>\n  </url>')
 update(PUBLIC / 'sitemap.xml', '\n'.join([
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',

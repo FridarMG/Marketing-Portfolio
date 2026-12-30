@@ -24,9 +24,11 @@ cpSync(source, output, {
 
 for (const page of pages) {
   const html = readFileSync(page, 'utf8');
-  const staging = html.replace(/^[ \t]*<li><a href="\/sitemap\/"[^>]*>[^<]+<\/a><\/li>\n/gm, '');
-  if (/\/sitemap(?:\/|\.xml|\.css)/i.test(staging)) {
+  const staging = html.replace(/^[ \t]*<li><a href="\/sitemap\/?"[^>]*>[^<]+<\/a><\/li>\n/gm, '');
+
+  if (/\/sitemap(?:\/|\.xml|\.css|(?=["'?#\s<>]|$))/i.test(staging)) {
     throw new Error(`Unexpected sitemap reference in ${page}`);
   }
+
   if (staging !== html) writeFileSync(page, staging);
 }

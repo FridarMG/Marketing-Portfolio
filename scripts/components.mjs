@@ -65,7 +65,7 @@ export function footerNavigation(pages, current) {
     const group = page.footerGroup ?? inherited.get(page.navGroup);
     if (!group) continue;
     const label = page.footerLabel ?? page.navLabel ?? page.title;
-    if (!groups.has(group) || !label?.trim() || !/^\/(?:[a-z0-9-]+\/)*$/.test(path)) {
+    if (!groups.has(group) || !label?.trim() || !/^\/(?:[a-z0-9-]+(?:\/[a-z0-9-]+)*)?$/.test(path)) {
       throw Error('Invalid footer entry for ' + path);
     }
     const order = page.footerOrder ?? page.navOrder ?? 999;
@@ -106,7 +106,8 @@ export function generate({ directory = root, check = false, year = new Date().ge
   const source = join(directory, 'public');
   const paths = readdirSync(source, { recursive: true })
     .filter(file => file.split(sep).at(-1) === 'index.html')
-    .map(file => '/' + file.slice(0, -'index.html'.length).replaceAll(sep, '/'));
+    .map(file => ('/' + file.slice(0, -'index.html'.length)
+    .replaceAll(sep, '/')).replace(/\/+$/, '') || '/');
   if (paths.length !== Object.keys(pages).length || paths.some(path => !pages[path])) {
     throw Error('Check page registrations in scripts/pages.json');
   }

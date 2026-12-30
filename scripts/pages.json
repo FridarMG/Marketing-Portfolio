@@ -1,5 +1,6 @@
+
 {
-  "/advertising-disclosure/": {
+  "/advertising-disclosure": {
     "title": "Advertising Disclosure",
     "description": "Learn how this website generates revenue through commercial partnerships, sponsored content and affiliate relationships while maintaining editorial independence.",
     "image": "/assets/social/advertising-disclosure.webp",
@@ -8,14 +9,7 @@
     "footerOrder": 3,
     "footerLabel": "Advertising Disclosure"
   },
-  "/case-study/companyformations/": {
-    "title": "UK Company Formation SEO Case Study",
-    "description": "Continue to the UK company formation SEO case study at its current address.",
-    "type": "article",
-    "canonical": "/case-study/uk-company-formation-seo/",
-    "robots": "noindex, follow"
-  },
-  "/case-study/": {
+  "/case-study": {
     "title": "Case Studies | Fridar Gichuki",
     "description": "Case studies on technical SEO, AI search visibility, content strategy, and website positioning.",
     "image": "/assets/social/case-study.webp",
@@ -27,7 +21,7 @@
     "footerLabel": "Case Studies",
     "footerOrder": 0
   },
-  "/case-study/legaltech-saas-marketing/": {
+  "/case-study/legaltech-saas-marketing": {
     "title": "B2B LegalTech SaaS Marketing Case Study",
     "description": "How customer research, brand positioning and commercial search strategy informed a customer acquisition strategy for a LegalTech SaaS company.",
     "type": "article",
@@ -37,7 +31,7 @@
     "navGroup": "Case studies",
     "navOrder": 2
   },
-  "/case-study/uk-company-formation-seo/": {
+  "/case-study/uk-company-formation-seo": {
     "title": "Ranking #1 for Company Formation in the UK | SEO Case Study",
     "description": "See how I combined technical SEO, content strategy and original tools to reach first place for “company formation” in the UK.",
     "type": "article",
@@ -62,7 +56,7 @@
       "navButton": true
     }
   },
-  "/privacy-policy/": {
+  "/privacy-policy": {
     "title": "Privacy Policy | B2B SEO & AI Search Strategist",
     "description": "How I collect, use and protect your personal information, manage website analytics and respect your privacy. Review your rights and manage your cookie preferences.",
     "image": "/assets/social/privacy-policy.webp",
@@ -71,14 +65,14 @@
     "footerOrder": 1,
     "footerLabel": "Privacy Policy"
   },
-  "/sitemap/": {
+  "/sitemap": {
     "title": "Sitemap | Fridar Gichuki",
     "description": "Browse Fridar Gichuki’s marketing portfolio, case studies and website policies.",
     "footerGroup": "Legal",
     "footerOrder": 4,
     "footerLabel": "Sitemap"
   },
-  "/terms-of-use/": {
+  "/terms-of-use": {
     "title": "Terms of Use | B2B SEO & AI Search Strategist",
     "description": "Terms for using Fridar Gichuki’s SEO and AI search portfolio, sharing its content and requesting a free visibility review.",
     "image": "/assets/social/terms-of-use.webp",
