@@ -189,7 +189,7 @@ test('both builds split styles while keeping sitemap and caching policies separa
     assert.ok(headers.includes(url + '\n  Cache-Control: public, max-age=31536000, immutable'), url);
   }
   assert.doesNotMatch(readFileSync(join(output, '_headers'), 'utf8'), /\/assets\/css\//);
-  assert.match(staged, /\.hero-grid\{/);
+  assert.match(staged, /\.hero-copy\{/);
   assert.doesNotMatch(staged, /\.pricing-card\{/);
 });
 

@@ -189,3 +189,22 @@ p{margin:0 0 16px}
 .skip-link:focus{top:1rem}
 svg{vertical-align:middle}
 [hidden]{display:none!important}
+
+.hero-copy {
+  padding: clamp(20px, 3vw, 40px);
+  border-radius: 16px;
+  background: #edf0ff;
+}
+.hero-copy > p:not(.eyebrow) { max-width: 80ch; }
+.feedback-wrap { padding-block: 24px; }
+.feedback-wrap .testimonial { max-width: 84ch; margin-inline: auto; }
+.service { border: 1px solid var(--border); }
+.service > svg { color: var(--blue); margin-bottom: 12px; }
+.faq details { max-width: 84ch; border-bottom: 1px solid var(--border); }
+.faq summary {
+  padding-block: 16px;
+  color: var(--navy);
+  font-weight: 700;
+  cursor: pointer;
+}
+.faq summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
