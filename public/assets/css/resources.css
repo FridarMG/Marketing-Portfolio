@@ -326,3 +326,28 @@
   .resources .toc-toggle ~ strong, .resources .toc-toggle[aria-expanded="false"] ~ a { display: none; }
   .resources .toc.enhanced + .report-body section[id] { scroll-margin-top: calc(var(--global-header-height) + 78px); }
 }
+
+/* Match the homepage content edges on the technical SEO audit example only. */
+@media screen {
+  .audit-example {
+    --content-width: 1120px;
+    --gutter: 32px;
+    --report-width: min(100% - 2 * var(--gutter), var(--content-width));
+  }
+  .audit-example .resources .wrap { width: var(--report-width); }
+  .audit-example .global-footer {
+    inline-size: 100%;
+    background: #0d1d3c;
+  }
+  .audit-example .global-footer-panel {
+    width: var(--report-width);
+    margin-inline: auto;
+    padding-inline: 0;
+  }
+}
+@media screen and (max-width: 1060px) {
+  .audit-example { --gutter: 24px; }
+}
+@media screen and (max-width: 760px) {
+  .audit-example { --gutter: 20px; }
+}
