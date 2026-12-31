@@ -343,48 +343,49 @@ p { margin: 0; text-wrap: pretty; }
 .journey-automation p { margin-top: 4px; }
 
 /* Specialist services */
-.service-grid { display: grid; gap: var(--gap); }
+#services-title::after {
+  content: "";
+  display: block;
+  width: 50px;
+  height: 4px;
+  margin-block: var(--space-lg);
+  background: var(--blue);
+}
+#services .section-intro p { max-width: none; }
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
 .service {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  gap: var(--feature-gap);
-}
-.service-header {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  gap: var(--space-md);
   padding: var(--card-padding);
-  border-radius: var(--radius);
+  padding-bottom: var(--space-md);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.service svg {
+  width: 46px;
+  height: 46px;
+  padding: 11px;
+  border-radius: 10px;
+  color: var(--blue);
   background: var(--hero);
 }
-.service-header svg { color: var(--blue); width: 28px; height: 28px; margin-bottom: var(--space-md); }
-.service:nth-child(2) .service-header { background: var(--track); }
-.service:last-child .service-header { background: var(--navy); color: var(--soft); }
-.service:last-child .service-header h3 { color: white; }
-.service:last-child .service-header svg { color: var(--track); }
-.service-list { display: grid; }
-.service-item {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-content: center;
-  gap: 4px var(--space-lg);
-  padding-block: var(--space-lg);
-}
-.service-item + .service-item { border-top: 1px solid var(--border); }
-.service-header p { margin-top: var(--space-sm); }
-.service p { font-size: 15px; }
-.service-item h4 { text-wrap: pretty; }
-.service-item a {
-  grid-area: 1 / 2 / 3;
-  align-self: center;
+.service h3 { text-wrap: pretty; }
+.service a {
   display: inline-flex;
+  justify-self: start;
   align-items: center;
   gap: 6px;
   min-height: 44px;
-  font-size: var(--support);
-  font-weight: 700;
+  font-family: "Montserrat Hero", "Montserrat Hero Fallback", Arial, sans-serif;
+  font-weight: 600;
 }
-.service-item a:hover { text-decoration: underline; }
+.service a:hover { text-decoration: underline; text-underline-offset: .25em; }
 
 /* Engagements */
 .pricing-section { background: var(--panel); }
@@ -606,7 +607,7 @@ p { margin: 0; text-wrap: pretty; }
   .testimonial { grid-template-areas: "stars" "slides" "controls" "note"; grid-template-columns: 1fr; gap: var(--space-sm); }
   .slide-controls { justify-content: space-between; gap: 2px; }
   .pain-grid { grid-template-columns: minmax(0, 1fr); }
-  .service, .work-grid { grid-template-columns: minmax(0, 1fr); }
+  .service-grid, .work-grid { grid-template-columns: minmax(0, 1fr); }
   .pain-section .wrap { padding: var(--space-md); }
   .pain-card { padding: var(--space-lg); }
   .methodology .wrap, .journey-automation { padding: var(--space-lg); }
@@ -625,14 +626,6 @@ p { margin: 0; text-wrap: pretty; }
   .journey-index { width: 36px; height: 36px; }
   .journey-activities { margin-top: var(--space-sm); }
   .journey-outcome::before { margin-bottom: var(--space-sm); }
-  .service { gap: 0; }
-  .service-header { display: grid; grid-template-columns: auto 1fr; gap: var(--space-sm) var(--space-md); align-items: center; }
-  .service-header svg, .service-header p { margin: 0; }
-  .service-header p { grid-column: 1 / -1; }
-  .service-item { column-gap: var(--space-sm); }
-  .service-item p { grid-column: 1 / -1; }
-  .service-item a { grid-area: 1 / 2; }
-  .service-item h4 { align-self: center; }
   .work-card, .work-body { display: block; }
   .work-visual { min-height: 0; }
   .work-grid { gap: var(--gap); }
