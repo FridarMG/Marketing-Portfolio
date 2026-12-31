@@ -42,7 +42,7 @@
   /* Hero and report cover */
   .hero { background: linear-gradient(120deg, var(--soft), #f3f7ff 72%, white); padding: 70px 0 48px; }
   .wrap {
-    width: min(100% - 112px, var(--content-width));
+    width: var(--content-width);
     margin: auto;
     display: grid;
     grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
@@ -69,7 +69,7 @@
 
   /* Shared report navigation */
   .report-layout {
-    width: min(100% - 2 * var(--gutter), var(--content-width));
+    width: var(--content-width);
     margin: 32px auto 56px;
     display: grid;
     grid-template-columns: 228px minmax(0, 1fr);
@@ -241,12 +241,12 @@
   .cta-benefits li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
 
   @media (max-width: 1000px) {
-    .wrap { width: calc(100% - 64px); gap: 30px; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+    .wrap { gap: 30px; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
     .arch-overview, .priority-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 760px) {
     .hero { padding: 38px 0 25px; }
-    .wrap { width: calc(100% - 32px); grid-template-columns: 1fr; gap: 28px; }
+    .wrap { grid-template-columns: 1fr; gap: 28px; }
     h1 { font-size: clamp(36px, 9vw, 52px); }
     .intro { margin: 17px 0 20px; }
     .cover { max-width: 270px; }

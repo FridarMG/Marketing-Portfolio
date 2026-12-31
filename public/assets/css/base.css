@@ -17,8 +17,6 @@
     --yellow: #ffcf42;
     --yellow-light: #fff5d6;
     --line: #dadde3;
-    --content-width: 1328px;
-    --gutter: clamp(1rem, 4vw, 56px);
     --section-space: clamp(3.75rem, 7vw, 7rem);
     --sans: Montserrat, Montserrat Fallback, Arial, sans-serif;
     --serif: var(--sans);
@@ -38,7 +36,7 @@
   :focus-visible { outline: .18rem solid currentColor; outline-offset: .25rem; }
   [id] { scroll-margin-block-start: 1rem; }
 
-  .container { inline-size: min(100% - 2 * var(--gutter), var(--content-width)); margin-inline: auto; }
+  .container { inline-size: var(--content-width); margin-inline: auto; }
   .section { padding-block: var(--section-space); }
 
   .skip-link {

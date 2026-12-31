@@ -9,7 +9,6 @@ img{max-width:100%;height:auto;display:block}
 h1,h2,h3,h4,h5,p,figure,dl{margin:0}
 h1,h2,h3,h4,h5{line-height:1.24;letter-spacing:-.025em;font-weight:600}
 p+ p{margin-top:14px}
-.container{width:min(100% - 112px,1328px);margin-inline:auto}
 .skip-link,.formation-visually-hidden{position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden}
 .skip-link:focus{position:fixed;clip:auto;width:auto;height:auto;background:white;padding:10px;z-index:90} [id]{scroll-margin-top:calc(var(--header) + 24px)}
 .button{display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:#fff;text-decoration:none;border:0;border-radius:7px;padding:12px 20px;font-weight:600;font-size:14px;line-height:1.45;cursor:pointer}
@@ -89,9 +88,9 @@ p+ p{margin-top:14px}
 .formation-image-dialog form{text-align:right;margin-bottom:10px}
 .formation-image-scroll{max-height:78vh;overflow:auto}
 .formation-image-scroll img{max-width:none;width:auto;height:auto}
-@media(max-width:1100px){.container{width:calc(100% - 64px)}
+@media(max-width:1100px){
 .formation-layout{grid-template-columns:175px minmax(0,1fr);gap:32px}}
-@media(max-width:850px){.container{width:calc(100% - 40px)}
+@media(max-width:850px){
 .formation-layout{grid-template-columns:minmax(0,1fr);padding-top:28px;gap:28px}
 .formation-toc{position:sticky;border:1px solid var(--line);border-radius:7px;padding:13px 16px}
 .formation-toc summary{display:block;cursor:pointer;font-weight:600;font-size:14px}
@@ -101,7 +100,7 @@ p+ p{margin-top:14px}
 .chapter-head{padding-bottom:16px;margin-bottom:20px}
 .contact-inner{padding:24px}
 .formation-story p,.formation-story ul{font-size:15px}}
-@media(max-width:480px){.container{width:calc(100% - 32px)}
+@media(max-width:480px){
 .case-data-table th,.case-data-table td{padding:10px 8px;font-size:12px}
 .formation-achievement-metrics dt{font-size:30px}
 .contact-inner .text-link{display:block;margin:14px 0 0}
@@ -132,7 +131,6 @@ p+ p{margin-top:14px}
 .results-jump{display:inline-flex;align-items:center;gap:.4em;color:var(--plum);font-size:clamp(15px,1.55vw,19px);line-height:1.45;font-weight:600;text-decoration:none;margin-top:clamp(21px,2.85vw,36px);min-height:44px}
 .results-jump span{font-family:Montserrat, Montserrat Fallback,sans-serif;font-size:1.25em}
 .results-jump:hover{text-decoration:underline}
-@media(min-width:1101px) and (max-width:1250px){.container{width:calc(100% - 48px)}}
 @media(max-width:1000px){.case-summary{grid-template-columns:minmax(0,2.08fr) minmax(0,1fr)}
 .summary-copy h1{font-size:4.65vw}
 .project-facts dd{font-size:16px}
