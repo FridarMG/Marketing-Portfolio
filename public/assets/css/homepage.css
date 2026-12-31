@@ -7,7 +7,7 @@
   --border: #dadde3;
   --hero: #edf0ff;
   --track: #cdd8f8;
-  --container: 1200px;
+  --container: 1240px;
   --content-width: min(100% - 2 * var(--gutter), var(--container));
   --measure: 76ch;
   --heading: clamp(30px, 2.5vw, 32px);

@@ -330,7 +330,7 @@
 /* Match the homepage content edges on the technical SEO audit example only. */
 @media screen {
   .audit-example {
-    --content-width: 1200px;
+    --content-width: 1240px;
     --gutter: 32px;
     --report-width: min(100% - 2 * var(--gutter), var(--content-width));
   }
