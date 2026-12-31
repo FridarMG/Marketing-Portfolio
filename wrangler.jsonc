@@ -16,6 +16,7 @@
   "assets": {
     "directory": ".wrangler/production-public",
     "binding": "ASSETS",
+    "not_found_handling": "404-page",
     "html_handling": "drop-trailing-slash",
     "run_worker_first": [
       "/api/enquiry"
