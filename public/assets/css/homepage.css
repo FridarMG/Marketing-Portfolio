@@ -7,7 +7,8 @@
   --border: #dadde3;
   --hero: #edf0ff;
   --track: #cdd8f8;
-  --container: 1328px;
+  --container: 1120px;
+  --content-width: min(100% - 2 * var(--gutter), var(--container));
   --measure: 76ch;
   --heading: clamp(30px, 2.5vw, 32px);
   --card-heading: clamp(18px, 1.6vw, 20px);
@@ -21,7 +22,7 @@
   --space-sm: 8px;
   --space-md: 12px;
   --space-lg: 16px;
-  --gutter: clamp(20px, 5vw, 64px);
+  --gutter: 32px;
   --feature-inset: clamp(24px, 3vw, 40px);
   --feature-gap: clamp(32px, 4vw, 56px);
   --radius: 16px;
@@ -42,7 +43,12 @@ button, summary { font: inherit; cursor: pointer; }
 .skip-link { position: fixed; top: -6rem; left: 1rem; background: white; padding: .75rem; z-index: 30; }
 .skip-link:focus { top: 1rem; }
 svg { vertical-align: middle; }
-.wrap { width: min(100% - 2 * var(--gutter), var(--container)); margin-inline: auto; }
+/* Padded panels keep their interior on the same content boundaries. */
+.wrap {
+  --edge-padding: 0px;
+  width: calc(var(--content-width) + 2 * var(--edge-padding));
+  margin-inline: auto;
+}
 main { font-size: var(--body-size); line-height: var(--leading); }
 h1, h2, h3, h4 {
   margin: 0;
@@ -81,15 +87,13 @@ p { margin: 0; text-wrap: pretty; }
 .text-link:hover, .review-note a:hover, .journey-label:hover { text-decoration: underline; text-underline-offset: .25em; }
 
 /* Hero and client results */
-.hero { padding-top: clamp(24px, 4vw, 56px); }
+.hero { margin-top: clamp(24px, 4vw, 56px); background: var(--hero); }
 .hero .wrap {
   display: grid;
   grid-template-columns: 1.3fr 1fr;
   align-items: center;
   gap: var(--gap) var(--feature-gap);
-  padding: var(--feature-inset);
-  border-radius: var(--radius);
-  background: var(--hero);
+  padding-block: var(--feature-inset);
 }
 .hero-copy { min-width: 0; }
 .section-intro .eyebrow { margin-top: 0; }
@@ -134,6 +138,7 @@ p { margin: 0; text-wrap: pretty; }
   justify-content: center;
   gap: var(--gap);
 }
+.client-strip-inner { justify-content: space-between; }
 .client-strip { padding-block: var(--space-md); }
 .client-names { gap: var(--feature-gap); }
 .client-strip-inner > p { font-size: 15px; font-weight: 700; color: var(--navy); }
@@ -198,10 +203,8 @@ p { margin: 0; text-wrap: pretty; }
 .review-note { grid-area: note; font-size: var(--support); color: var(--soft); }
 
 /* Challenges */
-.pain-section { padding-block: 0; }
-.pain-section .wrap {
-  padding: var(--card-padding);
-  border-radius: var(--radius);
+.pain-section, .methodology {
+  padding-block: var(--card-padding);
   background: var(--panel);
 }
 .pain-section .section-intro { margin-bottom: var(--space-lg); }
@@ -274,12 +277,7 @@ p { margin: 0; text-wrap: pretty; }
 .work-body p, .work-body .text-link { margin-top: var(--space-sm); }
 
 /* Method */
-.methodology { padding-block: var(--compact-space) 0; }
-.methodology .wrap {
-  padding: var(--card-padding);
-  background: var(--panel);
-  border-radius: var(--radius);
-}
+.methodology { margin-top: var(--compact-space); }
 .journey-table {
   width: 100%;
   border-collapse: collapse;
@@ -343,15 +341,6 @@ p { margin: 0; text-wrap: pretty; }
 .journey-automation p { margin-top: 4px; }
 
 /* Specialist services */
-#services-title::after {
-  content: "";
-  display: block;
-  width: 50px;
-  height: 4px;
-  margin-block: var(--space-lg);
-  background: var(--blue);
-}
-#services .wrap, .pricing-section .wrap { max-width: 1120px; }
 #services .section-intro p { max-width: none; }
 .service-grid {
   display: grid;
@@ -388,6 +377,7 @@ p { margin: 0; text-wrap: pretty; }
 
 /* Engagements */
 .pricing-section { background: var(--panel); }
+.pricing-section .section-intro p { max-width: none; }
 .pricing-grid {
   display: grid;
   grid-template-columns: minmax(0, .92fr) minmax(0, .98fr) minmax(0, 1.1fr);
@@ -460,7 +450,8 @@ p { margin: 0; text-wrap: pretty; }
 .pricing-button { padding-inline: 12px; gap: var(--space-sm); justify-content: flex-start; text-align: left; font-size: var(--support); }
 .pricing-comparison {
   margin-top: var(--space-md);
-  padding-inline: var(--space-lg);
+  --edge-padding: var(--space-lg);
+  padding-inline: var(--edge-padding);
   background: white;
   border-radius: 8px;
 }
@@ -510,8 +501,8 @@ p { margin: 0; text-wrap: pretty; }
   padding-block: var(--space-lg);
   font-size: var(--support);
 }
-.pricing-details { display: grid; gap: var(--gap); margin-top: var(--gap); }
-.standalone-pricing { padding: var(--card-padding); border-radius: var(--radius); background: white; }
+.pricing-details { --edge-padding: var(--card-padding); display: grid; gap: var(--gap); margin-top: var(--gap); }
+.standalone-pricing { padding: var(--card-padding) var(--edge-padding); border-radius: var(--radius); background: white; }
 @media (min-width: 1061px) {
   .pricing-details { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: start; }
 }
@@ -528,7 +519,7 @@ p { margin: 0; text-wrap: pretty; }
 .pricing-table td { font-weight: 700; color: var(--blue); white-space: nowrap; }
 .pricing-table tbody tr:last-child { border-bottom: 0; }
 .pricing-audit-note { margin-bottom: var(--space-lg); font-size: var(--support); }
-.engagement-terms { padding: var(--card-padding); font-size: 15px; }
+.engagement-terms { padding: var(--card-padding) var(--edge-padding); font-size: 15px; }
 .engagement-terms ul { margin-top: var(--gap); }
 .engagement-terms li + li { margin-top: var(--space-lg); }
 
@@ -586,6 +577,7 @@ p { margin: 0; text-wrap: pretty; }
 .consultation-card .contact-alternative { margin-top: var(--gap); font-weight: 700; font-size: var(--support); }
 
 @media (max-width: 1060px) {
+  :root { --gutter: 24px; }
   .pain-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pricing-grid { grid-template-columns: 1fr; gap: var(--gap); }
@@ -611,18 +603,20 @@ p { margin: 0; text-wrap: pretty; }
   .consultation-card > :not(.consultation-item) { grid-column: 1 / -1; }
 }
 @media (max-width: 760px) {
+  :root { --gutter: 20px; }
   .metrics { grid-template-columns: 1fr 1fr; gap: 24px 14px; }
   .metrics > :first-child { grid-column: 1 / -1; }
   .metric-label { font-size: 15px; }
-  .client-strip-inner { flex-direction: column; gap: 6px; }
+  .client-strip-inner { flex-direction: column; align-items: flex-start; gap: 6px; }
   .client-names { gap: 18px; }
   .testimonial { grid-template-areas: "stars" "slides" "controls" "note"; grid-template-columns: 1fr; gap: var(--space-sm); }
   .slide-controls { justify-content: space-between; gap: 2px; }
   .pain-grid { grid-template-columns: minmax(0, 1fr); }
   .service-grid, .work-grid { grid-template-columns: minmax(0, 1fr); }
-  .pain-section .wrap { padding: var(--space-md); }
+  .pain-section { padding-block: var(--space-md); }
   .pain-card { padding: var(--space-lg); }
-  .methodology .wrap, .journey-automation { padding: var(--space-lg); }
+  .methodology { padding-block: var(--space-lg); }
+  .journey-automation { padding: var(--space-lg); }
   .journey-table thead {
     position: absolute;
     width: 1px;
@@ -669,10 +663,12 @@ p { margin: 0; text-wrap: pretty; }
   .contact .contact-pair { grid-template-columns: 1fr; }
 }
 @media (max-width: 480px) {
-  .hero .wrap, .testimonial, .engagement-terms { padding: 22px 18px; }
+  .hero .wrap { padding-block: 22px; }
+  .testimonial { padding: 22px 18px; }
+  .pricing-details { --edge-padding: var(--space-md); }
+  .engagement-terms { padding-block: 22px; }
   .standalone-pricing { padding: var(--space-md); }
-  .pricing-comparison { padding-inline: var(--space-sm); }
-  .pricing-comparison summary { padding-inline: 4px; }
+  .pricing-comparison { --edge-padding: var(--space-sm); }
   .consultation-card { display: block; }
   .pricing-table th:last-child, .pricing-table td { width: 44%; }
   .pricing-table td { white-space: normal; }
@@ -686,26 +682,29 @@ p { margin: 0; text-wrap: pretty; }
   .faq summary { gap: 12px; }
   .contact .enquiry-card:not(:modal) { --inset: 16px; }
 }
+/* The shared footer template puts .wrap on the outer element. */
+.global-footer.wrap { width: auto; background: #0d1d3c; }
+.global-footer .global-footer-panel { width: var(--content-width); margin-inline: auto; padding-inline: 0; }
+
 /* Keep the homepage navigation compact without changing other pages. */
 @media (max-width: 640px) {
   body .global-footer nav { grid-template-columns: 1fr 1.4fr; }
   .global-footer nav > :last-child { grid-column: 2; grid-row: 1 / span 2; }
 }
-@media (max-width: 540px) {
+@media (350px < width <= 540px) {
   html:root { --global-header-height: 62px; }
-  .global-header .global-header-inner { flex-direction: row; align-items: center; gap: 6px; width: calc(100% - 24px); }
+  .global-header .global-header-inner { flex-direction: row; align-items: center; gap: 6px; }
   .global-header-inner .global-nav { width: auto; padding-block: 8px; align-self: center; column-gap: 12px; }
   .global-nav .global-dropdown summary, .global-header .global-nav a.global-contact { font-size: 14px; }
   .global-nav .global-dropdown summary { gap: 6px; }
   .global-header .global-nav a.global-contact { padding-inline: 10px; }
 }
-@media (max-width: 490px) {
+@media (350px < width <= 490px) {
   /* Show the FG monogram from the existing wordmark. */
   .global-header .global-brand { width: 44px; overflow: hidden; }
   .global-header .global-brand img { width: 174px; max-width: none; margin-left: -7px; }
 }
-@media (max-width: 370px) {
-  .global-header .global-header-inner { width: calc(100% - 16px); }
+@media (350px < width <= 370px) {
   .global-header-inner .global-nav { column-gap: 6px; }
   .global-nav .global-dropdown summary, .global-header .global-nav a.global-contact { font-size: 13px; }
   .global-header .global-nav a.global-contact { padding-inline: 6px; min-height: 44px; }

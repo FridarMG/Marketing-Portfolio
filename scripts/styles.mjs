@@ -7,7 +7,7 @@ import postcss from 'postcss';
 // responsive overrides, keyboard states and shared typography stay critical.
 const later = {
   'global-navigation': /^(?:\.global-footer|\.enquiry-|\.contact-|html:has\(\.enquiry-|#spam-check|#enquiry-status)/,
-  homepage: /^\.(?:work-|scope-|service|approach-|insight|contact|cta|journey-|method|buyer-|pricing-|engagement-|consultation-)/,
+  homepage: /^\.(?:global-footer|work-|scope-|service|approach-|insight|contact|cta|journey-|method|buyer-|pricing-|engagement-|consultation-)/,
   'portfolio-design': /\.(?:bb-(?!gap|toc)|formation-(?:achievement|confidentiality|content|domain|evidence|figure|image|results|traffic|zoom)|impact-|innovation-|portfolio-value-difference|value-|competitive-|comparison-|competitor|result-topic|strategic-insight)/,
   'closing-cta': /^\./,
   resources: /^\.(?:commercial|cta-benefits)/,
