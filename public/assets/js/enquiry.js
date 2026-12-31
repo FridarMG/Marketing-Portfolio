@@ -94,6 +94,7 @@ async function loadCheck() {
     try {
       widget = window.turnstile.render('#spam-check', {
         sitekey, action: 'enquiry', size: 'compact', theme: 'light',
+        appearance: inline ? 'interaction-only' : 'always',
         callback(value) {
           setToken(value);
           if (status.textContent === 'Loading the spam check…') status.textContent = '';
