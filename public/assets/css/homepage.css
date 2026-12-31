@@ -235,7 +235,7 @@ p { margin: 0; text-wrap: pretty; }
 .pain-card p { font-size: 15px; }
 
 /* Selected work */
-#work { padding-block: var(--compact-space); }
+#work { padding-block: var(--compact-space) 0; }
 #work .section-intro .eyebrow { margin-bottom: var(--space-sm); }
 .work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--feature-gap); }
 .work-card { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
@@ -274,7 +274,7 @@ p { margin: 0; text-wrap: pretty; }
 .work-body p, .work-body .text-link { margin-top: var(--space-sm); }
 
 /* Method */
-.methodology { padding-block: 0; }
+.methodology { padding-block: var(--compact-space) 0; }
 .methodology .wrap {
   padding: var(--card-padding);
   background: var(--panel);
@@ -389,14 +389,15 @@ p { margin: 0; text-wrap: pretty; }
 
 /* Engagements */
 .pricing-section { background: var(--panel); }
+.pricing-section .wrap { max-width: 1120px; }
 .pricing-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, .92fr) minmax(0, .98fr) minmax(0, 1.1fr);
   column-gap: var(--gap);
 }
 .pricing-card {
   display: grid;
-  grid-row: span 7;
+  grid-row: span 8;
   grid-template-rows: subgrid;
   padding: 0 var(--card-padding) var(--card-padding);
   border-radius: var(--radius);
@@ -438,13 +439,11 @@ p { margin: 0; text-wrap: pretty; }
 .pricing-featured .pricing-button:focus-visible { outline-color: white; }
 .pricing-fit { margin-top: var(--space-sm); font-size: var(--support); }
 .pricing-rate { margin-top: var(--space-lg); font-size: var(--support); }
-
-.pricing-rate > span:first-child { display: block; margin-bottom: 6px; }
 .pricing-rate strong { display: inline-block; font-size: clamp(36px, 3.2vw, 46px); }
 .pricing-period { margin-left: 6px; }
 .pricing-card h4 { margin: var(--space-lg) 0 var(--space-md); }
 .pricing-card ul, .engagement-terms ul { padding: 0; margin: 0; list-style: none; }
-.pricing-card ul { margin-bottom: var(--gap); }
+.pricing-card ul, .pricing-close { margin-bottom: var(--gap); }
 .pricing-card li, .engagement-terms li { position: relative; padding-left: 26px; }
 .pricing-card li + li { margin-top: 10px; }
 .pricing-card li::before, .engagement-terms li::before {
@@ -459,7 +458,7 @@ p { margin: 0; text-wrap: pretty; }
   transform: rotate(45deg);
 }
 .pricing-featured li::before { border-color: var(--track); }
-.pricing-button { padding-inline: 12px; text-align: center; font-size: 15px; }
+.pricing-button { padding-inline: 12px; gap: var(--space-sm); justify-content: flex-start; text-align: left; font-size: var(--support); }
 .pricing-comparison {
   margin-top: var(--space-md);
   padding-inline: var(--space-lg);
@@ -492,17 +491,31 @@ p { margin: 0; text-wrap: pretty; }
 @media (pointer: coarse) {
   .pricing-comparison summary { min-height: 44px; }
 }
-.pricing-comparison table { width: 100%; border-collapse: collapse; font-size: var(--support); }
-.pricing-comparison th, .pricing-comparison td { padding: 10px 4px; text-align: right; border-top: 1px solid var(--border); }
-.pricing-comparison th:first-child { text-align: left; width: 46%; }
-.pricing-comparison :is(th, td):not(:first-child) { width: 18%; text-align: center; }
-.pricing-comparison thead { color: var(--navy); }
-.pricing-comparison tbody th { font-weight: 400; }
-.pricing-comparison tr:last-child > * { padding-bottom: var(--space-lg); }
+.pricing-comparison table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: var(--support);
+  line-height: 1.5;
+}
+.pricing-comparison th, .pricing-comparison td {
+  padding: var(--space-md) var(--space-sm);
+  text-align: left;
+  vertical-align: top;
+  border-top: 1px solid var(--border);
+}
+.pricing-comparison th { color: var(--navy); }
+.pricing-comparison tbody th { font-weight: 600; }
+.pricing-comparison > p {
+  border-top: 1px solid var(--border);
+  padding-block: var(--space-lg);
+  font-size: var(--support);
+}
 .pricing-details { display: grid; gap: var(--gap); margin-top: var(--gap); }
 .standalone-pricing { padding: var(--card-padding); border-radius: var(--radius); background: white; }
 @media (min-width: 1061px) {
-  .pricing-details { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); }
+  .pricing-card ul { display: flex; flex-direction: column; justify-content: space-between; }
+  .pricing-details { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: start; }
 }
 
 .pricing-details h3 { margin-bottom: var(--space-sm); }
@@ -517,7 +530,7 @@ p { margin: 0; text-wrap: pretty; }
 .pricing-table td { font-weight: 700; color: var(--blue); white-space: nowrap; }
 .pricing-table tbody tr:last-child { border-bottom: 0; }
 .pricing-audit-note { margin-bottom: var(--space-lg); font-size: var(--support); }
-.engagement-terms { padding: var(--card-padding); }
+.engagement-terms { padding: var(--card-padding); font-size: 15px; }
 .engagement-terms ul { margin-top: var(--gap); }
 .engagement-terms li + li { margin-top: var(--space-lg); }
 
@@ -630,6 +643,28 @@ p { margin: 0; text-wrap: pretty; }
   .work-visual { min-height: 0; }
   .work-grid { gap: var(--gap); }
   .pricing-card ul { columns: 1; }
+  .pricing-comparison thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+  .pricing-comparison table, .pricing-comparison tbody { display: block; }
+  .pricing-comparison tbody tr {
+    display: grid;
+    gap: var(--space-sm);
+    padding-block: var(--space-lg);
+    border-top: 1px solid var(--border);
+  }
+  .pricing-comparison tbody :is(th, td) { padding: 0; border: 0; }
+  .pricing-comparison td {
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 1fr);
+    gap: var(--space-sm);
+  }
+  .pricing-comparison tbody tr:first-child td { grid-template-columns: minmax(0, 1fr) auto; }
+  .pricing-comparison td::before { content: attr(data-plan) / ""; color: var(--blue); font-weight: 600; }
   .pricing-card li + li { margin-top: var(--space-sm); }
   .pricing-button { justify-self: stretch; }
   .pricing-table th, .pricing-table td { padding: 14px 6px; font-size: var(--support); }
@@ -639,12 +674,7 @@ p { margin: 0; text-wrap: pretty; }
   .hero .wrap, .testimonial, .engagement-terms { padding: 22px 18px; }
   .standalone-pricing { padding: var(--space-md); }
   .pricing-comparison { padding-inline: var(--space-sm); }
-  .pricing-comparison table { font-size: var(--support); table-layout: fixed; }
-  .pricing-comparison th, .pricing-comparison td { padding-inline: 2px; overflow-wrap: anywhere; }
   .pricing-comparison summary { padding-inline: 4px; }
-  .pricing-comparison th:first-child { width: 40%; }
-  .pricing-comparison :is(th, td):not(:first-child) { width: 20%; }
-  .pricing-comparison thead th { font-size: 13px; }
   .consultation-card { display: block; }
   .pricing-table th:last-child, .pricing-table td { width: 44%; }
   .pricing-table td { white-space: normal; }
@@ -652,7 +682,6 @@ p { margin: 0; text-wrap: pretty; }
   h1 { font-size: clamp(30px, 8.3vw, 36px); }
   .eyebrow { font-size: 12px; }
   .actions { gap: 6px; }
-  .pricing-button { font-size: var(--support); }
   .actions .btn { padding-inline: 12px; }
   .work-metrics { gap: var(--space-sm); }
   .work-metrics strong { font-size: min(11.5vw, 40px); }
@@ -682,7 +711,6 @@ p { margin: 0; text-wrap: pretty; }
   .global-header-inner .global-nav { column-gap: 6px; }
   .global-nav .global-dropdown summary, .global-header .global-nav a.global-contact { font-size: 13px; }
   .global-header .global-nav a.global-contact { padding-inline: 6px; min-height: 44px; }
-  .pricing-comparison thead th { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
