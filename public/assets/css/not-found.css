@@ -7,7 +7,7 @@ header.global-header {
   align-items: center;
   justify-content: space-between;
   height: 80px;
-  padding: 0 clamp(20px, 5vw, 80px);
+  padding-inline: calc((100% - var(--content-width)) / 2);
   border-bottom: 1px solid #dce2ed;
 }
 header img { display: block; width: clamp(130px, 18vw, 180px); height: auto; }
@@ -28,7 +28,8 @@ main {
   display: grid;
   justify-items: center;
   align-content: center;
-  padding: 56px 20px 80px;
+  padding-block: 56px 80px;
+  padding-inline: calc((100% - var(--content-width)) / 2);
   text-align: center;
   background:
     radial-gradient(ellipse at center, transparent 10%, #f3f7ff 78%),

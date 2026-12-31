@@ -1,3 +1,16 @@
+/* Shared page width for the header, main content and footer. */
+:root {
+  --container: 1240px;
+  --gutter: 32px;
+  --content-width: min(100% - 2 * var(--gutter), var(--container));
+}
+@media (max-width: 1060px) {
+  :root { --gutter: 24px; }
+}
+@media (max-width: 760px) {
+  :root { --gutter: 20px; }
+}
+
 /* Shared component settings */
 
 .global-header,
@@ -201,6 +214,11 @@
 }
 
 /* Footer */
+.global-footer.wrap {
+  inline-size: auto;
+  background: #0d1d3c;
+}
+
 .global-footer {
   margin-block: 32px;
   color: #f3f6ff;
@@ -212,7 +230,9 @@
   --footer-space: clamp(22px, 3vw, 40px);
   display: grid;
   grid-template-columns: 35% 65%;
-  padding: 30px var(--footer-space);
+  width: var(--content-width);
+  margin-inline: auto;
+  padding: 30px 0;
   background: #0d1d3c;
   border-radius: 18px;
 }

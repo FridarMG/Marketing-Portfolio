@@ -10,7 +10,7 @@ const later = {
   homepage: /^\.(?:global-footer|work-|scope-|service|approach-|insight|contact|cta|journey-|method|buyer-|pricing-|engagement-|consultation-)/,
   'portfolio-design': /\.(?:bb-(?!gap|toc)|formation-(?:achievement|confidentiality|content|domain|evidence|figure|image|results|traffic|zoom)|impact-|innovation-|portfolio-value-difference|value-|competitive-|comparison-|competitor|result-topic|strategic-insight)/,
   'closing-cta': /^\./,
-  resources: /^\.(?:commercial|cta-benefits|audit-example \.global-footer)/,
+  resources: /^\.(?:commercial|cta-benefits)/,
 };
 
 function compact(root) {

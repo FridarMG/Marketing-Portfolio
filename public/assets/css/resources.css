@@ -42,7 +42,7 @@
   /* Hero and report cover */
   .hero { background: linear-gradient(120deg, var(--soft), #f3f7ff 72%, white); padding: 70px 0 48px; }
   .wrap {
-    width: min(100% - 112px, var(--content-width));
+    width: var(--content-width);
     margin: auto;
     display: grid;
     grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
@@ -69,7 +69,7 @@
 
   /* Shared report navigation */
   .report-layout {
-    width: min(100% - 2 * var(--gutter), var(--content-width));
+    width: var(--content-width);
     margin: 32px auto 56px;
     display: grid;
     grid-template-columns: 228px minmax(0, 1fr);
@@ -241,12 +241,12 @@
   .cta-benefits li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
 
   @media (max-width: 1000px) {
-    .wrap { width: calc(100% - 64px); gap: 30px; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+    .wrap { gap: 30px; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
     .arch-overview, .priority-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 760px) {
     .hero { padding: 38px 0 25px; }
-    .wrap { width: calc(100% - 32px); grid-template-columns: 1fr; gap: 28px; }
+    .wrap { grid-template-columns: 1fr; gap: 28px; }
     h1 { font-size: clamp(36px, 9vw, 52px); }
     .intro { margin: 17px 0 20px; }
     .cover { max-width: 270px; }
@@ -325,29 +325,4 @@
   .toc-toggle[aria-expanded="true"]::after { transform: rotate(225deg); }
   .resources .toc-toggle ~ strong, .resources .toc-toggle[aria-expanded="false"] ~ a { display: none; }
   .resources .toc.enhanced + .report-body section[id] { scroll-margin-top: calc(var(--global-header-height) + 78px); }
-}
-
-/* Match the homepage content edges on the technical SEO audit example only. */
-@media screen {
-  .audit-example {
-    --content-width: 1240px;
-    --gutter: 32px;
-    --report-width: min(100% - 2 * var(--gutter), var(--content-width));
-  }
-  .audit-example .resources .wrap { width: var(--report-width); }
-  .audit-example .global-footer {
-    inline-size: 100%;
-    background: #0d1d3c;
-  }
-  .audit-example .global-footer-panel {
-    width: var(--report-width);
-    margin-inline: auto;
-    padding-inline: 0;
-  }
-}
-@media screen and (max-width: 1060px) {
-  .audit-example { --gutter: 24px; }
-}
-@media screen and (max-width: 760px) {
-  .audit-example { --gutter: 20px; }
 }
