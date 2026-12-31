@@ -14,7 +14,9 @@ export default {
     const headers = new Headers(response.headers);
     headers.set("X-Robots-Tag", "noindex, nofollow");
     const versionedFont = response.ok && /^\/assets\/fonts\/montserrat-[a-f0-9]{12}\.woff2$/.test(pathname);
-    headers.set("Cache-Control", versionedFont
+    const versionedCss = response.ok && /^\/assets\/css\/[\w-]+-[a-f0-9]{12}\.css$/.test(pathname)
+      && headers.get("Content-Type")?.startsWith("text/css");
+    headers.set("Cache-Control", versionedFont || versionedCss
       ? "private, max-age=31536000, immutable, no-transform"
       : "private, no-store, no-transform");
     const protectedResponse = new Response(response.body, { status: response.status, headers });

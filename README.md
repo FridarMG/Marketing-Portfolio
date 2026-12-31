@@ -149,12 +149,28 @@ redirect to the homepage section. Without JavaScript the section offers email.
 opening elsewhere. Keep the service options aligned with the Worker. Calendar
 opens only after the Worker confirms a verified enquiry and email delivery.
 
-## Font delivery
+## CSS and font delivery
 
-Run `node scripts/build.mjs` to preview the production assets in
-`.wrangler/production-public`. Both Wrangler builds inline local stylesheets
-so CSS downloads do not compete with the font preload. Continue editing the
-CSS in `public/assets/css`. Use root-relative URLs for local resources.
+Run `npm ci` before building or running tests. Use `node scripts/build.mjs`
+to preview production in `.wrangler/production-public` and
+`node staging/build.mjs` to preview staging in `staging/.wrangler/staging-public`.
+Edit the original CSS in `public/assets/css`. Use root-relative asset URLs.
+
+The shared build uses PostCSS to keep the header, page opening and responsive
+layout inline. It moves selected lower sections, the enquiry form and print
+rules into content-hashed stylesheets. The case study index and sitemap keep their
+footers inline for taller screens. These sheets load with print media until
+ready, with ordinary stylesheet links for visitors without JavaScript.
+Production appends one public, immutable cache rule to the built `_headers`
+for each generated CSS URL. Staging keeps versioned files private and
+retains its indexing restrictions.
+
+When adding components, check the deferred selector groups in
+`scripts/styles.mjs`. Keep overlapping rules together in source order,
+including container queries. Add classes created only by JavaScript to
+`dynamic` before using them as leading selectors on the optimised templates.
+Compare cold and repeat loads, test narrow and wide layouts with CSS requests
+delayed, and check the menu, dialog, print and no-script views.
 
 The head generator shares one Montserrat v9 Latin variable font across pages.
 The original upright source is Google Fonts' ofl/montserrat/Montserrat[wght].ttf

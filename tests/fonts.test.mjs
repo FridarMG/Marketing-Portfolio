@@ -40,3 +40,21 @@ test('staging allows private caching only for successful versioned font response
       : 'private, no-store, no-transform');
   }
 });
+
+test('only successful hashed CSS responses get private immutable caching on staging', async () => {
+  const css = '/assets/css/global-navigation-0123456789ab.css';
+  for (const [path, status, type, cache] of [
+    [css, 200, 'text/css; charset=utf-8', true],
+    [css, 404, 'text/css', false],
+    [css, 200, 'text/plain', false],
+    ['/assets/css/base.css', 200, 'text/css', false],
+  ]) {
+    const response = await staging.fetch(new Request('https://example.org' + path), {
+      ASSETS: { fetch: () => new Response(null, { status, headers: { 'Content-Type': type } }) },
+    });
+    assert.equal(response.headers.get('X-Robots-Tag'), 'noindex, nofollow');
+    assert.equal(response.headers.get('Cache-Control'), cache
+      ? 'private, max-age=31536000, immutable, no-transform'
+      : 'private, no-store, no-transform');
+  }
+});
