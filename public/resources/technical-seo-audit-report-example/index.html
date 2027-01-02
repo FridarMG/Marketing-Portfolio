@@ -152,12 +152,158 @@
     <svg aria-labelledby="arch-title arch-desc" role="img" viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg"><title id="arch-title">Website architecture</title><desc id="arch-desc">A public website routes through Cloudflare to a proprietary platform with 148 pages and WordPress with 638 pages.</desc><use href="/assets/icons.svg#website-architecture"></use></svg><figcaption>Illustrative website architecture at the time of the audit. Extract from the illustrative technical SEO audit report by Fridar Gichuki.</figcaption></figure></div>
     <h3>Diagnostic insight</h3><p>Cloudflare routing unified the visitor experience, but the applications retained independent URL generation. Canonical references, sitemap entries, applicable hreflang annotations and structured data identifiers require consistent public domain references. The shared architectural dependency explains why isolated page fixes would be insufficient.</p><div class="arch-table" tabindex="0" role="region" aria-label="Audit findings">
     <table><thead><tr><th>Finding</th><th>Severity</th><th>Recommended direction</th></tr></thead><tbody><tr><td>Incomplete domain consolidation</td><td><span class="sev critical">Critical</span></td><td>Align public URL generation across both platforms.</td></tr><tr><td>Origin domain exposure</td><td><span class="sev high">High</span></td><td>Review public access to underlying CMS URLs.</td></tr><tr><td>Inconsistent SEO configurations and CMS compatibility</td><td><span class="sev high">High</span></td><td>Coordinate canonical, sitemap, hreflang and schema references to the public domain.</td></tr></tbody></table></div><p class="insight">Routing alone does not establish consistent application level URL management.</p></div></section>
-    <section class="architecture compact-section" id="url-management"><div class="arch-inner">
-    <h2>URL management, crawling and indexation</h2><p>Inconsistent URL generation expanded the discoverable inventory beyond the intended publishing scope.</p><div class="mini-metrics"><div><strong>2,030</strong><span>Additional URLs</span></div><div><strong>483</strong><span>Unwanted indexed URLs</span></div><div><strong>167</strong><span>Primary pages not indexed</span></div></div>
-    <figure class="restored-figure"><div class="ci-visual"><div><h4>Discovered URL inventory</h4><div class="ci-stack"><span style="width:27.911931818181817%">786</span><span style="width:72.08806818181817%">2,030</span></div><div class="ci-legend"><span>Primary pages · 27.9%</span><span>Additional variations · 72.1%</span></div><p><strong>3.6×</strong> intended publishing inventory</p></div><div><h4>Indexed URL inventory</h4><div class="ci-stack"><span style="width:56.170598911070776%">619</span><span style="width:43.829401088929224%">483</span></div><div class="ci-legend"><span>Primary pages · 56.2%</span><span>Unwanted URLs · 43.8%</span></div><p><strong>78.8%</strong> primary page indexation rate</p></div></div><figcaption>Extract from the illustrative technical SEO audit report by Fridar Gichuki. Illustrative URL inventory and index coverage.</figcaption></figure>
-    <h3>Representative evidence</h3><div class="evidence-grid"><div><b>Canonical mismatch</b><code>cms.example.net/article-name/</code><code>www.example.com/blog/article-name/</code><p>94 pages show conflicting canonical references in the illustrative inventory.</p></div><div><b>Unnecessary URL generation</b><code>?replytocom=42</code><code>?p=218</code><p>Parameter and attachment URLs account for 1,794 additional URLs. Legitimate functional parameters require separate assessment.</p></div></div><p>The illustrative sitemap contains 1,295 entries, of which 541 require correction or removal. URL generation, sitemap accuracy and indexation are connected problems, not independent page errors.</p><div class="arch-table" tabindex="0" role="region" aria-label="Audit findings">
-    <table><thead><tr><th>Finding</th><th>Severity</th><th>Recommended direction</th></tr></thead><tbody><tr><td>94 canonical inconsistencies</td><td><span class="sev critical">Critical</span></td><td>Align canonical and internal link signals.</td></tr><tr><td>Sitemap inaccuracies</td><td><span class="sev critical">Critical</span></td><td>Align submitted URLs with intended indexable pages.</td></tr><tr><td>Parameter and attachment URL proliferation</td><td><span class="sev high">High</span></td><td>Control unnecessary URL generation.</td></tr><tr><td>Redirecting internal media references</td><td><span class="sev high">High</span></td><td>Resolve systemic redirect dependencies.</td></tr><tr><td>Orphan pages and crawl depth</td><td><span class="sev medium">Medium</span></td><td>Improve discovery of valuable pages.</td></tr></tbody></table></div><p class="insight">Server logs were unavailable. Additional URL discovery alone does not establish a crawl budget problem.</p></div></section>
-    <section class="architecture compact-section" id="html-rendering"><div class="arch-inner">
+    
+<section class="architecture compact-section" id="url-management">
+  <div class="arch-inner">
+
+    <h2>URL management, crawling and indexation</h2>
+
+    <p>Inconsistent URL generation across the two publishing platforms and unnecessary URL variations expanded the discoverable inventory beyond the intended publishing scope. These issues affected canonicalisation, sitemap accuracy and the indexation of primary pages.</p>
+
+    <div class="mini-metrics">
+      <div>
+        <strong>2,030</strong>
+        <span>Additional URLs</span>
+      </div>
+      <div>
+        <strong>483</strong>
+        <span>Unwanted indexed URLs</span>
+      </div>
+      <div>
+        <strong>167</strong>
+        <span>Primary pages not indexed</span>
+      </div>
+    </div>
+
+    <figure class="restored-figure">
+      <div class="ci-visual">
+        <div>
+          <h4>Discovered URL inventory</h4>
+          <div class="ci-stack">
+            <span style="width:27.911931818181817%">786</span>
+            <span style="width:72.08806818181817%">2,030</span>
+          </div>
+          <div class="ci-legend">
+            <span>Primary pages · 27.9%</span>
+            <span>Additional variations · 72.1%</span>
+          </div>
+          <p><strong>3.6×</strong> intended publishing inventory</p>
+        </div>
+
+        <div>
+          <h4>Indexed URL inventory</h4>
+          <div class="ci-stack">
+            <span style="width:56.170598911070776%">619</span>
+            <span style="width:43.829401088929224%">483</span>
+          </div>
+          <div class="ci-legend">
+            <span>Primary pages · 56.2%</span>
+            <span>Unwanted URLs · 43.8%</span>
+          </div>
+          <p><strong>78.8%</strong> primary page indexation rate</p>
+        </div>
+      </div>
+
+      <figcaption>Extract from the illustrative technical SEO audit report by Fridar Gichuki. Illustrative URL inventory and index coverage.</figcaption>
+    </figure>
+
+    <h3>Representative evidence</h3>
+
+    <div class="evidence-grid">
+      <div>
+        <b>Inconsistent URL generation</b>
+
+        <p>Generated URL:</p>
+        <code>https://www.exampleblog.com/article-name/</code>
+
+        <p>Intended public URL:</p>
+        <code>https://www.example.com/blog/article-name/</code>
+
+        <p>Although Cloudflare presented both publishing platforms under a single public domain, WordPress and its plugins continued to generate references to the underlying WordPress domain. These inconsistencies affected canonical tags, XML sitemaps, hreflang annotations and structured data.</p>
+
+        <p>The illustrative inventory contains 94 pages with inconsistent canonical references.</p>
+      </div>
+
+      <div>
+        <b>Unnecessary URL generation</b>
+
+        <code>?replytocom=42</code>
+        <code>?p=218</code>
+
+        <p>Parameter and attachment URLs account for 1,794 additional URLs. Legitimate functional parameters require separate assessment.</p>
+      </div>
+    </div>
+
+    <p>The illustrative sitemap contains 1,295 entries, of which 541 require correction or removal.</p>
+
+    <h3>Diagnostic insight</h3>
+
+    <p>URL generation, canonicalisation, sitemap accuracy and indexation are connected problems rather than independent page errors.</p>
+
+    <p>Correcting individual canonical tags and sitemap entries without resolving the underlying URL generation mechanisms allows the same issues to recur as new content is published.</p>
+
+    <div class="arch-table" tabindex="0" role="region" aria-label="Audit findings">
+      <table>
+        <thead>
+          <tr>
+            <th>Finding</th>
+            <th>Severity</th>
+            <th>Recommended solution</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>94 canonical inconsistencies</td>
+            <td><span class="sev critical">Critical</span></td>
+            <td>Correct canonical URL generation at the application level.</td>
+          </tr>
+
+          <tr>
+            <td>Sitemap inaccuracies</td>
+            <td><span class="sev critical">Critical</span></td>
+            <td>Implement consistent XML sitemap generation using canonical, indexable public URLs.</td>
+          </tr>
+
+          <tr>
+            <td>Parameter and attachment URL proliferation</td>
+            <td><span class="sev high">High</span></td>
+            <td>Eliminate unnecessary URL generation while preserving essential functionality.</td>
+          </tr>
+
+          <tr>
+            <td>Redirecting internal media references</td>
+            <td><span class="sev high">High</span></td>
+            <td>Replace redirecting media references with direct public image URLs.</td>
+          </tr>
+
+          <tr>
+            <td>Unwanted indexed URLs</td>
+            <td><span class="sev high">High</span></td>
+            <td>Assess and apply appropriate indexation controls to unwanted URLs.</td>
+          </tr>
+
+          <tr>
+            <td>Primary pages not indexed</td>
+            <td><span class="sev high">High</span></td>
+            <td>Investigate indexation barriers and strengthen canonical, sitemap and internal linking signals.</td>
+          </tr>
+
+          <tr>
+            <td>Orphan pages and crawl depth</td>
+            <td><span class="sev medium">Medium</span></td>
+            <td>Strengthen internal linking and improve the discoverability of valuable pages.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="insight">Server logs were unavailable. Additional URL discovery alone does not establish a crawl budget problem.</p>
+
+  </div>
+</section>
+    <section class="architecture compact-section" id="html-rendering">
+     <div class="arch-inner">
     <h2>HTML architecture and JavaScript rendering</h2><p>Publishing templates did not consistently distinguish primary content from supplementary components.</p><div class="mini-metrics"><div><strong>213</strong><span>Pages with multiple H1s</span></div><div><strong>347</strong><span>Heading hierarchy issues</span></div><div><strong>42</strong><span>Sampled extraction issues</span></div></div>
     <figure class="restored-figure"><div class="compare"><div><b>Observed extraction</b><span class="extra">Navigation and promotion</span><span>Article content</span><span class="extra">Related content and footer</span></div><div><b>Intended extraction</b><span>Article title</span><span>Primary article content</span></div></div><figcaption>Extract from the illustrative technical SEO audit report by Fridar Gichuki. Representative extraction comparison.</figcaption></figure>
     <h3>Diagnostic insight</h3><p>Repeated promotional and mobile components complicate identification of the main article. Multiple H1 elements alone do not establish a ranking penalty. Comparing initial HTML with the rendered DOM helps distinguish structural defects from JavaScript dependencies; the sample does not establish that essential content was absent from the initial response.</p><div class="arch-table" tabindex="0" role="region" aria-label="Audit findings">
