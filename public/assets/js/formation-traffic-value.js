@@ -28,38 +28,47 @@ const points = series.map((reading, index) => ({
   y: yPosition(reading.value),
 }));
 
-function svgElement(name, attributes) {
-  const element = document.createElementNS("http://www.w3.org/2000/svg", name);
-  for (const [attribute, value] of Object.entries(attributes)) {
-    element.setAttribute(attribute, value);
-  }
-  return element;
-}
-
-const graphic = svgElement("svg", {
-  viewBox: "0 0 100 100",
-  preserveAspectRatio: "none",
-  "aria-hidden": "true",
-});
-
+const grid = [];
 for (let value = maximum; value >= minimum; value -= tickStep) {
   const y = yPosition(value);
   const label = document.createElement("span");
   label.textContent = `$${value / 1000}K`;
   label.style.setProperty("--chart-y", `${y}%`);
   scale.append(label);
-  graphic.append(svgElement("line", {
-    class: "formation-chart-gridline", x1: 0, x2: 100, y1: y, y2: y,
-    "vector-effect": "non-scaling-stroke",
-  }));
+  grid.push(y);
 }
 
-const coordinates = points.map(({ x, y }) => `${x},${y}`).join(" ");
-graphic.append(
-  svgElement("polygon", { class: "formation-chart-area", points: `2,100 ${coordinates} 98,100` }),
-  svgElement("polyline", { class: "formation-chart-line", points: coordinates, "vector-effect": "non-scaling-stroke" }),
-);
+// This plot is computed from table values and resizes with its container.
+const graphic = document.createElement("canvas");
+graphic.setAttribute("aria-hidden", "true");
 plot.append(graphic);
+new ResizeObserver(() => {
+  const { width, height } = graphic.getBoundingClientRect();
+  if (!width || !height) return;
+  graphic.width = Math.round(width * devicePixelRatio);
+  graphic.height = Math.round(height * devicePixelRatio);
+  const ctx = graphic.getContext("2d");
+  const styles = getComputedStyle(graphic);
+  ctx.scale(graphic.width / width, graphic.height / height);
+  ctx.strokeStyle = styles.getPropertyValue("--line");
+  for (const y of grid) {
+    ctx.moveTo(0, y * height / 100);
+    ctx.lineTo(width, y * height / 100);
+  }
+  ctx.stroke();
+
+  const line = new Path2D();
+  for (const { x, y } of points) line.lineTo(x * width / 100, y * height / 100);
+  const area = new Path2D(line);
+  area.lineTo(.98 * width, height);
+  area.lineTo(.02 * width, height);
+  ctx.fillStyle = styles.getPropertyValue("--formation-pale-blue");
+  ctx.fill(area);
+  ctx.strokeStyle = styles.getPropertyValue("--accent");
+  ctx.lineWidth = 2.5;
+  ctx.lineJoin = ctx.lineCap = "round";
+  ctx.stroke(line);
+}).observe(plot);
 
 const markers = points.map(({ x, y, month, label }, index) => {
   const marker = document.createElement("button");

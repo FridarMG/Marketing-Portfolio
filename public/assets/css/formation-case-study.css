@@ -249,16 +249,7 @@
   }
 
   .formation-chart-plot { position: relative; grid-area: plot; block-size: clamp(14rem, 28vw, 22rem); }
-  .formation-chart-plot svg { display: block; inline-size: 100%; block-size: 100%; overflow: visible; }
-  .formation-chart-gridline { stroke: var(--line); }
-  .formation-chart-area { fill: var(--formation-pale-blue); }
-  .formation-chart-line {
-    fill: none;
-    stroke: var(--accent);
-    stroke-width: 2.5;
-    stroke-linejoin: round;
-    stroke-linecap: round;
-  }
+  .formation-chart-plot canvas { display: block; inline-size: 100%; block-size: 100%; }
 
   .formation-chart-point {
     position: absolute;

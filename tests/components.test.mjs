@@ -133,7 +133,7 @@ test('both builds split styles while keeping sitemap and caching policies separa
   const root = mkdtempSync(join(tmpdir(), 'footer-stage-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   symlinkSync(new URL('../node_modules', import.meta.url), join(root, 'node_modules'), 'dir');
-  for (const entry of ['scripts', 'public', 'public/assets/css', 'staging/build.mjs']) {
+  for (const entry of ['scripts', 'public', 'public/assets/css', 'public/assets/icons.svg', 'staging/build.mjs']) {
     cpSync(new URL('../' + entry, import.meta.url), join(root, entry), {
       recursive: true, filter: file => !String(file).endsWith('/public/assets'),
     });
@@ -152,11 +152,22 @@ test('both builds split styles while keeping sitemap and caching policies separa
   assert.match(readFileSync(join(production, 'index.html'), 'utf8'), /href="\/sitemap"/);
   assert.ok(existsSync(join(production, 'sitemap/index.html')));
   assert.ok(existsSync(join(production, 'sitemap.xml')));
+  const sprite = readFileSync(join(root, 'public/assets/icons.svg'));
+  const digest = createHash('sha256').update(sprite).digest('hex').slice(0, 12);
+  const icons = `/assets/icons-${digest}.svg`;
   const inspect = output => {
+    assert.deepEqual(readFileSync(join(output, icons)), sprite);
     const urls = new Set();
     const shared = new Set();
     for (const file of readdirSync(output, { recursive: true }).filter(f => f.endsWith('.html'))) {
-      const head = readFileSync(join(output, file), 'utf8').split('</head>')[0];
+      const html = readFileSync(join(output, file), 'utf8');
+      const head = html.split('</head>')[0];
+      assert.doesNotMatch(head, /icons-.*?\.svg/);
+      const sourceHtml = readFileSync(join(root, 'public', file), 'utf8');
+      assert.equal(html.split(icons + '#').length, sourceHtml.split('/assets/icons.svg#').length, file);
+      for (const [, href] of html.matchAll(/<use href="([^"]+)"/g)) {
+        assert.ok(href.startsWith(icons + '#'), file);
+      }
       assert.match(head, /\.global-header\{position:sticky/, file);
       assert.doesNotMatch(head, /\.enquiry-card\{/, file);
       const shortIndex = ['case-study/index.html', 'sitemap/index.html'].includes(file);
@@ -184,6 +195,7 @@ test('both builds split styles while keeping sitemap and caching policies separa
   assert.deepEqual(inspect(output), urls);
   const headers = readFileSync(join(production, '_headers'), 'utf8');
   assert.ok(headers.startsWith(readFileSync(join(root, 'public/_headers'), 'utf8')));
+  assert.ok(headers.includes(icons + '\n  Cache-Control: public, max-age=31536000, immutable'));
   assert.equal(headers.match(/^\/assets\/css\//gm)?.length, urls.size);
   for (const url of urls) {
     assert.ok(headers.includes(url + '\n  Cache-Control: public, max-age=31536000, immutable'), url);

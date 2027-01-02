@@ -38,7 +38,8 @@ if (typeof dialog.showModal === 'function') {
   function dismiss() {
     dialog.close();
     if (inline) dialog.open = true;
-    opener?.focus({ preventScroll: true });
+    const returnTarget = opener?.getClientRects().length ? opener : document.querySelector('.global-toggle');
+    returnTarget?.focus({ preventScroll: true });
   }
   dialog.addEventListener('cancel', event => {
     event.preventDefault();
