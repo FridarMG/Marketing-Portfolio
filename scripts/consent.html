@@ -1,0 +1,184 @@
+<aside id="cookie-banner" aria-label="Cookie choices" hidden>
+  <p>Allow Clarity cookies for heatmaps and session recordings? <a href="/privacy-policy#cookies-and-tracking-preferences">Cookie details</a></p>
+  <div>
+    <button type="button" id="accept-all">Accept all</button>
+    <button type="button" id="reject-all">Reject all</button>
+    <button type="button" id="manage-cookies">Manage preferences</button>
+  </div>
+  <span role="status"></span>
+</aside>
+<dialog id="cookie-dialog" aria-labelledby="cookie-title">
+  <form method="dialog">
+    <strong id="cookie-title">Cookie settings</strong>
+    <p><b>Essential · Always on</b><br>Protect enquiry forms and remember your choice for 180 days.</p>
+    <label><input type="checkbox" name="analytics"> <b>Analytics</b><br>Allow Microsoft Clarity heatmaps and session recordings.</label>
+    <p><b>Marketing · Off</b><br>This site does not use advertising tags.</p>
+    <div>
+      <button value="save">Save preferences</button>
+      <button value="reject">Reject all</button>
+      <button value="cancel">Cancel</button>
+    </div>
+  </form>
+</dialog>
+<script>
+(() => {
+  const key = 'site-consent';
+  const policyVersion = 2;
+  const lifetime = 180 * 86400000;
+  const banner = document.getElementById('cookie-banner');
+  const dialog = document.getElementById('cookie-dialog');
+  const form = dialog.querySelector('form');
+  let current, timer, tag;
+
+  function read() {
+    try {
+      const raw = localStorage.getItem(key);
+      if (raw === null) return null;
+      const value = JSON.parse(raw);
+      const age = Date.now() - value?.timestamp;
+      if (value?.policyVersion === policyVersion && value.essential === true &&
+          typeof value.analytics === 'boolean' && value.marketing === false &&
+          Number.isSafeInteger(value.timestamp) && age >= 0 && age < lifetime) return value;
+    } catch { /* Fail closed on invalid or inaccessible storage. */ }
+    try { localStorage.removeItem(key); } catch {}
+    return null;
+  }
+
+  function cleanStorage(analytics) {
+    if (!analytics) {
+      try { sessionStorage.removeItem('_cltk'); } catch {}
+    }
+    // Only touch visible tracker cookies on this host. Never clear the parent
+    // production domain from staging. Retry on navigation for other paths.
+    const cookies = document.cookie;
+    if (!cookies) return;
+    const paths = new Set(['/']);
+    let prefix = '';
+    for (const part of location.pathname.split('/').slice(1)) {
+      if (!part || part.includes(';')) break;
+      prefix += '/' + part;
+      paths.add(prefix);
+      paths.add(prefix + '/');
+    }
+    for (const pair of cookies.split(';')) {
+      const name = pair.trim().split('=')[0];
+      const usage = /^(?:_clck|_clsk|_ga(?:_[\w-]+)?|_gid|_gat(?:_[\w-]+)?|_dc_gtm_[\w-]+)$/.test(name);
+      const ads = /^(?:_gcl_[\w-]+|_gac_[\w-]+|_uetvid|_uetsid|_uetmsclkid)$/.test(name);
+      if (!ads && (!usage || analytics)) continue;
+      for (const path of paths) {
+        const expired = name + '=; Max-Age=0; Path=' + path;
+        document.cookie = expired;
+        document.cookie = expired + '; Domain=' + location.hostname;
+      }
+    }
+  }
+
+  function gtag() { window.dataLayer.push(arguments); }
+
+  function startClarity() {
+    if (tag || location.origin !== 'https://fridargichuki.com') return;
+    window.clarity ||= function () { (window.clarity.q ||= []).push(arguments); };
+    window.clarity('consentv2', { analytics_Storage: 'granted', ad_Storage: 'denied' });
+    tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.clarity.ms/tag/102l90nxi7a';
+    document.head.append(tag);
+  }
+
+  function stopClarity() {
+    // ConsentV2 can restart in cookieless mode and stop can flush a beacon.
+    // Restrict only the outgoing document before either call. The reload
+    // discards both this policy and the SDK without patching browser APIs.
+    const policy = document.createElement('meta');
+    policy.httpEquiv = 'Content-Security-Policy';
+    policy.content = "connect-src 'self' https://challenges.cloudflare.com https://cloudflareinsights.com; img-src 'self' data: blob:";
+    document.head.append(policy);
+    tag.remove();
+    // An in-flight loader must not replay an earlier grant after withdrawal.
+    if (Array.isArray(window.clarity?.q)) window.clarity.q.length = 0;
+    try {
+      window.clarity('consentv2', { analytics_Storage: 'denied', ad_Storage: 'denied' });
+    } finally {
+      window.clarity('stop');
+    }
+  }
+
+  function scheduleExpiry() {
+    clearTimeout(timer);
+    if (!current) return;
+    // Browser timeouts are limited to a signed 32-bit millisecond delay.
+    const remaining = current.timestamp + lifetime - Date.now();
+    timer = setTimeout(sync, Math.min(remaining, 2147483647));
+  }
+
+  function apply(value) {
+    const analytics = value?.analytics === true;
+    const unload = tag && !analytics;
+    const changed = value || current;
+    current = value;
+    banner.hidden = !!value;
+    scheduleExpiry();
+    if (changed) {
+      gtag('consent', 'update', {
+        analytics_storage: analytics ? 'granted' : 'denied',
+        ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
+      });
+    }
+    if (unload) {
+      try { stopClarity(); } catch { /* Still clean up and unload a failed SDK. */ }
+    }
+    try { cleanStorage(analytics); } catch { /* Cookies blocked by browser. */ }
+    if (unload) location.reload();
+    else if (analytics) startClarity();
+  }
+
+  function save(analytics) {
+    const value = { essential: true, analytics, marketing: false, timestamp: Date.now(), policyVersion };
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+      try { localStorage.removeItem(key); } catch {}
+      apply(null);
+      banner.querySelector('[role=status]').textContent = 'Unable to save your choice. Optional tracking is off.';
+      return;
+    }
+    apply(value);
+  }
+
+  function manage(event) {
+    event.preventDefault();
+    form.elements.analytics.checked = !!current?.analytics;
+    dialog.showModal();
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('cookie-settings').onclick = manage;
+  }, { once: true });
+  document.getElementById('manage-cookies').onclick = manage;
+  document.getElementById('accept-all').onclick = () => save(true);
+  document.getElementById('reject-all').onclick = () => save(false);
+  form.onsubmit = event => {
+    event.preventDefault();
+    const action = event.submitter?.value;
+    dialog.close();
+    if (action === 'save') save(form.elements.analytics.checked);
+    if (action === 'reject') save(false);
+  };
+
+  function sync() {
+    const value = read();
+    if (value?.timestamp === current?.timestamp && value?.analytics === current?.analytics) {
+      scheduleExpiry();
+      return;
+    }
+    dialog.close();
+    apply(value);
+  }
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) sync();
+  });
+  window.addEventListener('pageshow', event => { if (event.persisted) sync(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); });
+  apply(read());
+})();
+</script>

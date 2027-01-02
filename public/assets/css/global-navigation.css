@@ -529,3 +529,70 @@ html:has(.enquiry-card:modal) { overflow: hidden; }
 @media (max-width: 540px) {
   .contact-pair { grid-template-columns: 1fr; }
 }
+
+/* Cookie choices */
+:is(#cookie-banner, #cookie-dialog) {
+  box-sizing: border-box;
+  width: min(35rem, 100% - 2rem);
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid #dadde3;
+  border-radius: 16px;
+  background: white;
+  color: #14213d;
+  box-shadow: 0 8px 40px #14213d30;
+  font: 0.9375rem/1.55 Montserrat, Arial, sans-serif;
+  text-align: left;
+}
+/* In normal flow before the header so Tab never moves behind the banner. */
+#cookie-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem 1rem;
+  width: 100%;
+  max-height: none;
+  padding: .625rem 1rem;
+  border: 0;
+  border-bottom: 1px solid #dadde3;
+  border-radius: 0;
+  box-shadow: none;
+  background: #edf2ff;
+  font-size: .875rem;
+  line-height: 1.4;
+}
+#cookie-banner p { margin: 0; }
+#cookie-banner [role=status]:empty { position: absolute; }
+#cookie-banner div { flex: 0 1 29rem; gap: .375rem; }
+#cookie-banner button:not(:last-child) { flex: 1 1 6rem; }
+#cookie-banner button:last-child { flex: 1 1 auto; }
+@media (max-width: 460px) {
+  #cookie-banner button:last-child { flex-basis: 100%; }
+}
+#cookie-banner[hidden], #cookie-dialog:not([open]) { display: none; }
+#cookie-dialog { margin: auto; }
+#cookie-dialog::backdrop { background: #14213d99; }
+:is(#cookie-banner, #cookie-dialog) strong { font-size: 1.25rem; }
+#cookie-dialog p { margin: .6rem 0 1rem; font: inherit; color: inherit; }
+#cookie-banner a { color: #173edd; text-decoration: underline; }
+#cookie-dialog label { display: block; border-top: 1px solid #dadde3; padding: 1rem 0; cursor: pointer; }
+#cookie-dialog input { width: 1.2rem; height: 1.2rem; vertical-align: middle; accent-color: #173edd; }
+:is(#cookie-banner, #cookie-dialog) div { display: flex; flex-wrap: wrap; }
+#cookie-dialog div { gap: .6rem; }
+:is(#cookie-banner, #cookie-dialog) button {
+  flex: auto;
+  min-height: 44px;
+  padding: .5rem;
+  border-radius: 8px;
+  border: 1px solid #173edd;
+  background: #173edd;
+  color: white;
+  font: 600 .875rem/1.4 Montserrat, Arial, sans-serif;
+  cursor: pointer;
+}
+:is(#cookie-banner, #cookie-dialog) button:last-child { background: white; color: #173edd; }
+:is(#cookie-banner, #cookie-dialog) button:hover { background: #14213d; color: white; }
+:is(#cookie-banner, #cookie-dialog) :focus-visible { outline: 3px solid #173edd; outline-offset: 3px; }
+@media print { #cookie-banner, #cookie-dialog { display: none; } }
