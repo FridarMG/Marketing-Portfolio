@@ -2,6 +2,7 @@
 import json
 import re
 import sys
+from datetime import date
 from html import escape
 from pathlib import Path
 
@@ -38,6 +39,42 @@ def public_url(path):
     return SITE + path.rstrip('/')
 
 
+def indexable(path, page):
+    return (page.get('published') is not False and not page.get('redirect')
+            and page.get('canonical', path) == path
+            and not re.search(r'\b(noindex|none)\b', page.get('robots', INDEX), re.I))
+
+
+def sitemap_entry(path, page):
+    published = page['datePublished']
+    modified = page.get('dateModified', published)
+    for value in (published, modified):
+        day = date.fromisoformat(value)
+        if value != day.isoformat() or day > date.today():
+            raise ValueError(f'Invalid or future date for {path}: {value}')
+    if modified < published:
+        raise ValueError(f'Modification before publication: {path}')
+    frequency, priority = page['changefreq'], page['priority']
+    if frequency not in ('always', 'hourly', 'daily', 'weekly', 'monthly', 'yearly', 'never'):
+        raise ValueError(f'Invalid changefreq for {path}')
+    if not re.fullmatch(r'0(?:\.\d+)?|1(?:\.0+)?', priority):
+        raise ValueError(f'Invalid priority for {path}')
+    return (f'  <url>\n    <loc>{escape(SITE + path)}</loc>\n'
+            f'    <lastmod>{modified}</lastmod>\n'
+            f'    <changefreq>{frequency}</changefreq>\n'
+            f'    <priority>{priority}</priority>\n  </url>')
+
+
+def page_schema(path, page):
+    data = {'@context': 'https://schema.org', '@type': 'WebPage',
+            'url': SITE + path, 'name': page['title'], 'description': page['description'],
+            'inLanguage': 'en-GB', 'datePublished': page['datePublished']}
+    if 'dateModified' in page:
+        data['dateModified'] = page['dateModified']
+    payload = json.dumps(data, ensure_ascii=False).replace('<', r'\u003c')
+    return f'<script type="application/ld+json" id="page-schema">{payload}</script>'
+
+
 def render(path, page, old):
     canonical = page.get('canonical', path)
     target = PAGES[canonical]
@@ -51,9 +88,11 @@ def render(path, page, old):
     og = {'type': escape(page.get('type', 'website')), 'locale': 'en_GB',
           'site_name': 'Fridar Gichuki', **social, 'url': public_url(canonical)}
     twitter = {'card': 'summary_large_image', **social}
-    # Keep page-local dependencies, redirects and JSON-LD verbatim.
+    # Replace only the generated WebPage block. Keep additional JSON-LD verbatim.
     scripts = re.findall(r'<script\b.*?</script>', old, re.S)
-    schema = [s for s in scripts if 'application/ld+json' in s]
+    schema = [s for s in scripts if 'application/ld+json' in s and 'id="page-schema"' not in s]
+    if indexable(path, page):
+        schema.insert(0, page_schema(path, page))
     styles = re.findall(r'<link rel="stylesheet"[^>]*>', old)
     theme = re.findall(r'<meta [^>]*name="theme-color"[^>]*>', old)
     refresh = re.findall(r'<meta http-equiv="refresh"[^>]*>', old)
@@ -77,7 +116,7 @@ def render(path, page, old):
         'Analytics and Tracking': [],  # Cloudflare handles production analytics at the edge.
     }
     blocks = ['\n  '.join([f'<!-- {label} -->', *tags]) for label, tags in sections.items()]
-    other = [s for s in scripts if s not in schema]
+    other = [s for s in scripts if 'application/ld+json' not in s]
     if other:
         blocks.append('\n  '.join(['<!-- Page Scripts -->', *other]))
     return '<head>\n  ' + '\n\n  '.join(blocks) + '\n</head>'
@@ -100,15 +139,20 @@ for field in ('title', 'description'):
     values = [p[field].strip() for p in PAGES.values()]
     if not all(values) or len(set(values)) != len(values):
         raise SystemExit(f'Missing or duplicate {field}')
+redirects = {line.split()[0] for line in (PUBLIC / '_redirects').read_text().splitlines()
+             if line.strip() and not line.startswith('#')}
 entries = []
 for path, page in PAGES.items():
     file = files[path]
     source = re.sub(r'<html lang="[^"]+">', '<html lang="en-GB">', file.read_text())
     head = re.search(r'<head>.*?</head>', source, re.S)[0]
+    if indexable(path, page):
+        if path in redirects or re.search(r"""http-equiv=["']refresh""", head, re.I):
+            raise SystemExit(f'Redirect listed as indexable: {path}')
+        entries.append((path == "/", sitemap_entry(path, page)))
     update(file, source.replace(head, render(path, page, head)))
-    if 'noindex' not in page.get('robots', INDEX) and page.get('canonical', path) == path:
-        entries.append(f'  <url>\n    <loc>{public_url(path)}</loc>\n  </url>')
 update(PUBLIC / 'sitemap.xml', '\n'.join([
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    *sorted(entries), '</urlset>', '']))
+    # Retain the original ordering, including the homepage last.
+    *(entry for _, entry in sorted(entries)), '</urlset>', '']))

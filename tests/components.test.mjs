@@ -130,10 +130,11 @@ test('source footer links resolve to registered pages and appear once per eligib
 test('both builds split styles while keeping sitemap and caching policies separate', async t => {
   const { cpSync, existsSync, readdirSync, symlinkSync } = await import('node:fs');
   const { execFileSync } = await import('node:child_process');
+  const { fileURLToPath } = await import('node:url');
   const root = mkdtempSync(join(tmpdir(), 'footer-stage-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   symlinkSync(new URL('../node_modules', import.meta.url), join(root, 'node_modules'), 'dir');
-  for (const entry of ['scripts', 'public', 'public/assets/css', 'public/assets/icons.svg', 'staging/build.mjs']) {
+  for (const entry of ['scripts', 'public', 'public/assets/css', 'public/assets/social', 'public/assets/icons.svg', 'staging/build.mjs']) {
     cpSync(new URL('../' + entry, import.meta.url), join(root, entry), {
       recursive: true, filter: file => !String(file).endsWith('/public/assets'),
     });
@@ -152,6 +153,7 @@ test('both builds split styles while keeping sitemap and caching policies separa
   assert.match(readFileSync(join(production, 'index.html'), 'utf8'), /href="\/sitemap"/);
   assert.ok(existsSync(join(production, 'sitemap/index.html')));
   assert.ok(existsSync(join(production, 'sitemap.xml')));
+  execFileSync('python3', [fileURLToPath(new URL('./sitemap.py', import.meta.url)), production]);
   const sprite = readFileSync(join(root, 'public/assets/icons.svg'));
   const digest = createHash('sha256').update(sprite).digest('hex').slice(0, 12);
   const icons = `/assets/icons-${digest}.svg`;
