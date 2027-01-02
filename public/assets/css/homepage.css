@@ -677,28 +677,10 @@ p { margin: 0; text-wrap: pretty; }
   .faq summary { gap: 12px; }
   .contact .enquiry-card:not(:modal) { --inset: 16px; }
 }
-/* Keep the homepage navigation compact without changing other pages. */
+/* Keep the homepage footer compact without changing other pages. */
 @media (max-width: 640px) {
   body .global-footer nav { grid-template-columns: 1fr 1.4fr; }
   .global-footer nav > :last-child { grid-column: 2; grid-row: 1 / span 2; }
-}
-@media (350px < width <= 540px) {
-  html:root { --global-header-height: 62px; }
-  .global-header .global-header-inner { flex-direction: row; align-items: center; gap: 6px; }
-  .global-header-inner .global-nav { width: auto; padding-block: 8px; align-self: center; column-gap: 12px; }
-  .global-nav .global-dropdown summary, .global-header .global-nav a.global-contact { font-size: 14px; }
-  .global-nav .global-dropdown summary { gap: 6px; }
-  .global-header .global-nav a.global-contact { padding-inline: 10px; }
-}
-@media (350px < width <= 490px) {
-  /* Show the FG monogram from the existing wordmark. */
-  .global-header .global-brand { width: 44px; overflow: hidden; }
-  .global-header .global-brand img { width: 174px; max-width: none; margin-left: -7px; }
-}
-@media (350px < width <= 370px) {
-  .global-header-inner .global-nav { column-gap: 6px; }
-  .global-nav .global-dropdown summary, .global-header .global-nav a.global-contact { font-size: 13px; }
-  .global-header .global-nav a.global-contact { padding-inline: 6px; min-height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

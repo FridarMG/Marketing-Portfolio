@@ -90,6 +90,7 @@
   color: var(--global-blue);
 }
 
+.global-toggle:focus-visible,
 .global-brand:focus-visible,
 .global-nav a:focus-visible,
 .global-nav summary:focus-visible {
@@ -336,36 +337,76 @@
   .global-footer h2::after { margin: 6px 0 2px; }
 }
 
-@media (max-width: 760px) {
-  .global-brand { width: 144px; }
-  :root { --global-header-height: 67px; }
-  .global-header-inner { gap: 10px; }
-  .global-header .global-nav { column-gap: 18px; }
-  .global-nav a.global-contact { padding-inline: 12px; }
-  .global-dropdown { position: static; }
-  .global-dropdown-menu { right: 16px; top: 100%; }
-}
+.global-toggle { display: none; }
 
-@media (max-width: 540px) {
-  :root { --global-header-height: 102px; }
-  .global-header-inner {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0;
+@media (max-width: 760px) {
+  :root { --global-header-height: 67px; }
+  .global-brand { width: 144px; }
+  .global-header-inner { gap: 10px; }
+
+  .global-toggle:not([hidden]) {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: var(--global-soft);
+    color: var(--global-blue);
+    cursor: pointer;
+  }
+
+  .global-toggle[aria-expanded="false"] use:last-child,
+  .global-toggle[aria-expanded="true"] use:first-child,
+  .global-toggle:not([hidden])[aria-expanded="false"] + .global-nav {
+    display: none;
   }
 
   .global-header .global-nav {
-    width: 100%;
-    justify-content: space-between;
-    padding-top: 0;
-    column-gap: 6px;
+    position: absolute;
+    inset: 100% 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 8px var(--gutter) 20px;
+    max-height: calc(100dvh - var(--global-header-height));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: white;
+    border-block: 1px solid var(--global-border);
+    box-shadow: 0 12px 20px rgb(20 33 61 / 8%);
   }
-}
 
-@media (max-width: 370px) {
-  .global-nav summary, .global-nav a.global-contact { font-size: 13px; }
-  .global-dropdown summary { gap: 5px; }
-  .global-nav a.global-contact { padding-inline: 9px; }
+  .global-dropdown summary {
+    justify-content: space-between;
+    min-height: 48px;
+    padding-right: 6px;
+  }
+  .global-dropdown summary::before { display: none; }
+  .global-dropdown:has([aria-current]) summary { color: var(--global-blue); }
+  .global-dropdown-menu {
+    position: static;
+    width: 100%;
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+  }
+  .global-contact { margin-top: 12px; text-align: center; }
+
+  /* Leave navigation in the page flow when scripts are unavailable. */
+  .global-header:has(.global-toggle[hidden]) { position: static; }
+  .global-header-inner:has(.global-toggle[hidden]) { flex-wrap: wrap; }
+  .global-toggle[hidden] + .global-nav {
+    position: static;
+    width: 100%;
+    padding-inline: 0;
+    max-height: none;
+    border: none;
+    box-shadow: none;
+  }
 }
 
 @media print {

@@ -70,7 +70,10 @@
     <a class="global-brand" href="/" aria-label="Fridar Gichuki home">
       <img src="/assets/images/logo.webp" width="720" height="240" alt="Fridar Gichuki">
     </a>
-    <nav class="global-nav" aria-label="Main navigation">
+    <button class="global-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="primary-nav" hidden>
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons.svg#menu"></use><use href="/assets/icons.svg#close"></use></svg>
+    </button>
+    <nav class="global-nav" id="primary-nav" aria-label="Main navigation">
       <details class="global-dropdown" name="primary-navigation">
         <summary>Case studies</summary>
         <ul class="global-dropdown-menu">
