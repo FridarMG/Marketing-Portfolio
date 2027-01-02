@@ -33,9 +33,13 @@ export function build(output, excluded = new Set(), transform = html => html) {
 
   // Keep the unversioned URL available for older HTML.
   writeFileSync(join(output, icons), sprite);
+  const clarity = readFileSync(join(here, 'clarity.html'), 'utf8');
+  const consent = readFileSync(join(here, 'consent.html'), 'utf8');
   for (const page of pages) {
     const html = readFileSync(page, 'utf8');
     writeFileSync(page, hybridStyles(transform(html, page), output, sheets)
+      .replace('</head>', () => clarity + '</head>')
+      .replace(/<body\b[^>]*>/, body => body + '\n' + consent)
       .replaceAll('/assets/icons.svg#', icons + '#'));
   }
   return new Set([...sheets, icons]);

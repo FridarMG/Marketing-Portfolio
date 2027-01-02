@@ -260,3 +260,32 @@ The original path remains available for older pages. Only the hashed sprite
 gets one year of immutable caching, public in production and private on
 staging. Allow Cloudflare to negotiate SVG compression. Verify the response
 headers and a single transfer on cold navigation after deployment.
+
+## Cookie consent
+
+The build puts denied Google Basic Consent Mode v2 defaults in the head
+and the in-flow consent banner first in the body, including on the 404 page.
+Only https://fridargichuki.com can load Clarity, after analytics opt-in.
+Analytics is the only optional purpose. No GA4, GTM, Ads or UET tag is
+installed. All advertising signals stay denied. Reassess and increment
+`policyVersion` before adding purposes. Keep enquiry values masked.
+
+Both decisions expire after 180 days. The site checks on load, on a timer,
+on return to a tab and across tabs. Local storage has no native expiry.
+The site removes stale entries when it next runs. Cloudflare Web Analytics
+is edge-managed and Turnstile protects enquiries.
+
+Withdrawal restricts the outgoing document’s connection and image targets
+before sending denied Consent V2 and stopping the SDK. Clarity may try to
+flush buffered events and restart cookieless tracking. Reload discards the
+SDK and temporary CSP. Already-sent traffic cannot be recalled. Clean only
+known visible cookies on the current host and Clarity’s session key.
+Confirm the Clarity project requires consent and verify provider settings
+before release.
+
+Test both builds with clean browser storage. Check Network, cookies,
+`sessionStorage._cltk`, `localStorage['site-consent']` and `dataLayer`.
+Test both choices, expired records, withdrawal across tabs and re-opt-in.
+Staging must never contact Clarity. For offline production tests serve local
+files under the production origin with all outbound requests intercepted.
+Check the SDK’s final beacon is blocked by CSP before it reaches the network.

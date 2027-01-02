@@ -55,6 +55,7 @@
     margin-block-start: clamp(2.25rem, 5vw, 4rem);
   }
 
+  .policy-copy h2[id] { scroll-margin-block-start: calc(var(--global-header-height) + 1rem); }
   .policy-copy h2 {
     font-size: clamp(1.55rem, 3vw, 2.2rem);
     letter-spacing: -.035em;
@@ -81,6 +82,9 @@
     text-align: start;
   }
 
+  .cookie-inventory table { min-inline-size: 45rem; overflow-wrap: normal; }
+  .cookie-inventory td:nth-child(4) { min-inline-size: 14rem; }
+  .cookie-inventory code { white-space: nowrap; }
   .policy-table-wide table { min-inline-size: 34rem; }
 
   .policy-table :is(th, td) {

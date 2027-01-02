@@ -164,6 +164,15 @@ test('both builds split styles while keeping sitemap and caching policies separa
     for (const file of readdirSync(output, { recursive: true }).filter(f => f.endsWith('.html'))) {
       const html = readFileSync(join(output, file), 'utf8');
       const head = html.split('</head>')[0];
+      for (const id of ['cookie-settings', 'cookie-banner', 'cookie-dialog']) {
+        assert.equal(html.split('id="' + id + '"').length, 2, file);
+      }
+      // Keep consent keyboard-accessible without overlaying the page.
+      assert.match(html, /<body[^>]*>\s*<aside id="cookie-banner"/, file);
+      assert.doesNotMatch(head, /#cookie-banner[^{]*\{[^}]*position:(?:fixed|sticky)/, file);
+      assert.match(head, /#cookie-banner button:not\(:last-child\)\{flex:1 1 6rem/, file);
+      assert.doesNotMatch(html, /<input[^>]+name="marketing"/, file);
+      assert.match(head, /gtag\('consent', 'default'/, file);
       assert.doesNotMatch(head, /icons-.*?\.svg/);
       const sourceHtml = readFileSync(join(root, 'public', file), 'utf8');
       assert.equal(html.split(icons + '#').length, sourceHtml.split('/assets/icons.svg#').length, file);
