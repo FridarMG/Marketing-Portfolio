@@ -45,6 +45,48 @@ incorrect relative URL resolution on pages without trailing slashes.
 Do not introduce a new URL format without reviewing its effect on redirects,
 metadata, navigation, sitemaps, automated tests and both deployment environments.
 
+## Sitemap and date maintenance
+
+Before creating, updating, publishing, removing or redirecting a page or
+changing its indexability, read [SITEMAP-RULES.md](SITEMAP-RULES.md).
+The task is complete only when the registry, HTML, XML and validation report
+agree. Keep these changes together in the same review.
+
+- For each indexable page in `scripts/pages.json`, record the verified
+  `datePublished` (YYYY-MM-DD), `changefreq` and `priority` (strings).
+  Add `dateModified` only for a documented meaningful update. Check the
+  related directories separately. Preserve publication dates across moves.
+  Never substitute the build date. Resolve missing evidence before release.
+- Run `python3 scripts/heads.py` to regenerate the WebPage JSON-LD block
+  (`id="page-schema"`) and production XML. Maintain additional page-specific
+  schemas separately and keep their dates consistent. Regenerate shared
+  components with `node scripts/components.mjs` when navigation changes.
+- Run `python3 scripts/heads.py --check`, `node --test`, `node staging/build.mjs`
+  and `node scripts/build.mjs`. Both builds reject stale metadata. Review
+  the production XML locally. Both sitemaps remain excluded from staging.
+  Verify final URLs, HTTP status, indexing and XML content type as described
+  in the rules. Report changed entries, dates, evidence and any gaps.
+
+### Historical date evidence
+
+The initial backfill preserves editorial dates. It excludes the backfill
+itself, shared styling, navigation controls and URL-only changes.
+
+| Pages | First publication evidence | Latest substantive change after publication |
+| --- | --- | --- |
+| Home | 2026-12-14, GitHub Pages release 0fbab9a, successful run 49321759007 | 2026-12-31, consulting content and pricing, 7442ffc |
+| Case study directory | Same GitHub Pages release | 2026-12-30, directory introduction, cd0c84d in fd1d8c2 |
+| Both case studies | Same release under companyformations and blackboiler | 2026-12-29, revised studies, evidence and metadata, 53d1fcd through 4b1e35e |
+| Privacy and terms | 2026-12-28, 385fae1 and existing policy dates | None identified |
+| Advertising disclosure | 2026-12-29, 48f9b5c | None identified |
+| HTML sitemap | 2026-12-30, 381bb38 | Resources added the same day |
+| Resources directory and three audit examples | 2026-12-30, fd1d8c2 | None on a later day |
+
+After GitHub Pages switched to redirects, dates use the production branch
+release history. Separate Cloudflare deployment timestamps were unavailable.
+The audit examples use the report default because their primary content is
+the audit findings and recommendations.
+
 ## Static page metadata
 
 Add a folder with an index.html under public and register its canonical path

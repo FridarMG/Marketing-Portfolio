@@ -12,6 +12,7 @@ const source = join(here, '../public');
 export function build(output, excluded = new Set(), transform = html => html) {
   const pages = [];
   const sheets = new Set();
+  execFileSync('python3', [join(here, 'heads.py'), '--check'], { stdio: 'inherit' });
   execFileSync('python3', [join(here, 'icons.py')], { stdio: 'inherit' });
   const sprite = readFileSync(join(source, 'assets/icons.svg'));
   const hash = createHash('sha256').update(sprite).digest('hex').slice(0, 12);

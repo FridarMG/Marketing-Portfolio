@@ -6,7 +6,10 @@
     "alt": "Advertising Disclosure — Fridar Gichuki",
     "footerGroup": "Legal",
     "footerOrder": 3,
-    "footerLabel": "Advertising Disclosure"
+    "footerLabel": "Advertising Disclosure",
+    "datePublished": "2026-12-29",
+    "changefreq": "yearly",
+    "priority": "0.3"
   },
   "/case-study": {
     "title": "Case Studies | Fridar Gichuki",
@@ -18,7 +21,11 @@
     "navOverview": "All case studies",
     "footerGroup": "Explore",
     "footerLabel": "Case Studies",
-    "footerOrder": 0
+    "footerOrder": 0,
+    "datePublished": "2026-12-14",
+    "dateModified": "2026-12-30",
+    "changefreq": "monthly",
+    "priority": "0.8"
   },
   "/case-study/legaltech-saas-marketing": {
     "title": "B2B LegalTech SaaS Marketing Case Study",
@@ -28,7 +35,11 @@
     "alt": "Aligning B2B SaaS marketing with how enterprise legal teams buy software.",
     "navLabel": "B2B LegalTech SaaS Marketing",
     "navGroup": "Case studies",
-    "navOrder": 2
+    "navOrder": 2,
+    "datePublished": "2026-12-14",
+    "dateModified": "2026-12-29",
+    "changefreq": "monthly",
+    "priority": "0.8"
   },
   "/case-study/uk-company-formation-seo": {
     "title": "Ranking #1 for Company Formation in the UK | SEO Case Study",
@@ -38,7 +49,11 @@
     "alt": "Ranking first for company formation in the UK.",
     "navLabel": "UK Company Formation SEO",
     "navGroup": "Case studies",
-    "navOrder": 1
+    "navOrder": 1,
+    "datePublished": "2026-12-14",
+    "dateModified": "2026-12-29",
+    "changefreq": "monthly",
+    "priority": "0.8"
   },
   "/": {
     "title": "B2B SEO & AI Search Consultant | Fridar Gichuki",
@@ -52,7 +67,11 @@
       "navHref": "/#contact",
       "navButton": true
     },
-    "footerLabel": "Home"
+    "footerLabel": "Home",
+    "datePublished": "2026-12-14",
+    "dateModified": "2026-12-31",
+    "changefreq": "weekly",
+    "priority": "1.0"
   },
   "/privacy-policy": {
     "title": "Privacy Policy | B2B SEO & AI Search Strategist",
@@ -61,14 +80,21 @@
     "alt": "Privacy Policy — Fridar Gichuki",
     "footerGroup": "Legal",
     "footerOrder": 1,
-    "footerLabel": "Privacy Policy"
+    "footerLabel": "Privacy Policy",
+    "datePublished": "2026-12-28",
+    "changefreq": "yearly",
+    "priority": "0.3"
   },
   "/sitemap": {
     "title": "Sitemap | Fridar Gichuki",
     "description": "Browse Fridar Gichuki’s marketing portfolio, case studies and website policies.",
     "footerGroup": "Legal",
     "footerOrder": 4,
-    "footerLabel": "Sitemap"
+    "footerLabel": "Sitemap",
+    "datePublished": "2026-12-30",
+    "dateModified": "2026-12-30",
+    "changefreq": "weekly",
+    "priority": "0.5"
   },
   "/terms-of-use": {
     "title": "Terms of Use | B2B SEO & AI Search Strategist",
@@ -77,7 +103,10 @@
     "alt": "Terms of Use — Fridar Gichuki",
     "footerGroup": "Legal",
     "footerOrder": 2,
-    "footerLabel": "Terms of Use"
+    "footerLabel": "Terms of Use",
+    "datePublished": "2026-12-28",
+    "changefreq": "yearly",
+    "priority": "0.3"
   },
   "/resources": {
     "title": "SEO Resources | Fridar Gichuki",
@@ -87,7 +116,10 @@
     "footerGroup": "Explore",
     "footerOrder": 5,
     "footerLabel": "Resources",
-    "navOverview": "All resources"
+    "navOverview": "All resources",
+    "datePublished": "2026-12-30",
+    "changefreq": "weekly",
+    "priority": "0.8"
   },
   "/resources/technical-seo-audit-report-example": {
     "title": "Technical SEO Audit Report Example | Fridar Gichuki",
@@ -95,7 +127,10 @@
     "type": "article",
     "navGroup": "Resources",
     "navLabel": "Technical SEO Audit Example",
-    "navOrder": 1
+    "navOrder": 1,
+    "datePublished": "2026-12-30",
+    "changefreq": "monthly",
+    "priority": "0.8"
   },
   "/resources/nextjs-technical-seo-audit-example": {
     "title": "Next.js Technical SEO Audit Example (Free PDF)",
@@ -103,7 +138,10 @@
     "type": "article",
     "navGroup": "Resources",
     "navLabel": "Next.js Technical SEO Audit Example",
-    "navOrder": 2
+    "navOrder": 2,
+    "datePublished": "2026-12-30",
+    "changefreq": "monthly",
+    "priority": "0.8"
   },
   "/resources/website-migration-seo-audit-example": {
     "title": "Website Migration SEO Audit Report Example",
@@ -111,6 +149,9 @@
     "type": "article",
     "navGroup": "Resources",
     "navLabel": "Website Migration SEO Audit Example",
-    "navOrder": 3
+    "navOrder": 3,
+    "datePublished": "2026-12-30",
+    "changefreq": "monthly",
+    "priority": "0.8"
   }
 }
