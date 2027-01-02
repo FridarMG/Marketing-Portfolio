@@ -236,7 +236,7 @@
 
     <h3>Diagnostic insight</h3>
 
-    <p>URL generation, canonicalisation, sitemap accuracy and indexation are connected problems rather than independent page errors.</p>
+    <p>URL generation, canonicalisation, sitemap accuracy and indexation are connected problems.</p>
 
     <p>Correcting individual canonical tags and sitemap entries without resolving the underlying URL generation mechanisms allows the same issues to recur as new content is published.</p>
 
@@ -300,13 +300,187 @@
 
   </div>
 </section>
-    <section class="architecture compact-section" id="html-rendering">
-     <div class="arch-inner">
-    <h2>HTML architecture and JavaScript rendering</h2><p>Publishing templates did not consistently distinguish primary content from supplementary components.</p><div class="mini-metrics"><div><strong>213</strong><span>Pages with multiple H1s</span></div><div><strong>347</strong><span>Heading hierarchy issues</span></div><div><strong>42</strong><span>Sampled extraction issues</span></div></div>
-    <figure class="restored-figure"><div class="compare"><div><b>Observed extraction</b><span class="extra">Navigation and promotion</span><span>Article content</span><span class="extra">Related content and footer</span></div><div><b>Intended extraction</b><span>Article title</span><span>Primary article content</span></div></div><figcaption>Extract from the illustrative technical SEO audit report by Fridar Gichuki. Representative extraction comparison.</figcaption></figure>
-    <h3>Diagnostic insight</h3><p>Repeated promotional and mobile components complicate identification of the main article. Multiple H1 elements alone do not establish a ranking penalty. Comparing initial HTML with the rendered DOM helps distinguish structural defects from JavaScript dependencies; the sample does not establish that essential content was absent from the initial response.</p><div class="arch-table" tabindex="0" role="region" aria-label="Audit findings">
-    <table><thead><tr><th>Finding</th><th>Severity</th><th>Recommended direction</th></tr></thead><tbody><tr><td>Inconsistent headings and semantic structure</td><td><span class="sev medium">Medium</span></td><td>Standardise document architecture.</td></tr><tr><td>Unclear primary content boundaries and duplicate DOM components</td><td><span class="sev high">High</span></td><td>Improve template structure.</td></tr><tr><td>Rendering dependencies and content extraction</td><td><span class="sev high">High</span></td><td>Assess essential content availability across raw and rendered HTML.</td></tr></tbody></table></div><p class="insight">Ahrefs SEO Toolbar returned content outside the intended article body. The observation does not establish how Google extracts the same pages.</p></div></section>
-    <section class="architecture compact-section" id="performance"><div class="arch-inner">
+    
+<section class="architecture compact-section" id="html-rendering">
+  <div class="arch-inner">
+
+    <h2>HTML architecture and JavaScript rendering</h2>
+
+    <p>Inconsistent semantic HTML and publishing templates made it difficult for content extraction tools to distinguish primary article content from supplementary page components.</p>
+
+    <div class="mini-metrics">
+      <div>
+        <strong>213</strong>
+        <span>Pages with multiple H1s</span>
+      </div>
+      <div>
+        <strong>347</strong>
+        <span>Heading hierarchy issues</span>
+      </div>
+      <div>
+        <strong>42</strong>
+        <span>Sampled extraction issues</span>
+      </div>
+    </div>
+
+    <figure class="restored-figure">
+      <div class="compare">
+
+        <div>
+          <b>Poor content boundaries</b>
+
+          <svg viewBox="0 0 300 290"
+               xmlns="http://www.w3.org/2000/svg"
+               role="img"
+               aria-labelledby="poor-boundaries-title poor-boundaries-desc"
+               style="width:100%;height:auto;display:block;">
+
+            <title id="poor-boundaries-title">Poor content boundaries</title>
+            <desc id="poor-boundaries-desc">Illustrative page structure in which primary article content and supplementary components lack clear separation.</desc>
+
+            <rect x="5" y="5" width="290" height="280"
+                  rx="8" fill="#fffbeb" stroke="#ca8a04"
+                  stroke-width="1.5" stroke-dasharray="5 3"/>
+
+            <g font-family="Montserrat, Arial, sans-serif"
+               font-size="13" text-anchor="middle" fill="#334155">
+
+              <rect x="16" y="16" width="268" height="35" rx="4" fill="#fef3c7"/>
+              <text x="150" y="38">Navigation</text>
+
+              <rect x="16" y="60" width="268" height="35" rx="4" fill="#fef3c7"/>
+              <text x="150" y="82">Promotional content</text>
+
+              <rect x="16" y="104" width="268" height="35" rx="4" fill="#e8edfa"/>
+              <text x="150" y="126">Article title</text>
+
+              <rect x="16" y="148" width="268" height="35" rx="4" fill="#e8edfa"/>
+              <text x="150" y="170">Article content</text>
+
+              <rect x="16" y="192" width="268" height="35" rx="4" fill="#fef3c7"/>
+              <text x="150" y="214">Related content</text>
+
+              <rect x="16" y="236" width="268" height="35" rx="4" fill="#fef3c7"/>
+              <text x="150" y="258">Footer</text>
+
+            </g>
+          </svg>
+
+          <p class="fine">Primary and supplementary content lack clear separation.</p>
+        </div>
+
+        <div>
+          <b>Clear content boundaries</b>
+
+          <svg viewBox="0 0 300 290"
+               xmlns="http://www.w3.org/2000/svg"
+               role="img"
+               aria-labelledby="clear-boundaries-title clear-boundaries-desc"
+               style="width:100%;height:auto;display:block;">
+
+            <title id="clear-boundaries-title">Clear content boundaries</title>
+            <desc id="clear-boundaries-desc">Illustrative semantic HTML structure that distinguishes the primary article from navigation, promotional content, related content and the footer.</desc>
+
+            <g font-family="Montserrat, Arial, sans-serif"
+               font-size="13" text-anchor="middle">
+
+              <rect x="16" y="16" width="268" height="35" rx="4" fill="#f1f5f9"/>
+              <text x="150" y="38" fill="#64748b">&lt;nav&gt;</text>
+
+              <rect x="16" y="60" width="268" height="35" rx="4" fill="#f1f5f9"/>
+              <text x="150" y="82" fill="#64748b">Promotional content</text>
+
+              <rect x="16" y="104" width="268" height="35" rx="4" fill="#e8edfa"/>
+              <text x="150" y="126" fill="#334155">Article title</text>
+
+              <rect x="16" y="148" width="268" height="35" rx="4" fill="#e8edfa"/>
+              <text x="150" y="170" fill="#334155">Article content</text>
+
+              <rect x="16" y="192" width="268" height="35" rx="4" fill="#f1f5f9"/>
+              <text x="150" y="214" fill="#64748b">&lt;aside&gt;</text>
+
+              <rect x="16" y="236" width="268" height="35" rx="4" fill="#f1f5f9"/>
+              <text x="150" y="258" fill="#64748b">&lt;footer&gt;</text>
+
+            </g>
+
+            <rect x="6" y="98" width="288" height="91"
+                  rx="6" fill="none" stroke="#4f46e5"
+                  stroke-width="2" stroke-dasharray="5 3"/>
+
+          </svg>
+
+          <p class="fine">Semantic HTML establishes clear primary content boundaries.</p>
+        </div>
+
+      </div>
+
+      <figcaption>Extract from the illustrative technical SEO audit report by Fridar Gichuki. Representative comparison of HTML content boundaries.</figcaption>
+
+    </figure>
+
+    <h3>Diagnostic insight</h3>
+
+    <p>Inspection using the Ahrefs SEO Toolbar revealed that content extraction extended beyond the primary article body. Further investigation focused on semantic HTML, heading hierarchy, duplicate page components and JavaScript rendering dependencies.</p>
+
+    <p>Inconsistent heading structures and duplicate desktop and mobile components introduced unnecessary complexity into publishing templates. Clear semantic HTML and logical document structures help distinguish primary editorial content from supplementary website components.</p>
+
+    <p>Comparing the initial HTML response with the rendered DOM helps identify content that depends on JavaScript execution and distinguish rendering issues from structural HTML deficiencies.</p>
+
+    <div class="arch-table" tabindex="0" role="region" aria-label="Audit findings">
+
+      <table>
+        <thead>
+          <tr>
+            <th>Finding</th>
+            <th>Severity</th>
+            <th>Recommended direction</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr>
+            <td>Multiple H1 elements</td>
+            <td><span class="sev medium">Medium</span></td>
+            <td>Review publishing templates and establish a consistent primary heading structure.</td>
+          </tr>
+
+          <tr>
+            <td>Inconsistent heading hierarchy</td>
+            <td><span class="sev medium">Medium</span></td>
+            <td>Standardise heading structures across editorial and commercial pages.</td>
+          </tr>
+
+          <tr>
+            <td>Unclear primary content boundaries</td>
+            <td><span class="sev high">High</span></td>
+            <td>Use semantic HTML to distinguish primary article content from supplementary components.</td>
+          </tr>
+
+          <tr>
+            <td>Duplicate desktop and mobile components</td>
+            <td><span class="sev high">High</span></td>
+            <td>Consolidate duplicate components using responsive layouts where appropriate.</td>
+          </tr>
+
+          <tr>
+            <td>JavaScript rendering dependencies</td>
+            <td><span class="sev high">High</span></td>
+            <td>Compare initial HTML with the rendered DOM and assess essential content availability.</td>
+          </tr>
+
+        </tbody>
+      </table>
+
+    </div>
+
+    <p class="insight">Multiple H1 elements alone do not establish a ranking penalty. Content extraction findings from the Ahrefs SEO Toolbar do not establish how Google extracts or interprets the same pages. The diagram illustrates content boundaries rather than reproducing the original extraction results.</p>
+
+  </div>
+</section>
+
+      <section class="architecture compact-section" id="performance"><div class="arch-inner">
     <h2>Website performance and dependencies</h2><p>The integrated publishing environment introduced redundant resources and incompatible CMS functionality.</p><div class="mini-metrics"><div><strong>8</strong><span>Plugin checks</span></div><div><strong>13</strong><span>Performance checks</span></div></div>
     <h3>Diagnostic insight</h3><p>Conventional SEO and image optimisation plugins assume that WordPress controls the public publishing environment. In this architecture, generated references may point to the underlying CMS host. Redundant plugin scripts and styles also introduce resource overhead across editorial templates. The priority is to separate essential functionality from unnecessary dependencies before commissioning custom replacements.</p><p>Representative resource categories include plugin JavaScript, plugin stylesheets and media optimisation scripts. Transfer sizes and field Core Web Vitals remain unverified in the public sample.</p><div class="arch-table" tabindex="0" role="region" aria-label="Audit findings">
     <table><thead><tr><th>Finding</th><th>Severity</th><th>Recommended direction</th></tr></thead><tbody><tr><td>Incompatible SEO and media plugins</td><td><span class="sev high">High</span></td><td>Replace incompatible functionality where platform integration requires custom development.</td></tr><tr><td>Redundant plugins and unused scripts</td><td><span class="sev high">High</span></td><td>Reduce unnecessary dependencies.</td></tr><tr><td>Resource loading and browser processing overhead</td><td><span class="sev high">High</span></td><td>Prioritise template level performance improvements.</td></tr><tr><td>Core Web Vitals field performance</td><td><span class="sev medium">Medium</span></td><td>Establish representative field measurements before remediation.</td></tr></tbody></table></div><p class="insight">Plugin removal requires dependency assessment. Field performance measurements are not supplied in the public sample.</p></div></section>
