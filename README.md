@@ -184,3 +184,37 @@ fonttools subset range.ttf --unicodes='U+0000-00FF,U+0131,U+0152-0153,U+02BB-02B
 For a new subset, use the first 12 SHA-256 hex digits in the filename,
 update `public/_headers` and `scripts/heads.py`, and regenerate heads.
 Check coverage before adding content in other scripts.
+
+## SVG icons and diagrams
+
+Keep all SVG definitions in the minified `public/assets/icons.svg` sprite.
+Search its symbol IDs first and reuse existing artwork. Add any new symbol
+with a descriptive, unique lowercase hyphenated ID and a viewBox before
+referencing it. Duplicate symbols, inline graphics, scripted SVG shapes,
+separate SVG files and SVG data URIs are prohibited.
+
+Use this pattern in static pages and shared templates.
+
+```html
+<svg aria-hidden="true" width="18" height="18"><use href="/assets/icons.svg#arrow"></use></svg>
+```
+
+Preserve the wrapper's sizing, responsive rules and accessible name. Keep
+title and description elements for labelled diagrams in the page. Style
+the wrapper or use element and inherit currentColor for themeable icons.
+For shared components regenerate pages with `node scripts/components.mjs`.
+
+Run `python3 scripts/icons.py` and `node --test`. Both Wrangler builds run
+the Python 3 standard-library check before copying assets. Test at desktop,
+tablet and mobile widths with JavaScript enabled and disabled.
+
+Keep the Montserrat hint in Resource Hints. Let the first use load the
+sprite. Do not preload it or add same-origin preconnect or DNS prefetch.
+A local Chrome comparison found no consistent preload gain across pages.
+Recheck cold and warm transfers before changing this policy.
+
+Both builds substitute `/assets/icons-<12 SHA-256 hex digits>.svg` in HTML.
+The original path remains available for older pages. Only the hashed sprite
+gets one year of immutable caching, public in production and private on
+staging. Allow Cloudflare to negotiate SVG compression. Verify the response
+headers and a single transfer on cold navigation after deployment.

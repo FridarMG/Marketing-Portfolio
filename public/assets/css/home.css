@@ -151,14 +151,12 @@
 }
 .listing-hero h1 span { color: var(--accent); }
 .listing-hero em { font-style: normal; position: relative; white-space: nowrap; }
-.listing-hero em::after {
-  content: "";
+.listing-hero em svg {
   position: absolute;
   top: 90%;
   left: 1%;
   width: min(99%, 4.15em);
   height: .25em;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 250 16' preserveAspectRatio='none'%3E%3Cpath d='M4 12 Q126 -1 246 10' stroke='%23ffbf00' stroke-width='7' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }
 .listing-intro {
   margin-top: clamp(32px, 3.7vw, 54px);

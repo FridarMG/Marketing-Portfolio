@@ -1,3 +1,5 @@
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { hybridStyles } from './styles.mjs';
 import { generate } from './components.mjs';
 import { appendFileSync, cpSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -10,6 +12,10 @@ const source = join(here, '../public');
 export function build(output, excluded = new Set(), transform = html => html) {
   const pages = [];
   const sheets = new Set();
+  execFileSync('python3', [join(here, 'icons.py')], { stdio: 'inherit' });
+  const sprite = readFileSync(join(source, 'assets/icons.svg'));
+  const hash = createHash('sha256').update(sprite).digest('hex').slice(0, 12);
+  const icons = `/assets/icons-${hash}.svg`;
 
   generate({ check: true });
 
@@ -24,18 +30,21 @@ export function build(output, excluded = new Set(), transform = html => html) {
     },
   });
 
+  // Keep the unversioned URL available for older HTML.
+  writeFileSync(join(output, icons), sprite);
   for (const page of pages) {
     const html = readFileSync(page, 'utf8');
-    writeFileSync(page, hybridStyles(transform(html, page), output, sheets));
+    writeFileSync(page, hybridStyles(transform(html, page), output, sheets)
+      .replaceAll('/assets/icons.svg#', icons + '#'));
   }
-  return sheets;
+  return new Set([...sheets, icons]);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const output = join(here, '../.wrangler/production-public');
-  const sheets = build(output);
+  const assets = build(output);
   // Only generated, content-addressed files can safely be cached for a year.
-  for (const url of [...sheets].sort()) {
+  for (const url of [...assets].sort()) {
     appendFileSync(join(output, '_headers'),
       `\n${url}\n  Cache-Control: public, max-age=31536000, immutable\n`);
   }

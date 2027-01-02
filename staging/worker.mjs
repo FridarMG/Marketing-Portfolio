@@ -19,6 +19,11 @@ export default {
     headers.set("Cache-Control", versionedFont || versionedCss
       ? "private, max-age=31536000, immutable, no-transform"
       : "private, no-store, no-transform");
+    // Allow negotiated compression for the immutable SVG.
+    if (response.ok && /^\/assets\/icons-[a-f0-9]{12}\.svg$/.test(pathname)
+        && headers.get("Content-Type")?.startsWith("image/svg+xml")) {
+      headers.set("Cache-Control", "private, max-age=31536000, immutable");
+    }
     const protectedResponse = new Response(response.body, { status: response.status, headers });
     if (!response.body || !headers.get("Content-Type")?.startsWith("text/html")) {
       return protectedResponse;
